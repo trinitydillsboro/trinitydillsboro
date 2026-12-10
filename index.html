@@ -517,6 +517,15 @@ mark.blank {
 .spot-list li:last-child { border-bottom: 1px solid var(--advent-rule); }
 .spot-when { font-size: 0.95rem; color: var(--advent-muted); font-variant-numeric: tabular-nums; }
 .spot-what { font-weight: 700; }
+.spot-text { color: var(--advent-muted); line-height: 1.55; }
+
+/* Lent band: same layout, violet */
+.spotlight.lent {
+  --advent-bg: #3E2A63;
+  --advent-muted: #D9CEEB;
+  --advent-accent: #E9C46A;
+  --advent-rule: rgba(255, 255, 255, 0.2);
+}
 
 /* Map */
 .map {
@@ -726,6 +735,25 @@ mark.blank {
     </div>
   </section>
 
+  <section class="spotlight lent" id="lent" aria-labelledby="lent-title" data-show-from="2027-01-10" hidden>
+    <div class="wrap">
+      <div class="spot-head">
+        <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>Lent at Trinity</p>
+        <h2 id="lent-title">Lent with the Small Catechism</h2>
+        <p class="spot-verse">“Return to the <span style="font-variant: small-caps">Lord</span> your God, for He is gracious and merciful” <cite>Joel 2:13 (ESV)</cite></p>
+        <p class="spot-text">Each Wednesday in Lent, the sermon at 7:00 p.m. takes up one chief part of the Small Catechism, and Bible Class at 9:00 the Sunday after goes over the same part. Everyone is welcome. Bring your Small Catechism if you have one; copies will be on hand.</p>
+      </div>
+      <ul class="spot-list">
+        <li data-date="2027-02-10"><span class="spot-when">Ash Wednesday, February 10 · 7:00 p.m.</span><span class="spot-what">The Ten Commandments</span></li>
+        <li data-date="2027-02-17"><span class="spot-when">Wednesday, February 17 · 7:00 p.m.</span><span class="spot-what">The Apostles' Creed</span></li>
+        <li data-date="2027-02-24"><span class="spot-when">Wednesday, February 24 · 7:00 p.m.</span><span class="spot-what">The Lord's Prayer</span></li>
+        <li data-date="2027-03-03"><span class="spot-when">Wednesday, March 3 · 7:00 p.m.</span><span class="spot-what">Holy Baptism</span></li>
+        <li data-date="2027-03-10"><span class="spot-when">Wednesday, March 10 · 7:00 p.m.</span><span class="spot-what">Confession and the Office of the Keys</span></li>
+        <li data-date="2027-03-17"><span class="spot-when">Wednesday, March 17 · 7:00 p.m.</span><span class="spot-what">The Sacrament of the Altar</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section" id="visit" aria-labelledby="visit-title">
     <div class="wrap">
       <div class="section-head">
@@ -859,7 +887,7 @@ mark.blank {
           <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree-pine"/></svg>The Mitten Tree</h3>
           <p>The Mitten Tree is back in the lobby through Epiphany, January 6. Mittens, hats, and gloves can go on the tree, and non-perishable food goes in the baskets beside it, all for the Dillsboro Community Food Pantry. Gifts of money are welcome too; please make checks out to Trinity and write “DCFP” in the memo.</p>
         </article>
-        <article class="news-item" data-date="2027-03-21">
+        <article class="news-item" data-date="2027-01-09">
           <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>Lent with the Small Catechism</h3>
           <p>This Lent, beginning on Ash Wednesday, February 10, each Wednesday sermon at 7:00 p.m. takes up one chief part of the Small Catechism, and Bible Class at 9:00 the Sunday after goes over the same part:</p>
           <ul>
@@ -1167,13 +1195,14 @@ mark.blank {
   var news = document.querySelector(".news");
   if (news) news.hidden = !news.querySelector(".news-item:not([hidden])");
 
-  var spot = document.getElementById("christmas");
-  if (spot) {
+  Array.prototype.forEach.call(document.querySelectorAll(".spotlight"), function (spot) {
     Array.prototype.forEach.call(spot.querySelectorAll("li[data-date]"), function (li) {
       if (new Date(li.getAttribute("data-date") + "T00:00:00") < today) li.hidden = true;
     });
-    spot.hidden = !spot.querySelector("li[data-date]:not([hidden])");
-  }
+    var from = spot.getAttribute("data-show-from");
+    var early = from && new Date(from + "T00:00:00") > today;
+    spot.hidden = early || !spot.querySelector("li[data-date]:not([hidden])");
+  });
 
   var empty = document.getElementById("svc-empty");
   if (empty) empty.hidden = upcoming > 0;
