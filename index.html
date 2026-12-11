@@ -1036,7 +1036,7 @@ mark.blank {
           </ul>
         </div>
 
-        <div class="month">
+        <div class="month" data-show-from="2027-01-10" hidden>
           <h3>February</h3>
           <ul class="svc-list">
             <li class="svc" data-date="2027-02-03">
@@ -1178,7 +1178,9 @@ mark.blank {
   var upcoming = 0;
   items.forEach(function (li) {
     var d = new Date(li.getAttribute("data-date") + "T00:00:00");
-    if (d < today) {
+    var month = li.closest(".month");
+    var from = month && month.getAttribute("data-show-from");
+    if (d < today || (from && new Date(from + "T00:00:00") > today)) {
       li.hidden = true;
     } else {
       upcoming += 1;
