@@ -592,6 +592,31 @@ mark.blank {
 .photo figcaption { font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
 .hero-photo { grid-column: 1 / -1; }
 
+/* Feature: a painting beside a psalm, in place of the sanctuary photo on the days it is set for */
+.feature {
+  grid-column: 1 / -1;
+  display: grid;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #15100D;
+  color: #F7F1E6;
+}
+.feature img { display: block; width: 100%; height: auto; }
+.feature-text { display: grid; gap: 1.1rem; align-content: center; justify-items: start; padding: clamp(1.5rem, 5vw, 3.25rem); }
+.feature .eyebrow { color: #E9C46A; }
+.feature h2 { font-size: clamp(1.8rem, 4.2vw, 2.75rem); line-height: 1.15; }
+.feature-cite { color: #CFC4B4; }
+.feature blockquote { margin: 0; font-size: 1.15rem; line-height: 1.6; }
+.feature .btn { background: #E9C46A; border-color: #E9C46A; color: #1F1B17; }
+.feature .btn:hover { background: #F2D58B; border-color: #F2D58B; color: #1F1B17; }
+.feature .btn:focus-visible { outline-color: #F7F1E6; }
+.feature-credit { font-size: 0.875rem; line-height: 1.45; color: #B9AD9C; }
+@media (min-width: 700px) {
+  .feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .feature img { height: 100%; object-fit: cover; }
+}
+
 /* Contact */
 .details {
   display: grid;
@@ -709,6 +734,19 @@ mark.blank {
         </div>
         <p class="rotation">We pray Matins on the first, third, and fifth Sundays and celebrate the Divine Service with the Lord's Supper on the second and fourth Sundays and on festival days.</p>
       </aside>
+
+      <section class="feature" id="christmas-psalm" aria-labelledby="christmas-psalm-title" data-show-from="2026-12-24" data-date="2026-12-25" hidden>
+        <img src="images/christ-child-800.jpg" srcset="images/christ-child-800.jpg 800w, images/christ-child-1400.jpg 1400w" sizes="(min-width: 62rem) 450px, (min-width: 700px) 46vw, calc(100vw - 32px)" width="800" height="1185" loading="lazy" decoding="async" alt="A painting of the holy night. Light shines from the newborn Christ in the manger onto the faces of Mary and the kneeling angels. Joseph shields a candle, shepherds look in at the window, and small angels sing above from a long scroll.">
+        <div class="feature-text">
+          <p class="eyebrow">A Psalm for Christmas</p>
+          <h2 id="christmas-psalm-title">O sing unto the LORD a new song</h2>
+          <p class="feature-cite">Psalm 96:1 (KJV)</p>
+          <blockquote>“God lets His eternal, only-begotten Son become man and suffer and die for us. This is an altogether new wonder, greater and more glorious than the creation of all creatures out of nothing.”</blockquote>
+          <p class="feature-cite">Nikolaus Selnecker, from his Psalter</p>
+          <a class="btn" href="psalms/psalm-96.html">Read Psalm 96</a>
+          <p class="feature-credit">Painting: <em>The Adoration of the Christ Child</em>, follower of Jan Joest of Kalkar (active about 1515). The Metropolitan Museum of Art, New York.</p>
+        </div>
+      </section>
 
       <figure class="photo hero-photo">
         <picture>
@@ -1206,6 +1244,14 @@ mark.blank {
     var from = spot.getAttribute("data-show-from");
     var early = from && new Date(from + "T00:00:00") > today;
     spot.hidden = early || !spot.querySelector("li[data-date]:not([hidden])");
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".feature[data-date]"), function (el) {
+    var from = el.getAttribute("data-show-from");
+    var early = from && new Date(from + "T00:00:00") > today;
+    el.hidden = early || new Date(el.getAttribute("data-date") + "T00:00:00") < today;
+    var photo = document.querySelector(".hero-photo");
+    if (photo && !el.hidden) photo.hidden = true;
   });
 
   var empty = document.getElementById("svc-empty");
