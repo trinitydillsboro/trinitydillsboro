@@ -232,6 +232,8 @@ main > .wrap { position: relative; }
   font-size: 1rem;
   line-height: 1.55;
   overflow-wrap: break-word;
+  max-height: calc(100vh - 9rem);
+  overflow-y: auto;
 }
 .pop:focus { outline: none; }
 .pop-close {
@@ -257,7 +259,6 @@ main > .wrap { position: relative; }
     inset: auto 0.75rem calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
     width: auto;
     max-height: 60vh;
-    overflow-y: auto;
   }
 }
 
