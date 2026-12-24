@@ -480,8 +480,21 @@ mark.blank {
 
 /* From Martin Luther: one short passage a day, chosen by the second script at the end of this page from luther/index.html */
 .luther { background: var(--panel); border-block: 1px solid var(--rule); }
-.luther .wrap { display: grid; gap: 0.9rem; padding-block: clamp(2rem, 5vw, 3rem); }
-.luther .eyebrow { font-family: var(--font-body); }
+.luther .wrap {
+  display: grid;
+  grid-template: "face title" auto "words words" auto "more more" auto / auto 1fr;
+  gap: 0.9rem 1rem;
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 3rem);
+}
+.luther-face { grid-area: face; width: 4.5rem; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.luther blockquote { grid-area: words; }
+.luther-more { grid-area: more; }
+@media (min-width: 40rem) {
+  .luther .wrap { grid-template: "face title" auto "face words" 1fr "face more" auto / auto 1fr; column-gap: clamp(1.5rem, 4vw, 2.5rem); }
+  .luther-face { width: 9rem; align-self: start; }
+}
+.luther .eyebrow { grid-area: title; font-family: var(--font-body); }
 .luther blockquote { display: grid; gap: 0.7rem; }
 .luther blockquote p {
   font-family: var(--font-display);
@@ -773,6 +786,7 @@ mark.blank {
 
   <section class="luther" id="luther" aria-labelledby="luther-title">
     <div class="wrap">
+      <img class="luther-face" src="images/luther-360.jpg" width="360" height="450" alt="Martin Luther in a black cap and gown, painted by Lucas Cranach in 1528" loading="lazy">
       <h2 class="eyebrow" id="luther-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>From Martin Luther</h2>
       <blockquote>
         <p>The Word of the Lord and the church abide forever.</p>
