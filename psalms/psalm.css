@@ -1,0 +1,279 @@
+/* Shared by every psalm page. The colors, header, and footer repeat the styles in ../index.html; if they change there, change them here too. */
+:root {
+  --paper: #FBFAF7;
+  --panel: #F2EFEA;
+  --ink: #1F1B17;
+  --muted: #5F5852;
+  --rule: #E3DED6;
+  --rubric: #A1192B;
+  --rubric-ink: #FFFFFF;
+  --font-display: "Libre Caslon Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161412;
+    --panel: #201D1A;
+    --ink: #EEE9E2;
+    --muted: #ABA299;
+    --rule: #34302B;
+    --rubric: #E8707B;
+    --rubric-ink: #1A0B0D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161412;
+  --panel: #201D1A;
+  --ink: #EEE9E2;
+  --muted: #ABA299;
+  --rule: #34302B;
+  --rubric: #E8707B;
+  --rubric-ink: #1A0B0D;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+@media (min-width: 720px) { body { font-size: 1.125rem; } }
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--paper);
+}
+
+h1, h2, h3, p, ul, dl, dd, blockquote { margin: 0; }
+img { max-width: 100%; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { color: var(--rubric); }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--rubric);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.skip:focus {
+  left: max(16px, env(safe-area-inset-left, 0px));
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  z-index: 30;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--rubric);
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding-block: 0.7rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.brand:hover { color: var(--ink); }
+.cross { width: 0.85rem; height: 1.15rem; color: var(--rubric); flex: none; }
+.nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.15rem;
+}
+.nav a {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding-block: 0.2rem;
+}
+.nav a:hover { text-decoration: underline; }
+/* Phones and narrow tablets: the church name scrolls away with the page, and only the menu stays pinned, on one row that slides sideways. */
+@media (max-width: 54rem) {
+  .site-header {
+    --name-row: 2.9rem;
+    --edge-left: max(16px, env(safe-area-inset-left, 0px));
+    --edge-right: max(16px, env(safe-area-inset-right, 0px));
+    top: calc(env(safe-area-inset-top, 0px) - var(--name-row));
+  }
+  .site-header .wrap { display: block; padding-block: 0; }
+  .brand { display: flex; height: var(--name-row); }
+  .nav { margin-left: calc(-1 * var(--edge-left)); margin-right: calc(-1 * var(--edge-right)); }
+  .nav ul {
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-left: calc(var(--edge-left) - 0.6rem);
+    padding-right: 2.5rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav li { flex: none; }
+  .nav a { display: block; padding: 0.65rem 0.6rem; white-space: nowrap; }
+  .nav a:focus-visible { outline-offset: -3px; }
+}
+
+
+/* The page */
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rubric);
+}
+h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 6.2vw, 3.9rem); line-height: 1.08; letter-spacing: -0.005em; }
+h2 {
+  font-size: clamp(1.4rem, 3.4vw, 1.75rem);
+  line-height: 1.25;
+  margin-top: 1.4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+.together { white-space: nowrap; }
+.reading {
+  max-width: 38rem;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+}
+.reading-head { display: grid; gap: 0.7rem; }
+.source { color: var(--muted); }
+.how { font-size: 0.95rem; color: var(--muted); }
+.reading ol { margin: 0; padding-left: 1.5rem; display: grid; gap: 0.6rem; }
+
+/* The psalm, the verse quoted at the head of a part, and anything sung or prayed in rhyme */
+.psalm, .lemma, .stanza { font-family: var(--font-display); }
+.psalm { padding-left: 1.4rem; text-indent: -1.4rem; }
+.lemma { font-style: italic; color: var(--rubric); }
+.stanza { padding-left: 1.4rem; line-height: 1.7; }
+.tune { font-size: 0.95rem; color: var(--muted); }
+
+/* Words with a note */
+.ref {
+  text-decoration: underline dotted var(--rubric) 2px;
+  text-underline-offset: 0.25em;
+  border-radius: 2px;
+}
+.ref:hover, .ref[aria-expanded="true"] { color: inherit; background: var(--panel); }
+
+/* The popup that shows a note */
+main > .wrap { position: relative; }
+.pop {
+  position: absolute;
+  z-index: 8;
+  width: min(26rem, calc(100% - 32px));
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--rubric);
+  border-radius: 4px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  padding: 0.9rem 3.2rem 1rem 1.1rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.pop:focus { outline: none; }
+.pop-close {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+  font: 700 1.4rem/1 var(--font-body);
+  cursor: pointer;
+}
+.pop-close:hover { background: var(--panel); color: var(--ink); }
+.pop-close:focus-visible { outline: 3px solid var(--rubric); outline-offset: -3px; }
+/* On phones the note opens along the bottom of the screen. */
+@media (max-width: 40rem) {
+  .pop {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0.75rem calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+    width: auto;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
+
+/* The full list of notes */
+.notes { display: grid; gap: 1.1rem; }
+.notes ol { list-style: none; padding: 0; gap: 0.8rem; font-size: 1rem; }
+.notes li { overflow-wrap: break-word; }
+.notes li:target { background: var(--panel); box-shadow: 0 0 0 0.5rem var(--panel); border-radius: 2px; }
+.notes li, .ref { scroll-margin-top: 7rem; }
+.back { text-decoration: none; padding-inline: 0.3rem; color: var(--rubric); }
+
+/* Footer */
+.site-footer .wrap {
+  border-top: 1px solid var(--rule);
+  padding-block: 2.5rem 3rem;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.footer-name { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink); }
+
+@media print {
+  .nav, .skip, .how, .pop, .back { display: none !important; }
+  .site-header { position: static; }
+  .ref { text-decoration: none; }
+  h2 { break-after: avoid; }
+  .stanza, .psalm, .notes li { break-inside: avoid; }
+}
