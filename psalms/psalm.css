@@ -132,8 +132,9 @@ a:focus-visible, .btn:focus-visible {
   padding-block: 0.2rem;
 }
 .nav a:hover { text-decoration: underline; }
+.nav a[aria-current] { color: var(--rubric); }
 /* Phones and narrow tablets: the church name scrolls away with the page, and only the menu stays pinned, on one row that slides sideways. */
-@media (max-width: 54rem) {
+@media (max-width: 57rem) {
   .site-header {
     --name-row: 2.9rem;
     --edge-left: max(16px, env(safe-area-inset-left, 0px));
@@ -169,6 +170,8 @@ a:focus-visible, .btn:focus-visible {
   text-transform: uppercase;
   color: var(--rubric);
 }
+.eyebrow a { text-decoration: none; }
+.eyebrow a:hover { text-decoration: underline; }
 h1, h2 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
 h1 { font-size: clamp(2.3rem, 6.2vw, 3.9rem); line-height: 1.08; letter-spacing: -0.005em; }
 h2 {
@@ -190,6 +193,14 @@ h2 {
 .source { color: var(--muted); }
 .how { font-size: 0.95rem; color: var(--muted); }
 .reading ol { margin: 0; padding-left: 1.5rem; display: grid; gap: 0.6rem; }
+
+/* The list of psalms on the Psalms page */
+.psalm-list { list-style: none; padding: 0; margin-top: 1rem; border-top: 1px solid var(--rule); }
+.psalm-list li { padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
+.psalm-list a { display: block; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.4; text-decoration: none; }
+.psalm-list a:hover { text-decoration: underline; }
+.psalm-number { display: block; font-size: 1.6rem; line-height: 1.25; color: var(--rubric); }
+.psalm-list p { margin-top: 0.25rem; color: var(--muted); }
 
 /* The psalm, the verse quoted at the head of a part, and anything sung or prayed in rhyme */
 .psalm, .lemma, .stanza { font-family: var(--font-display); }
