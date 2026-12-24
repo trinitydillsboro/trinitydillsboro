@@ -49,6 +49,9 @@
     }
     pop.style.left = Math.max(16, Math.min(last.left - box.left, box.width - pop.offsetWidth - 16)) + "px";
     pop.style.top = top - box.top + "px";
+    // A long note may fit neither above nor below: move the page up, keeping the words in sight.
+    var over = top + pop.offsetHeight + 12 - window.innerHeight;
+    if (over > 0) window.scrollBy(0, Math.max(0, Math.min(over, first.top - 90)));
   }
 
   function close(returnFocus) {
