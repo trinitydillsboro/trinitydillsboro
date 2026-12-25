@@ -619,6 +619,26 @@ mark.blank {
 .photo figcaption { font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
 .hero-photo { grid-column: 1 / -1; }
 
+/* Today's devotion: the title and reading are filled in by the last script on this page */
+.devotion {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1.1rem;
+  justify-items: start;
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+.devotion-text { display: grid; gap: 0.3rem; min-width: 0; }
+.devotion h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); line-height: 1.25; }
+.devotion-about { color: var(--muted); text-wrap: balance; }
+.devotion .btn:hover { background: var(--paper); }
+@media (min-width: 700px) {
+  .devotion { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 2rem; }
+}
+
 /* Feature: a painting beside a psalm, in place of the sanctuary photo on the days it is set for */
 .feature {
   grid-column: 1 / -1;
@@ -762,6 +782,15 @@ mark.blank {
         </div>
         <p class="rotation">We pray Matins on the first, third, and fifth Sundays and celebrate the Divine Service with the Lord's Supper on the second and fourth Sundays and on festival days.</p>
       </aside>
+
+      <section class="devotion" id="devotion" aria-labelledby="devotion-title">
+        <div class="devotion-text">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><span data-devotion="label">Daily Devotions</span></p>
+          <h2 id="devotion-title">A devotion for every day</h2>
+          <p class="devotion-about" data-devotion="about">A Bible reading, a psalm, a hymn stanza, and a prayer, with a question to talk about at the table.</p>
+        </div>
+        <a class="btn" href="devotions/">Read the Devotion</a>
+      </section>
 
       <section class="feature" id="christmas-psalm" aria-labelledby="christmas-psalm-title" data-show-from="2026-12-24" data-date="2026-12-25" hidden>
         <img src="images/christ-child-800.jpg" srcset="images/christ-child-800.jpg 800w, images/christ-child-1400.jpg 1400w" sizes="(min-width: 62rem) 450px, (min-width: 700px) 46vw, calc(100vw - 32px)" width="800" height="1185" loading="lazy" decoding="async" alt="A painting of the holy night. Light shines from the newborn Christ in the manger onto the faces of Mary and the kneeling angels. Joseph shields a candle, shepherds look in at the window, and small angels sing above from a long scroll.">
@@ -1360,6 +1389,28 @@ mark.blank {
     quote.querySelector("footer").textContent = chosen.querySelector("footer").textContent;
     document.querySelector(".luther-more a").href = "luther/#" + chosen.id;
   }).catch(function () { /* The passage written in the page stays. */ });
+})();
+</script>
+<script>
+/* Puts the title and reading of today's devotion on the front page. They come from today's file in devotions/days; on a day that has none, the general wording stays. */
+(function () {
+  var box = document.getElementById("devotion");
+  if (!box || !window.fetch || !window.DOMParser) return;
+  var now = new Date();
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  var name = now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
+  fetch("devotions/days/" + name + ".html").then(function (response) {
+    if (!response.ok) throw new Error(response.status);
+    return response.text();
+  }).then(function (text) {
+    var page = new DOMParser().parseFromString(text, "text/html");
+    var title = page.querySelector("h1").textContent;
+    var reading = page.querySelector(".part h2").lastChild.textContent;
+    box.querySelector('[data-devotion="label"]').textContent = "Today’s Devotion";
+    box.querySelector("h2").textContent = title;
+    box.querySelector('[data-devotion="about"]').textContent = reading + ", with a psalm, a hymn stanza, a prayer, and a question to talk about at the table.";
+    box.querySelector(".btn").textContent = "Read Today’s Devotion";
+  }).catch(function () {});
 })();
 </script>
 </body>
