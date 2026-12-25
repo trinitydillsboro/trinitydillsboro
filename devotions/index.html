@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="../psalms/psalm.css?v=5">
+<link rel="stylesheet" href="../psalms/psalm.css?v=6">
 <style>
 #day { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 #day[aria-busy="true"] { min-height: 100vh; }
@@ -64,7 +64,8 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
 .day-list a { text-decoration: none; font-weight: 700; }
 .day-list a:hover { text-decoration: underline; }
 .day-list a[aria-current] { color: var(--rubric); }
-.when { display: inline-block; min-width: 6.6rem; font-weight: 400; color: var(--muted); }
+.day-list li { padding-left: 6.6rem; }
+.when { display: inline-block; width: 6.6rem; margin-left: -6.6rem; font-weight: 400; color: var(--muted); }
 .ref-note { color: var(--muted); font-size: 0.95rem; }
 .sources { list-style: none; padding: 0; display: grid; gap: 0.6rem; font-size: 1rem; }
 @media print { .turn, .all-days, .about { display: none !important; } }

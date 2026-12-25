@@ -45,6 +45,7 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.6;
+  text-wrap: pretty;
   -webkit-text-size-adjust: 100%;
 }
 @media (min-width: 720px) { body { font-size: 1.125rem; } }
@@ -277,9 +278,21 @@ main > .wrap { position: relative; }
 .notes li, .ref { scroll-margin-top: 7rem; }
 .back { text-decoration: none; padding-inline: 0.3rem; color: var(--rubric); }
 
+/* The psalms before and after this one, at the end of each psalm */
+.more-psalms { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.2rem; margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); font-weight: 700; }
+.more-psalms a { padding-block: 0.5rem; }
+
 /* Footer */
-.site-footer .wrap {
+.site-footer .wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
   border-top: 1px solid var(--rule);
+}
+.site-footer .wrap {
+  position: relative;
   padding-block: 2.5rem 3rem;
   display: grid;
   gap: 0.6rem;
@@ -290,7 +303,7 @@ main > .wrap { position: relative; }
 .footer-name { font-family: var(--font-display); font-size: 1.2rem; color: var(--ink); }
 
 @media print {
-  .nav, .skip, .how, .pop, .back { display: none !important; }
+  .nav, .skip, .how, .pop, .back, .more-psalms { display: none !important; }
   .site-header { position: static; }
   .ref { text-decoration: none; }
   h2 { break-after: avoid; }

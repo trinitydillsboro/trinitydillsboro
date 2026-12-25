@@ -103,3 +103,27 @@
   });
   window.addEventListener("resize", function () { if (open) place(open); });
 })();
+
+/* Adds the psalms before and after this one to the links at the end of the page. They come from the list in index.html. */
+(function () {
+  var nav = document.querySelector(".more-psalms");
+  if (!nav || !window.fetch || !window.DOMParser) return;
+  var here = location.pathname.split("/").pop().replace(/\.html$/, "");
+  fetch("./").then(function (response) {
+    if (!response.ok) throw new Error(response.status);
+    return response.text();
+  }).then(function (text) {
+    var list = new DOMParser().parseFromString(text, "text/html").querySelectorAll(".psalm-list a");
+    var files = Array.prototype.map.call(list, function (a) { return a.getAttribute("href"); });
+    var at = files.indexOf(here + ".html");
+    if (at < 0) return;
+    function link(i, words) {
+      var a = document.createElement("a");
+      a.href = files[i];
+      a.textContent = words.replace("#", list[i].querySelector(".psalm-number").textContent);
+      return a;
+    }
+    if (at > 0) nav.insertBefore(link(at - 1, "\u2190 #"), nav.firstChild);
+    if (at < files.length - 1) nav.appendChild(link(at + 1, "# \u2192"));
+  }).catch(function () {});
+})();
