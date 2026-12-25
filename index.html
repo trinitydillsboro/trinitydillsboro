@@ -429,7 +429,7 @@ mark.blank {
 .note { font-size: 0.95rem; color: var(--muted); max-width: 38rem; }
 .months { display: grid; gap: 2rem; }
 .month { display: grid; gap: 0.5rem; }
-.month h3 { font-weight: 400; font-style: italic; font-size: 1.35rem; }
+.month h3, .news-head { font-weight: 400; font-style: italic; font-size: 1.35rem; }
 .svc-list {
   list-style: none;
   padding: 0;
@@ -484,6 +484,7 @@ mark.blank {
 }
 @media (min-width: 860px) {
   .news { display: block; max-width: none; columns: 2; column-gap: 1rem; }
+  .news-head { column-span: all; margin-bottom: 1rem; }
   .news-item { break-inside: avoid; margin-bottom: 1rem; }
 }
 .radio-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
@@ -999,50 +1000,6 @@ mark.blank {
         <h2 id="news-title">News &amp; Events</h2>
       </div>
 
-      <div class="news">
-        <article class="news-item" data-date="2026-12-25">
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Christmas cards</h3>
-          <p>Christmas cards are available in the card stand across from Pastor's study, for a small donation of 50¢ per card.</p>
-        </article>
-        <article class="news-item" data-date="2027-01-06">
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree-pine"/></svg>The Mitten Tree</h3>
-          <p>The Mitten Tree is back in the lobby through Epiphany, January 6. Mittens, hats, and gloves can go on the tree, and non-perishable food goes in the baskets beside it, all for the Dillsboro Community Food Pantry. Gifts of money are welcome too; please make checks out to Trinity and write “DCFP” in the memo.</p>
-        </article>
-        <article class="news-item" data-date="2027-01-03">
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mailbox"/></svg>2027 offering envelopes</h3>
-          <p>The 2027 offering envelopes are ready to be picked up at church. Please wait to use them until Sunday, January 3, because most of the envelope numbers have changed for the new year.</p>
-        </article>
-        <article class="news-item" data-date="2027-03-31">
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>New devotionals on the kiosk</h3>
-          <p>The January–March <em>Portals of Prayer</em>, the winter edition of <em>Lutheran Woman's Quarterly</em>, and the January issue of <em>Strength for the Day</em> are available on the kiosk.</p>
-        </article>
-        <article class="news-item" data-date="2027-02-07">
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Voters' Meeting, February 7</h3>
-          <p>The next Voters' Meeting of the congregation will be on Sunday, February 7.</p>
-        </article>
-        <article class="news-item" data-date="2027-01-21">
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>No midweek service or office hours, January 19 to 21</h3>
-          <p>There will be no midweek service on Wednesday, January 20, and no office hours on Tuesday, January 19, or Thursday, January 21. The next midweek service after that is Wednesday, January 27, at 7:00 p.m.</p>
-        </article>
-        <article class="news-item" data-date="2027-03-21" data-show-from="2027-01-10" hidden>
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>Lent with the Small Catechism</h3>
-          <p>This Lent, beginning on Ash Wednesday, February 10, each Wednesday sermon at 7:00 p.m. takes up one chief part of the Small Catechism, and Bible Class at 9:00 the Sunday after goes over the same part:</p>
-          <ul>
-            <li>February 10 and 14: the Ten Commandments</li>
-            <li>February 17 and 21: the Apostles' Creed</li>
-            <li>February 24 and 28: the Lord's Prayer</li>
-            <li>March 3 and 7: Holy Baptism</li>
-            <li>March 10 and 14: Confession and the Office of the Keys</li>
-            <li>March 17 and 21 (Palm Sunday): the Sacrament of the Altar</li>
-          </ul>
-          <p>Everyone is welcome, whether you were confirmed last spring or decades ago. Bring your Small Catechism if you have one; copies will be on hand for anyone who doesn't.</p>
-        </article>
-        <article class="news-item">
-          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-music"/></svg>Free sheet music</h3>
-          <p>Trinity's collection of sheet music, long kept in the choir loft, has been sorted and set out in the large classroom behind the double doors. It is free for anyone who would like it, including family and friends.</p>
-        </article>
-      </div>
-
       <p class="note">The dot beside each service shows the liturgical color for that day.</p>
 
       <div class="months">
@@ -1160,6 +1117,51 @@ mark.blank {
         </div>
       </div>
       <p class="note" id="svc-empty" hidden>The schedule for the coming weeks will be posted soon. Worship is every Sunday at 10:00 a.m.</p>
+
+      <div class="news">
+        <h3 class="news-head">Announcements</h3>
+        <article class="news-item" data-date="2026-12-25">
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Christmas cards</h3>
+          <p>Christmas cards are available in the card stand across from Pastor's study, for a small donation of 50¢ per card.</p>
+        </article>
+        <article class="news-item" data-date="2027-01-06">
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree-pine"/></svg>The Mitten Tree</h3>
+          <p>The Mitten Tree is back in the lobby through Epiphany, January 6. Mittens, hats, and gloves can go on the tree, and non-perishable food goes in the baskets beside it, all for the Dillsboro Community Food Pantry. Gifts of money are welcome too; please make checks out to Trinity and write “DCFP” in the memo.</p>
+        </article>
+        <article class="news-item" data-date="2027-01-03">
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mailbox"/></svg>2027 offering envelopes</h3>
+          <p>The 2027 offering envelopes are ready to be picked up at church. Please wait to use them until Sunday, January 3, because most of the envelope numbers have changed for the new year.</p>
+        </article>
+        <article class="news-item" data-date="2027-03-31">
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>New devotionals on the kiosk</h3>
+          <p>The January–March <em>Portals of Prayer</em>, the winter edition of <em>Lutheran Woman's Quarterly</em>, and the January issue of <em>Strength for the Day</em> are available on the kiosk.</p>
+        </article>
+        <article class="news-item" data-date="2027-02-07">
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Voters' Meeting, February 7</h3>
+          <p>The next Voters' Meeting of the congregation will be on Sunday, February 7.</p>
+        </article>
+        <article class="news-item" data-date="2027-01-21">
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>No midweek service or office hours, January 19 to 21</h3>
+          <p>There will be no midweek service on Wednesday, January 20, and no office hours on Tuesday, January 19, or Thursday, January 21. The next midweek service after that is Wednesday, January 27, at 7:00 p.m.</p>
+        </article>
+        <article class="news-item" data-date="2027-03-21" data-show-from="2027-01-10" hidden>
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>Lent with the Small Catechism</h3>
+          <p>This Lent, beginning on Ash Wednesday, February 10, each Wednesday sermon at 7:00 p.m. takes up one chief part of the Small Catechism, and Bible Class at 9:00 the Sunday after goes over the same part:</p>
+          <ul>
+            <li>February 10 and 14: the Ten Commandments</li>
+            <li>February 17 and 21: the Apostles' Creed</li>
+            <li>February 24 and 28: the Lord's Prayer</li>
+            <li>March 3 and 7: Holy Baptism</li>
+            <li>March 10 and 14: Confession and the Office of the Keys</li>
+            <li>March 17 and 21 (Palm Sunday): the Sacrament of the Altar</li>
+          </ul>
+          <p>Everyone is welcome, whether you were confirmed last spring or decades ago. Bring your Small Catechism if you have one; copies will be on hand for anyone who doesn't.</p>
+        </article>
+        <article class="news-item">
+          <h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-music"/></svg>Free sheet music</h3>
+          <p>Trinity's collection of sheet music, long kept in the choir loft, has been sorted and set out in the large classroom behind the double doors. It is free for anyone who would like it, including family and friends.</p>
+        </article>
+      </div>
     </div>
   </section>
 
