@@ -205,6 +205,13 @@ h2 {
 /* The psalm, the verse quoted at the head of a part, and anything sung or prayed in rhyme */
 .psalm, .lemma, .stanza { font-family: var(--font-display); }
 .psalm { padding-left: 1.4rem; text-indent: -1.4rem; }
+/* A verse as the Lutheran Service Book sets it: number at the margin, second half on its own line, indented */
+.verse { padding-left: 3.5rem; text-indent: -3.5rem; }
+.verse-number { display: inline-block; width: 1.9rem; text-indent: 0; font-family: var(--font-body); font-size: 0.8rem; color: var(--rubric); font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) {
+  .verse { padding-left: 2.4rem; text-indent: -2.4rem; }
+  .verse-number { width: 1.4rem; }
+}
 .lemma { font-style: italic; color: var(--rubric); }
 .stanza { padding-left: 1.4rem; line-height: 1.7; }
 .tune { font-size: 0.95rem; color: var(--muted); }
@@ -232,7 +239,7 @@ main > .wrap { position: relative; }
   font-size: 1rem;
   line-height: 1.55;
   overflow-wrap: break-word;
-  max-height: calc(100vh - 9rem);
+  max-height: calc(100vh - 11rem);
   overflow-y: auto;
 }
 .pop:focus { outline: none; }
