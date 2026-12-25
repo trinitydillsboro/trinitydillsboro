@@ -134,7 +134,7 @@ a:focus-visible, .btn:focus-visible {
 .nav a:hover { text-decoration: underline; }
 .nav a[aria-current] { color: var(--rubric); }
 /* Phones and narrow tablets: the church name scrolls away with the page, and only the menu stays pinned, on one row that slides sideways. */
-@media (max-width: 57rem) {
+@media (max-width: 62rem) {
   .site-header {
     --name-row: 2.9rem;
     --edge-left: max(16px, env(safe-area-inset-left, 0px));
