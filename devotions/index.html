@@ -303,7 +303,8 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
   links[at].closest('details').open = true;
 
   article.setAttribute('aria-busy', 'true');
-  fetch('days/' + day + '.html').then(function (answer) {
+  /* no-cache: ask the server each time whether the day has changed, so a correction shows at once. */
+  fetch('days/' + day + '.html', { cache: 'no-cache' }).then(function (answer) {
     if (!answer.ok) throw new Error(answer.status);
     return answer.text();
   }).then(function (text) {
