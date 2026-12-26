@@ -48,6 +48,10 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
 .part .verse { padding-left: 2.4rem; text-indent: -2.4rem; }
 .part .verse-number { width: 2.4rem; }
 .part .gloria { padding-left: 2.4rem; text-indent: 0; }
+/* The Lord's Prayer, line by line as Lutheran Service Book sets it */
+.lords-prayer span { display: block; padding-left: 1.4rem; text-indent: -1.4rem; }
+.lords-prayer .in { padding-left: 2.8rem; }
+.lords-prayer .in-more { padding-left: 4.2rem; }
 .lord { font-variant-caps: small-caps; }
 .strand { display: block; font-size: 0.95rem; font-weight: 700; color: var(--muted); }
 .source { font-size: 0.95rem; }
@@ -112,7 +116,22 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
       </article>
       <section class="always">
         <h2>The Lord’s Prayer</h2>
-        <p class="lords-prayer">Our Father who art in heaven, hallowed be Thy name, Thy kingdom come, Thy will be done on earth as it is in heaven; give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. For Thine is the kingdom and the power and the glory forever and ever. Amen.</p>
+        <p class="lords-prayer">
+          <span>Our Father who art in heaven,</span>
+          <span class="in">hallowed be Thy name,</span>
+          <span class="in">Thy kingdom come,</span>
+          <span class="in">Thy will be done on earth</span>
+          <span class="in-more">as it is in heaven;</span>
+          <span class="in">give us this day our daily bread;</span>
+          <span class="in">and forgive us our trespasses</span>
+          <span class="in-more">as we forgive those</span>
+          <span class="in-more">who trespass against us;</span>
+          <span class="in">and lead us not into temptation,</span>
+          <span class="in">but deliver us from evil.</span>
+          <span>For Thine is the kingdom</span>
+          <span class="in">and the power and the glory</span>
+          <span class="in">forever and ever. Amen.</span>
+        </p>
       </section>
       <nav class="turn" aria-label="Previous and next day" hidden><a data-go="previous"></a><a data-go="next"></a></nav>
       <section class="all-days" id="all-days">
