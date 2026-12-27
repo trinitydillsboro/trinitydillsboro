@@ -63,6 +63,7 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
 .turn a { display: inline-block; padding-block: 0.5rem; }
 .turn a[data-go="next"] { margin-left: auto; }
 .notice { padding: 0.9rem 1.1rem; background: var(--panel); border-radius: 2px; }
+.more-prayers { padding: 0.9rem 1.1rem; background: var(--panel); border-radius: 2px; }
 .week summary { padding-block: 0.7rem; font-family: var(--font-display); font-size: 1.1rem; cursor: pointer; }
 .week { border-bottom: 1px solid var(--rule); }
 .day-list { list-style: none; padding: 0 0 1rem 1.1rem; display: grid; gap: 0.7rem; }
@@ -73,6 +74,21 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
 .when { display: inline-block; width: 6.6rem; margin-left: -6.6rem; font-weight: 400; color: var(--muted); }
 .ref-note { color: var(--muted); font-size: 0.95rem; }
 .sources { list-style: none; padding: 0; display: grid; gap: 0.6rem; font-size: 1rem; }
+.before { display: grid; gap: 0.9rem; }
+.picture { margin: 0; display: grid; gap: 0.8rem; }
+.picture img { display: block; width: 100%; height: auto; background: #FFFFFF; border: 1px solid var(--rule); }
+.picture figcaption { display: grid; gap: 0.4rem; }
+.symbol .hay { fill: var(--panel); stroke: var(--rubric); stroke-width: 2; }
+.symbol-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem; align-items: start; }
+.symbol-row > div { display: grid; gap: 0.9rem; }
+.symbol { width: 100%; max-width: 11rem; }
+.symbol .ring { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
+.symbol .light { fill: var(--paper); }
+.symbol .dark { fill: var(--rubric); }
+.symbol .light, .symbol .dark { stroke: var(--rubric); stroke-width: 2; stroke-linejoin: round; }
+.symbol .line { fill: none; stroke: var(--rubric); stroke-width: 2; stroke-linecap: round; }
+.symbol .gap { fill: none; stroke: var(--paper); stroke-width: 2; }
+@media (max-width: 34rem) { .symbol-row { grid-template-columns: minmax(0, 1fr); } .symbol { justify-self: center; } }
 @media print { .turn, .all-days, .about { display: none !important; } }
 </style>
 </head>
@@ -133,6 +149,7 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
           <span class="in">forever and ever. Amen.</span>
         </p>
       </section>
+      <p class="more-prayers">In sickness, sorrow, or any other trouble, and before work or a journey, see <a href="prayers/">Prayers for Times of Need</a>.</p>
       <nav class="turn" aria-label="Previous and next day" hidden><a data-go="previous"></a><a data-go="next"></a></nav>
       <section class="all-days" id="all-days">
         <h2>All the devotions</h2>
@@ -236,10 +253,13 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
         <p>The readings follow the church year. Each week’s devotions grow out of the readings we hear at Trinity on Sunday, so they can help you get ready for church and carry God’s Word home with you.</p>
         <p>In 1535 Martin Luther’s barber asked him how to pray, and Luther wrote him a little book, <cite>A Simple Way to Pray</cite>. In it he takes each commandment and turns it over four times, making “a garland of four strands”: first instruction, what God is teaching me; then a thanksgiving; then a confession; and last a prayer. The daily prayer here follows that pattern, and you can pray any passage of the Bible the same way.</p>
         <p>Each day has a question for the family to talk about at the table, and each week has one short piece of the Small Catechism to learn by heart. Say it together once a day, and by the end of the week most of you will know it. On some days there is also a section from the sermon.</p>
+        <p>Each week also has a collect, which is a short prayer the whole Church prays together, and in many weeks there is a Christian symbol to learn. On days when an old woodcut fits the reading, there is a picture to look at together, with a question about it.</p>
         <p>Three dots (…) mark words left out. Misprints from scanning have been corrected.</p>
         <ul class="sources">
           <li>Bible readings and psalms are the King James Version with its language updated for today. The link under each psalm opens the same passages in the English Standard Version, which we read in church.</li>
           <li>The words to learn by heart are from <cite>Luther’s Small Catechism</cite>, © 1986 Concordia Publishing House, www.cph.org. Used with permission.</li>
+          <li>The prayer before the reading, the collects, and the prayers for times of need are made from old Lutheran prayer books: the German <cite>Gebets-Schatz</cite> (St. Louis), <cite>The Lutheran Hymnary</cite> (1913), and <cite>The Little Treasure of Prayers</cite> (1888). The English is our own, in today’s language. The old collects belonged to other Sundays, so they are matched to our weeks by what they pray for.</li>
+          <li>The woodcuts are by Julius Schnorr von Carolsfeld, from <cite>Die Bibel in Bildern</cite> (The Bible in Pictures), Leipzig, 1860. They are in the public domain. The drawings of the symbols are our own.</li>
           <li>Hymn stanzas are in the public domain and are given as they stand in <cite>Lutheran Service Book</cite> (Concordia Publishing House, 2006).</li>
           <li>Bible verses quoted in the sermons are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. ESV Text Edition: 2025. The ESV text may not be quoted in any publication made available to the public by a Creative Commons license. The ESV may not be translated in whole or in part into any other language. Used by permission. All rights reserved.</li>
           <li>The Lutheran Confessions are quoted from <cite>Triglot Concordia</cite>, translated by F. Bente and W. H. T. Dau (Concordia Publishing House, 1921). Words that edition adds in brackets are left out. Concordia’s current translation is <a href="https://bookofconcord.cph.org/">online here</a>.</li>
