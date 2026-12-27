@@ -88,6 +88,12 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
 .symbol .light, .symbol .dark { stroke: var(--rubric); stroke-width: 2; stroke-linejoin: round; }
 .symbol .line { fill: none; stroke: var(--rubric); stroke-width: 2; stroke-linecap: round; }
 .symbol .gap { fill: none; stroke: var(--paper); stroke-width: 2; }
+.symbol .mid, .symbol .bold, .symbol .snake, .symbol .skin { fill: none; stroke: var(--rubric); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.symbol .mid { stroke-width: 2.6; }
+.symbol .snake { stroke-width: 14; }
+.symbol .skin { stroke: var(--paper); stroke-width: 10; }
+.symbol .snake.thin { stroke-width: 7.5; }
+.symbol .skin.thin { stroke-width: 3.5; }
 @media (max-width: 34rem) { .symbol-row { grid-template-columns: minmax(0, 1fr); } .symbol { justify-self: center; } }
 @media print { .turn, .all-days, .about { display: none !important; } }
 </style>
