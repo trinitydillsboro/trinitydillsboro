@@ -82,6 +82,8 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
 .symbol-row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem; align-items: start; }
 .symbol-row > div { display: grid; gap: 0.9rem; }
 .symbol { width: 100%; max-width: 11rem; }
+/* the medallion stays light in the dark setting too, so that the lamb, the doves, and the cloth stay white */
+.symbol { --paper: #FBFAF7; --panel: #F2EFEA; --rubric: #A1192B; --rule: #E3DED6; }
 .symbol .ring { fill: var(--panel); stroke: var(--rule); stroke-width: 2; }
 .symbol .light { fill: var(--paper); }
 .symbol .dark { fill: var(--rubric); }
