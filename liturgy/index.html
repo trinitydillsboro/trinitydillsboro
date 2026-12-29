@@ -36,8 +36,8 @@
   --display: "Libre Caslon Text", "Iowan Old Style", Palatino, Georgia, serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
   /* Christmas and Easter are white (the pastor: more white than gold, not a stark white, and the gold kept in the accents): a soft white mountain, worked with gold thread, under a pale gold sky. */
-  --sun: var(--L, #F0BE45) var(--D, #D9A53A); --hill: var(--L, #FDFBF4) var(--D, #E6DFCB); --on: #1F1B17; --sky: var(--L, #F8EED0) var(--D, #262011); --far: var(--L, #EEDCA4) var(--D, #4D3E17);
-  --accent: #D2A92F; --thread: var(--L, #C79C1F) var(--D, #A8821A);   /* accent: the lines and edges in the season's color; thread: the engraving on the mountain */
+  --sun: var(--L, #F0BE45) var(--D, #E6B548); --hill: var(--L, #FDFBF4) var(--D, #E6DFCB); --on: #1F1B17; --sky: var(--L, #F8EED0) var(--D, #241E10); --far: var(--L, #EEDCA4) var(--D, #5C4A18);
+  --accent: #D2A92F; --thread: var(--L, #C79C1F) var(--D, #B48C22);   /* accent: the lines and edges in the season's color; thread: the engraving on the mountain */
 }
 @media (prefers-color-scheme: dark) { :root { --L: ; --D: initial; } }
 :root[data-theme=light] { color-scheme: light; --L: initial; --D: ; }
@@ -47,16 +47,7 @@
 :root[data-season=black] { --hill: var(--L, #2B2622) var(--D, #3D3731); --on: #FFFFFF; --accent: var(--hill); --thread: var(--on); --sky: var(--L, #EBE8E4) var(--D, #1E1B18); --far: var(--L, #CFC9C2) var(--D, #3D3731); }
 :root[data-season=lent] { --hill: #5B3B8C; --on: #FFFFFF; --accent: var(--hill); --thread: var(--on); --sky: var(--L, #ECE6F4) var(--D, #201929); --far: var(--L, #CDBFE2) var(--D, #3D2D59); }
 :root[data-season=epiphany], :root[data-season=pentecost] { --hill: #2E6B3A; --on: #FFFFFF; --accent: var(--hill); --thread: var(--on); --sky: var(--L, #E5EEE4) var(--D, #18211A); --far: var(--L, #BAD0BB) var(--D, #28442D); }
-/* At Christmas and Easter the picture and the line with the part's name stay bright on a dark page too. White and gold are colors of joy, and in dark tones they turned brown (the pastor: "it looks somber"). */
-:root:is([data-season=christmas], [data-season=easter]) :is(.map.walks, #nest, .strip) { color-scheme: light; --L: initial; --D: ; color: var(--ink); }
-/* The colors of the page, said again in their light form for the parts that stay bright on a dark page. */
-:root:is([data-season=christmas], [data-season=easter]) :is(.map.walks, #nest, .strip) { --paper: #FBFAF7; --panel: #F2EFEA; --ink: #1F1B17; --muted: #5F5852; --rule: #E3DED6; --edge: #8D857C; --line: #BDB5AA; --rubric: #A1192B; --rubric-ink: #FFFFFF; --sun: #F0BE45; --hill: #FDFBF4; --sky: #F8EED0; --far: #EEDCA4; --thread: #C79C1F; }
-#stops > .pale { --paper: #FBFAF7; --panel: #F2EFEA; --ink: #1F1B17; --muted: #5F5852; --rule: #E3DED6; --edge: #8D857C; --line: #BDB5AA; --rubric: #A1192B; --rubric-ink: #FFFFFF; --sun: #F0BE45; --hill: #FDFBF4; --sky: #F8EED0; --far: #EEDCA4; --thread: #C79C1F; }
-:root[data-season=advent] #stops > .pale { --hill: #2B4D88; --accent: var(--hill); --thread: var(--on); --sky: #E4EAF4; --far: #B9C7E0; }
-:root[data-season=red] #stops > .pale { --hill: #A5182B; --accent: var(--hill); --thread: var(--on); --sky: #F7E7E6; --far: #E6BFBF; }
-:root[data-season=black] #stops > .pale { --hill: #2B2622; --accent: var(--hill); --thread: var(--on); --sky: #EBE8E4; --far: #CFC9C2; }
-:root[data-season=lent] #stops > .pale { --hill: #5B3B8C; --accent: var(--hill); --thread: var(--on); --sky: #ECE6F4; --far: #CDBFE2; }
-:root[data-season=epiphany] #stops > .pale, :root[data-season=pentecost] #stops > .pale { --hill: #2E6B3A; --accent: var(--hill); --thread: var(--on); --sky: #E5EEE4; --far: #BAD0BB; }
+/* At Christmas and Easter a dark page keeps a dark picture: a night sky warm with gold, and the mountain a soft white under it. (For a day the picture and the cards stayed bright on a dark page; the pastor, Dec 29, 2026: "too bright for the dark mode", "a stark contrast".) */
 @supports not (color: color-mix(in srgb, red, blue)) { :root #clouds { fill: var(--L, #FFFFFF) var(--D, #45413A); } }   /* iPhones before iOS 16.2 */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
@@ -391,7 +382,6 @@ details.waymarks { border: 0; padding: 0; } details.waymarks summary { font: inh
 #stops > :is(.stop, .milestone) { width: 61%; } #stops > .east { margin-left: auto; } #stops > .milestone + .stop { margin-top: 0.7rem; }
 #stops > .stop { background: var(--paper); border: 1px solid var(--edge); border-radius: 12px; padding: 1.4rem 1.6rem 1.6rem; box-shadow: 0 2px 12px rgb(0 0 0 / 0.1); }
 #stops > .milestone { border: 1px solid var(--edge); } #stops > .milestone.end { width: min(100%, 30rem); margin: 31rem auto 0; text-align: center; }
-#stops > .pale { color-scheme: light; --L: initial; --D: ; color: var(--ink); }   /* white and gold stay bright on a dark page */
 #stops .cols { display: block; }
 /* On a phone a season is a row of short cards that fill the width, and the picture shows in the open spaces between them. index.html gives each space its height. */
 #stops.leafy > :is(.stop, .milestone, .milestone.end) { margin-left: 0; } #stops.leafy > .stop { background: none; border: 0; box-shadow: none; padding: 0; pointer-events: none; }
@@ -761,16 +751,16 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=5"></script>
-<script src="matins.js?v=5"></script>
-<script src="deeper.js?v=5"></script>
-<script src="whose.js?v=5"></script>
-<script src="readings.js?v=5"></script>
-<script src="year.js?v=5"></script>
-<script src="lectionary.js?v=5"></script>
-<script src="sparrow.js?v=5"></script>
-<script src="scenes.js?v=5"></script>
-<script src="path.js?v=5"></script>
+<script src="setting-one.js?v=6"></script>
+<script src="matins.js?v=6"></script>
+<script src="deeper.js?v=6"></script>
+<script src="whose.js?v=6"></script>
+<script src="readings.js?v=6"></script>
+<script src="year.js?v=6"></script>
+<script src="lectionary.js?v=6"></script>
+<script src="sparrow.js?v=6"></script>
+<script src="scenes.js?v=6"></script>
+<script src="path.js?v=6"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -867,6 +857,8 @@ function label(name, max) {
   name.split(' ').flatMap(w => w.includes('-') && widthOf(w) > max ? w.split('-').map((v, k, a) => k < a.length - 1 ? v + '-' : v) : [w]).forEach(w => { const next = line + (line && !line.endsWith('-') ? ' ' : '') + w; if (line && widthOf(next) > max) { lines.push(line); line = w; } else line = next; });
   return [...lines, line];
 }
+const summits = () => live.tops.forEach(o => { const c = X(o.i) - slide, x = Math.max(o.half + 10, Math.min(F - o.half - 10, c)); o.e.querySelectorAll('tspan').forEach(t => t.setAttribute('x', (x + slide).toFixed(1))); o.e.style.opacity = Math.max(0, Math.min(1, (F / 2 + 30 - Math.abs(c - F / 2)) / 40)).toFixed(2); });   // in the close view on a phone
+const labels = () => { live.name = here; live.at = slide; live.names.forEach((e, i) => { e.classList.toggle('on', i === here); e.style.opacity = ((i === here ? 1 : .72) * Math.max(0, Math.min(1, (F / 2 - 6 - Math.abs(X(i) - slide - F / 2)) / 34))).toFixed(2); }); summits(); };   // the names under the circles and over the summits, as they stand at this place of the ridge
 let grip = null, swiped = 0;   // a thumb that is sliding the ridge, and when it last let go
 function draw() {
   /* On a phone the picture shows one stretch of the ridge, about five parts, with circles large enough for a thumb and the names of the parts under them. The whole ridge is drawn, wider than the window, and paint() slides it. The far hills and the sky stay where they are. (The phone review of Dec 29, 2026.) */
@@ -915,6 +907,8 @@ function draw() {
     things.map((o, k) => `<g class="thing" data-k="${k}">${o.draw}</g>`).join('') +
     `<circle id="spot" r="${r + 5}" fill="var(--rubric)" stroke="#fff" stroke-width="3"/>`;
   if (live.place !== placed()) { live.place = placed(); live.spot = here; } live.names = zoom ? [...$('hill').querySelectorAll('.pname')] : null; live.tops = zoom ? [...$('hill').querySelectorAll('.peak')].map((e, k) => ({ e, i: peaks[k][0], half: e.getComputedTextLength() / 2 })) : null; live.name = -1;
+  /* The picture has just been drawn afresh, and its two summit names are new. They are put in their places and given their strength at once, with no fading: while a thumb slid the ridge on a phone, they flashed at full strength in the wrong place each time a new part came to the middle (the pastor, Dec 29, 2026: "the text for the service of the word and sacrament keep glitching"). */
+  if (zoom) { live.tops.forEach(o => { o.e.style.transition = 'none'; }); labels(); live.tops.forEach(o => { void getComputedStyle(o.e).opacity; o.e.style.transition = ''; }); }
   dress(); perch(); paint(); stir(); weather();
 }
 
@@ -990,8 +984,7 @@ function paint() {
   const sx = zoom && SERVICE.sunrise ? slide.toFixed(1) : 0; $('light').setAttribute('transform', `translate(${sx} ${sun.toFixed(1)})`); $('rays').setAttribute('transform', `translate(${sx} ${sun.toFixed(1)}) rotate(${(live.pan * 5).toFixed(2)} ${cx.toFixed(1)} ${lightAt(here).toFixed(1)})`);
   $('far').setAttribute('transform', `translate(${(-rear()).toFixed(2)} 0)`);
   if (zoom || live.slid) { const to = zoom && slide ? `translateX(${(-slide).toFixed(1)}px)` : ''; live.slid = zoom; $('hill').style.transform = nest.style.transform = to; ['clouds', 'stars'].forEach(id => $(id).setAttribute('transform', `translate(${slide.toFixed(1)} 0)`));   // the ridge and the sparrow slide, and the sky stays
-    if (zoom && (live.name !== here || live.at !== slide)) { live.name = here; live.at = slide; live.names.forEach((e, i) => { e.classList.toggle('on', i === here); e.style.opacity = ((i === here ? 1 : .72) * Math.max(0, Math.min(1, (F / 2 - 6 - Math.abs(X(i) - slide - F / 2)) / 34))).toFixed(2); });
-      live.tops.forEach(o => { const c = X(o.i) - slide, x = Math.max(o.half + 10, Math.min(F - o.half - 10, c)); o.e.querySelectorAll('tspan').forEach(t => t.setAttribute('x', (x + slide).toFixed(1))); o.e.style.opacity = Math.max(0, Math.min(1, (F / 2 + 30 - Math.abs(c - F / 2)) / 40)).toFixed(2); }); } }   // the name of a summit stays whole: it keeps inside the window while its summit is in sight, and fades when the summit has gone (it used to be cut off at the edge: "Service of the Wor")   // a name that would be cut off by the edge of the window fades out before it gets there
+    if (zoom && (live.name !== here || live.at !== slide)) labels(); }   // the name of a summit stays whole: it keeps inside the window while its summit is in sight, and fades when the summit has gone (it used to be cut off at the edge: "Service of the Wor")   // a name that would be cut off by the edge of the window fades out before it gets there
 }
 function frame(t) {
   if (!W || root.dataset.view) { live.on = false; return; }

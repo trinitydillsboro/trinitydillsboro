@@ -5,7 +5,7 @@ window.TRAIL = (() => {
   const TAU = Math.PI * 2, f = n => n.toFixed(1);
   const SEAS = ['advent', 'christmas', 'epiphany', 'lent', null, 'easter', 'pentecost'];   // the scene above each season; Holy Week has the three crosses
   const TINT = ['#2B4D88', null, '#2E6B3A', '#5B3B8C', '#8E1B2C', null, '#2E6B3A'];   // null: white and gold
-  const wash = c => c ? `color-mix(in oklab, ${c} 15%, var(--paper))` : '#F9F2DE', land = c => c ? `color-mix(in oklab, ${c} 30%, var(--paper))` : '#F1E4BC', rim = c => c || '#C9A02A';
+  const wash = c => c ? `color-mix(in oklab, ${c} 15%, var(--paper))` : 'var(--L, #F9F2DE) var(--D, #2B2515)', land = c => c ? `color-mix(in oklab, ${c} 30%, var(--paper))` : 'var(--L, #F1E4BC) var(--D, #473B19)', rim = c => c || '#C9A02A';   /* white and gold (Christmas, Easter): pale gold land on a light page, and on a dark page a dark land warm with gold (the pastor, Dec 29, 2026: "too bright for the dark mode") */
   /* How much room a scene takes, in its own units: how far up, how wide, and (at Easter, where the tempter lies bound below) how far down. */
   const ROOM = { advent: [37, 126], christmas: [76, 148], epiphany: [76, 146], lent: [42, 108], easter: [58, 154], pentecost: [38, 156] };
   const SKY = [['star', 'star', 'flake'], ['flake', 'flake', 'star'], ['star'], ['drop'], ['drop'], ['bloom'], ['leaf', 'seed']];
@@ -106,6 +106,10 @@ window.TRAIL = (() => {
     if (leafy) { let sd = 0; g.forEach((q, k) => { const L = o.leaves[k], zt = k ? gapTop(k) + 26 : y0 + 9, zb = zt + OVER; legs.push([k ? gapTop(k) : y0, zt, sd, sd], [zt, zb, sd, 1 - sd], [zb, L[0][0], 1 - sd, 1 - sd]); info[k] = { zt, zb, from: sd, side: 1 - sd, gaps: [] }; sd = 1 - sd;
         L.forEach(([t, b], n) => { const stay = k === last && n === L.length - 1 && !sd; legs.push([t, b, sd, stay ? sd : 1 - sd]); if (!stay) sd = 1 - sd; if (n < L.length - 1) { legs.push([b, L[n + 1][0], sd, sd]); info[k].gaps.push(sd); } }); });
       legs.push([g[last].bottom, fin.y, sd, -1]); }
+    /* Christ's coming stands under the last card: under its middle if the path and the church at the end leave room there, else as near to them as it can, and never farther out than the card's right edge. (the pastor, Dec 29, 2026: "Can we move the second coming scene more towards the path and under the text box. It looks far out on its own towards the right hand of the page on the desktop.") */
+    const skyAt = () => { const v = SCENES.path.coming, lastB = g[last].bottom, k2 = small ? Math.min(1.9, (W - 76) / v.wide) : Math.min(2.1, (W / 2 - 96) / v.wide), b = lastB + (small ? 26 : 44) + v.up * k2, half = v.wide * k2 / 2; if (small) return [64 + (W - 64) / 2, b, k2];
+      let hi = -1e9; for (let y = b - v.up * k2 - 12; y <= b + 22; y += 6) hi = Math.max(hi, x(y));
+      return [Math.min(Math.min(W - 22, g[last].r) - half, Math.max((g[last].l + g[last].r) / 2, hi + 40 + half, b + 16 > door.y - 136 ? door.x + 72 + half : 0)), b, k2]; };
     const lx = y => { const [y1, y2, a, b] = legs.find(e => y <= e[1]) || legs.at(-1); return mix(X(a), b < 0 ? fin.x : X(b), ease((y - y1) / (y2 - y1 || 1))) + 4 * Math.sin(y / lam * TAU) * Math.max(0, Math.min(1, (y - y0) / 90, (fin.y - y) / 90)); };
     const x = y => {
       if (leafy) return lx(y);
@@ -162,7 +166,7 @@ window.TRAIL = (() => {
         tops.forEach(([id, it], n) => { const high = tops.length > 1 && !n; for (const less of [1, .85, .72, .6]) { const k2 = Math.min(2, 88 / it.tall) * less, edge = it.wide * k2 + 16, up = zt + Math.max(it.tall * k2 - 4, 46);
             const at = (high ? [[far(Math.max(edge, W * .22)), up], [far(edge), up], [far(Math.max(edge, W * .22)), zt + OVER * .5], [far(edge), zt + OVER * .5]] : [[near(Math.max(edge, W * .2)), zb - 2], [near(edge), zb - 2], [near(W * .2 + 84), zb + 2], [near(edge), zb - 30]]).find(([a, b]) => clear(it, a, b, k2)); if (at) { put(it, at[0], at[1], k2, id); return; } } }); }
       else if (small) { const high = gy - up * s - top2; if (list[1] && high > 150) put(list[1], W * .7, top2 + high * .78, Math.min(1.5, (high * .55) / list[1].tall)); if (high > 110) put(list[0], Math.max(64 + list[0].wide * 1.4 + 12, W * .3), top2 + Math.min(high * .52, 120), 1.4); }
-      const hall = () => { const v = SCENES.path.worship, far = SCENES.path.coming, sky = W - 22 - far.wide * Math.min(2.1, (W / 2 - 96) / far.wide) - 18; let best = null;
+      const hall = () => { const v = SCENES.path.worship, far = SCENES.path.coming, sky = skyAt()[0] - far.wide * Math.min(2.1, (W / 2 - 96) / far.wide) / 2 - 18; let best = null;
         for (let k2 = 2; k2 >= .95 && !best; k2 -= .1) for (let b = q.bottom + 34 + v.up * k2; b <= door.y + 26 && !best; b += 8) { let lo = 1e9, hi = -1e9; for (let y = b - v.up * k2 - 12; y <= b + 22; y += 6) { const a = x(y); lo = Math.min(lo, a); hi = Math.max(hi, a); }
           for (const [l, r] of [[10, lo - 34], [hi + 34, sky]]) { const w = v.wide * k2 + 12; if (r - l < w) continue; const a = (l + r) / 2, box = [a - w / 2 - 8, b - v.up * k2 - 8, a + w / 2 + 8, b + 16 + (v.down || 0) * k2]; if (!boxes.some(o => box[2] > o[0] && box[0] < o[2] && box[3] > o[1] && box[1] < o[3]) && !(box[2] > door.x - 64 && box[0] < door.x + 64 && box[3] > door.y - 136)) { best = [a, b, k2]; break; } } }
         return best; };
@@ -221,7 +225,7 @@ window.TRAIL = (() => {
     });
 
     /* Over the end of the path, the Last Day: Christ comes on the clouds with angels and trumpets. The last Sundays of the church year look for it. */
-    { const v = SCENES.path.coming, lastB = g[last].bottom, k2 = small ? Math.min(1.9, (W - 76) / v.wide) : Math.min(2.1, (W / 2 - 96) / v.wide), a = small ? 64 + (W - 64) / 2 : W - 22 - v.wide * k2 / 2, b = lastB + (small ? 26 : 44) + v.up * k2;
+    { const v = SCENES.path.coming, [a, b, k2] = skyAt();
       boxes.push([a - v.wide * k2 / 2 - 8, b - v.up * k2 - 8, a + v.wide * k2 / 2 + 8, b + 16]);
       scenes.push(`<g class="vista" data-say="${say(v.says)}" transform="translate(${f(a)} ${f(b)}) scale(${k2.toFixed(2)})">${v.art()}</g>`); }
 
