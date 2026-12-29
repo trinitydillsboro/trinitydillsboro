@@ -128,9 +128,9 @@ window.TRAIL = (() => {
     g.forEach((q, k) => {
       const top = gapTop(k), bot = q.top, c = TINT[k], key = SEAS[k], [up, wide] = key ? ROOM[key] : [46, 86];
       const down = key === 'easter' ? (small ? 58 : 74) : 16, room = (bot - top) * (small ? .5 : .55) - 14, s = leafy ? chief(k, W)[0] : Math.min(small ? 1.9 : 2.5, room / (up + down), ((small ? W - 76 : q.r - q.l) - 24) / wide);
-      const mx = leafy ? (info[k].side ? 8 : SIDE) + (W - SIDE - 8) / 2 : small ? 64 + (W - 64) / 2 : (q.l + q.r) / 2, gy = bot - down * s, drop = u => 10 * (u / 95) ** 2, half = Math.max(wide / 2 + 40, 105) * s;
+      const mx = leafy ? (info[k].side ? 8 : SIDE) + (W - SIDE - 8) / 2 : small ? 64 + (W - 64) / 2 : (q.l + q.r) / 2, gy = bot - down * s, drop = u => 10 * (u / 95) ** 2, wish = Math.max(wide / 2 + 40, 105) * s, half = small || leafy ? Math.max(wish, mx + 8, W - mx + 8) : Math.min(wish, (q.r - q.l) / 2 - 4);   /* beside the path the hill is never wider than the card it goes down behind (the pastor, Dec 29, 2026: "Can we fix this so that land doesn't overhang"); on a phone it runs out of the window on both sides */
       /* the hill that the scene stands on; its foot goes down behind the card */
-      let m = ''; for (let a = -half; a <= half; a += 10) m += `${m ? 'L' : 'M'}${f(mx + a)} ${f(gy + drop(a / s) * s)}`;
+      let m = ''; for (let n = Math.ceil(half / 5), i = 0; i <= n; i++) { const a = -half + 2 * half * i / n; m += `${m ? 'L' : 'M'}${f(mx + a)} ${f(gy + drop(a / s) * s)}`; }   /* even steps, so that the hill ends as far from the card's right edge as from its left */
       const hatch = [1, 2, 3].map(n => { let h = ''; for (let a = -half * (1 - n * .16); a <= half * (1 - n * .16); a += 14) h += `${h ? 'L' : 'M'}${f(mx + a)} ${f(gy + n * 15 + drop(a / s) * s * 1.25)}`; return `<path d="${h}" fill="none" stroke="${rim(c)}" stroke-opacity=".28" stroke-width="1.1"/>`; }).join('');
       const clip = `<clipPath id="t-clip${k}"><rect x="0" y="${f(top)}" width="${W}" height="${f(bot - top + 6)}"/></clipPath>`, cut = `clip-path="url(#t-clip${k})"`;   // the hill and its scene end where the card begins
       mounds.push(`${clip}<g ${cut}><path d="${m}V${f(bot + 60)}H${f(mx - half)}Z" fill="${land(c)}" stroke="${rim(c)}" stroke-opacity=".55" stroke-width="1.5"/>${hatch}</g>`);
