@@ -1307,6 +1307,18 @@ mark.blank {
     el.textContent = el.textContent.replace(/–/g, "\u2060–\u2060");
   });
 
+  /* Each list of readings leads to its day in the guide to the liturgy, where the readings are set out and explained (liturgy/#lectionary-<date>). A midweek service repeats the Gospel of the Sunday before it, and the guide opens that Sunday. */
+  Array.prototype.forEach.call(document.querySelectorAll(".svc[data-date]"), function (li) {
+    var list = li.querySelector(".readings-list");
+    if (!list || list.tagName === "A") return;
+    var a = document.createElement("a");
+    a.className = "readings-list";
+    a.href = "liturgy/#lectionary-" + li.getAttribute("data-date");
+    a.title = "About these readings, in our guide to the liturgy";
+    a.textContent = list.textContent;
+    list.parentNode.replaceChild(a, list);
+  });
+
   function fill(card, li, label, line) {
     if (!card || !li) return;
     var list = li.querySelector(".readings-list");
@@ -1316,7 +1328,7 @@ mark.blank {
     card.querySelector('[data-next="name"]').textContent = li.querySelector(".svc-name").textContent;
     card.querySelector('[data-next="order"]').textContent = li.querySelector(".svc-order").textContent;
     readings.hidden = !list;
-    if (list) readings.textContent = list.previousSibling.textContent + list.textContent;
+    if (list) { readings.textContent = list.previousSibling.textContent; readings.appendChild(list.cloneNode(true)); }
     card.hidden = false;
   }
   function day(li) { return new Date(li.getAttribute("data-date") + "T00:00:00"); }

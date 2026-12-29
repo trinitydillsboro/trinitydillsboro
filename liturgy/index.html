@@ -761,16 +761,16 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=4"></script>
-<script src="matins.js?v=4"></script>
-<script src="deeper.js?v=4"></script>
-<script src="whose.js?v=4"></script>
-<script src="readings.js?v=4"></script>
-<script src="year.js?v=4"></script>
-<script src="lectionary.js?v=4"></script>
-<script src="sparrow.js?v=4"></script>
-<script src="scenes.js?v=4"></script>
-<script src="path.js?v=4"></script>
+<script src="setting-one.js?v=5"></script>
+<script src="matins.js?v=5"></script>
+<script src="deeper.js?v=5"></script>
+<script src="whose.js?v=5"></script>
+<script src="readings.js?v=5"></script>
+<script src="year.js?v=5"></script>
+<script src="lectionary.js?v=5"></script>
+<script src="sparrow.js?v=5"></script>
+<script src="scenes.js?v=5"></script>
+<script src="path.js?v=5"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -1683,8 +1683,11 @@ $('back').addEventListener('click', () => { go(here - 1); toTop(); });
 $('next').addEventListener('click', () => { go(here + 1); toTop(); });
 $('list').addEventListener('click', e => { const a = e.target.closest('a'); if (a) { e.preventDefault(); read(find(a.hash)[1]); } });
 $('all').open = matchMedia('(min-width: 860px)').matches;
+/* A link from elsewhere may name a date: #lectionary-2027-01-03 opens the readings at the day kept on that date, or at the Sunday or feast before it (a midweek service repeats that Sunday's Gospel). The church website's list of services links here in this way (the pastor, Dec 29, 2026). */
+const readAt = hash => { const m = hash.match(/^#lectionary(?:-(\d{4})-(\d\d)-(\d\d))?$/); if (!m) return false; openReadings();
+  if (m[1]) { const n = LECTIONARY.tools.utc(+m[1], +m[2], +m[3]), d = LECTIONARY.days.findLast(x => x.n <= n && !x.also); if (d) LECTIONARY.to(d); history.replaceState(null, '', '#lectionary'); } return true; };
 addEventListener('hashchange', () => {
-  if (location.hash === '#lectionary') { openReadings(); return scrollTo({ top: 0, behavior: 'instant' }); }
+  if (readAt(location.hash)) return scrollTo({ top: 0, behavior: 'instant' });
   const year = location.hash.match(/^#church-year(?:-(.+))?$/); if (year) { openYear(year[1]); if (!year[1]) scrollTo({ top: 0, behavior: 'instant' }); return; }
   const to = find(location.hash); if (to) open(...to);
 });
@@ -1913,7 +1916,7 @@ let openYear = () => {};
 }
 
 open(...(find(location.hash) || ['setting-one', 0])); tips();
-if (location.hash === '#lectionary') openReadings();
+readAt(location.hash);
 { const m = location.hash.match(/^#church-year(?:-(.+))?$/); if (m) openYear(m[1]); }
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const slim = () => document.querySelectorAll('.strip').forEach(e => {
