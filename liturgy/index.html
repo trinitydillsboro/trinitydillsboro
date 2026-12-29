@@ -101,11 +101,12 @@ select { min-height: 44px; font-size: 1rem; padding: 0 2.2rem 0 0.75rem; border:
 :root[data-season=christmas] #air { border-color: var(--L, #A89A78) var(--D, #15120A); } :root[data-season=lent] #air { color: var(--L, #6E5C94) var(--D, #B9A9DB); } :root[data-season=easter] #air { color: var(--L, #F6B9C6) var(--D, #EFA9BA); border-color: var(--L, #A8566B) var(--D, #5E2836); } :root[data-season=pentecost] #air { border-color: var(--L, #5F7A60) var(--D, #0F1610); }
 #clouds { fill: var(--L, #FFFFFF) var(--D, color-mix(in srgb, var(--sky), #FFFFFF 14%)); stroke: var(--accent); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; } :root[data-season=lent] #clouds { fill: var(--L, #D9D0E6) var(--D, #3B3150); } :root[data-season=advent] #clouds { fill: var(--L, #F4F7FB) var(--D, #2A3547); }
 #stars { fill: var(--L, #D9A21B) var(--D, #F3D27A); stroke: var(--L, #7A5A0C) var(--D, #3A2C08); stroke-width: 0.8; stroke-linejoin: round; }
+.map.walks { touch-action: pan-y; }   /* said on the box as well as on the drawing in it: Safari on an iPhone does not always keep it on a drawing */
 #hill { display: block; width: 100%; height: clamp(250px, 28vw, 370px); cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 #hill:focus-visible { outline-offset: -4px; }
 /* The sparrow (Psalm 84:3). It hops along the ridge with the reader, wears the color of the season, sings at the hymns, and bows its head at the prayers. */
 #bird { transform-origin: 50% 100%; }
-#nest { position: relative; z-index: 2; height: 0; overflow-x: clip; }  /* at the top left corner of the map, as wide as the window. Clipped at the sides: a sparrow caught in the air beyond the right edge, while the ridge slid a long way, made the page wider than the window for a moment. */
+#nest { position: relative; z-index: 2; height: 0; }  /* at the top left corner of the map, as wide as the window. It must NOT clip: on a phone it slides with the ridge, and a clip of its own slid away with it and hid the sparrow from the fourth part on. The body clips at the window's edge instead (see `html { overflow-x: hidden }`). */
 #bird { position: absolute; left: 0; top: 0; z-index: 2; width: 52px; height: 48px; margin: -48px 0 0 -26px; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; }
 #bird svg { display: block; width: 100%; height: 100%; overflow: visible; }
 #turn { transform-origin: 26px 24px; }
@@ -118,7 +119,7 @@ select { min-height: 44px; font-size: 1rem; padding: 0 2.2rem 0 0.75rem; border:
 #bird .cuff { fill: #FBF7EE; } #bird .knit { fill: none; stroke-width: 1; opacity: 0.55; } #bird .wear .trim { fill: none; stroke: var(--trim); stroke-width: 1.7; } #bird .hem { opacity: 0; } :root:is([data-season=christmas], [data-season=easter]) #bird .hem { opacity: 1; }
 #bird.bows .head { transform: translate(1px, 3px) rotate(24deg); } #bird:is(.bows, .shines) .lid { opacity: 1; } #bird:is(.bows, .shines) .eye { opacity: 0; }
 /* What else it does at the parts of the service (SPARROW.does in sparrow.js). Each has a pose, which is all that shows with reduced motion. The movements come below. */
-#bird .prop, #bird .word, #bird .drop { opacity: 0; } #bird .prop { transition: opacity 0.3s; } #bird .body { transform-origin: 26px 46px; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.6, 1); } #bird .wing { transition: transform 0.35s; } #bird.crouches .body { transform: scale(1.06, 0.84) rotate(-4deg); transition: transform 0.13s ease-out; } #bird .page { transform-origin: 43.5px 39px; }
+#bird .prop, #bird .word, #bird .drop { opacity: 0; } #bird .prop { transition: opacity 0.3s; } #bird :is(.prop, .drop, .song) { pointer-events: none; }   /* what it holds, and what is not shown, takes no thumb: only the sparrow itself is touched */ #bird .body { transform-origin: 26px 46px; transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.6, 1); } #bird .wing { transition: transform 0.35s; } #bird.crouches .body { transform: scale(1.06, 0.84) rotate(-4deg); transition: transform 0.13s ease-out; } #bird .page { transform-origin: 43.5px 39px; }
 #bird.studies .book, #bird.hushes .palm, #bird.brings .twig, #bird.lifts .heart, #bird.gives .grain, #bird.teaches .chick, #bird.shines .glow { opacity: 1; } #bird.teaches .chick { transition-delay: 0.55s; }
 #bird.studies .head { transform: translate(1px, 1px) rotate(17deg); } #bird.listens .head { transform: rotate(13deg); } #bird.listens .wing { transform: rotate(84deg) scale(1.15); } #bird.rises .body { transform: scale(0.95, 1.13); } #bird.rises .head { transform: rotate(-7deg); }
 #bird.lifts .head { transform: rotate(-17deg); } #bird.lifts .wing { transform: rotate(58deg); } #bird.gives .head { transform: rotate(15deg); } #bird.shines .head { transform: rotate(-13deg); } #bird.teaches .head { transform: rotate(12deg); }
@@ -126,7 +127,9 @@ select { min-height: 44px; font-size: 1rem; padding: 0 2.2rem 0 0.75rem; border:
 .say { position: absolute; z-index: 3; width: max-content; max-width: min(17rem, calc(100% - 3.5rem)); margin: 0; padding: 0.55rem 0.85rem; color: var(--ink); font-size: 0.9375rem; line-height: 1.45; text-align: center; pointer-events: none; }
 .say svg { position: absolute; z-index: -1; left: 0; top: 0; overflow: visible; fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; } .say { isolation: isolate; } .say:empty, .tag:empty { display: none; }
 /* Down the page it is never in front of words. It is on a sheet of its own that lies under every box (#roam), so it passes behind them, and it looks out only where nothing is written. Its own words lie on top (#aloud). */
-body { overflow-x: clip; } #roam, #aloud { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 0; } #aloud { z-index: 4; pointer-events: none; } #roam.front { z-index: 2; } #roam { overflow-x: clip; } #bird.rides { touch-action: none; }
+html { overflow-x: hidden; } body { overflow-x: clip; }   /* With a value of its own on html, the body's clip is the body's own and no longer the window's: whatever reaches past the window's edge (a sparrow in the air, the ridge on a phone) is cut there and cannot make the page wider, so an iPhone has nothing to pan sideways to. */
+@supports not (overflow: clip) { body, .map, .strip { overflow-x: hidden; } }   /* iPhones before iOS 16 do not know `clip` */
+#roam, #aloud { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 0; } #aloud { z-index: 4; pointer-events: none; } #roam.front { z-index: 2; } #roam { overflow-x: clip; } #bird.rides { touch-action: none; }
 :is(.bible, .tip, p.note, #part figure img, .deep section, .cards > div, #wheel, #ledge) { position: relative; z-index: 1; }
 /* The church on the far hill */
 #hillsign * { stroke-linejoin: round; stroke-linecap: round; } #hillsign :where(:not(.own)) { stroke: var(--L, #33241A) var(--D, #0F0C0A); } #hillsign :where(:not([stroke-width])) { stroke-width: 1.2; } #hillsign .ns:not(.own) { stroke: none; }
@@ -758,16 +761,16 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=3"></script>
-<script src="matins.js?v=3"></script>
-<script src="deeper.js?v=3"></script>
-<script src="whose.js?v=3"></script>
-<script src="readings.js?v=3"></script>
-<script src="year.js?v=3"></script>
-<script src="lectionary.js?v=3"></script>
-<script src="sparrow.js?v=3"></script>
-<script src="scenes.js?v=3"></script>
-<script src="path.js?v=3"></script>
+<script src="setting-one.js?v=4"></script>
+<script src="matins.js?v=4"></script>
+<script src="deeper.js?v=4"></script>
+<script src="whose.js?v=4"></script>
+<script src="readings.js?v=4"></script>
+<script src="year.js?v=4"></script>
+<script src="lectionary.js?v=4"></script>
+<script src="sparrow.js?v=4"></script>
+<script src="scenes.js?v=4"></script>
+<script src="path.js?v=4"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -1601,11 +1604,14 @@ const point = e => roam.on || zoom && performance.now() - swiped < 350 ? 0 : e.t
 $('hill').addEventListener('click', point);
 $('hill').addEventListener('pointermove', e => { if (e.buttons && !zoom) point(e); });
 /* In the close view on a phone a thumb slides the ridge along, and the part that comes to the middle is opened. When the thumb lets go, that part settles in the middle. A tap on a circle or on its name goes there. */
-$('hill').addEventListener('pointerdown', e => { if (zoom && !roam.on) grip = { id: e.pointerId, x: e.clientX, from: slide, moved: false }; });
-$('hill').addEventListener('pointermove', e => { if (!grip || e.pointerId !== grip.id) return; const dx = e.clientX - grip.x; if (!grip.moved && Math.abs(dx) < 8) return;
+/* On an iPhone (the pastor, Dec 29, 2026: "I'm still having trouble with the scrolling across … on the iPhone"): (1) a slide may begin on the sparrow, which stands in the middle where a thumb lands; (2) the moves are heard on the window, wherever the thumb began; (3) Safari does not always keep `touch-action` on a drawing, so a sideways move is also claimed by hand (`touchmove` below), or the phone takes the thumb for itself and the ridge lets go. */
+const grab = e => { if (zoom && !roam.on && e.isPrimary !== false) grip = { id: e.pointerId, x: e.clientX, y: e.clientY, from: slide, moved: false }; };
+$('hill').addEventListener('pointerdown', grab); $('bird').addEventListener('pointerdown', e => { if ($('bird').parentElement === nest) grab(e); });
+[picture, nest].forEach(el => el.addEventListener('touchmove', e => { if (!grip || !e.cancelable) return; const t = e.touches[0]; if (grip.moved || Math.abs(t.clientX - grip.x) > Math.abs(t.clientY - grip.y)) e.preventDefault(); }, { passive: false }));
+addEventListener('pointermove', e => { if (!grip || e.pointerId !== grip.id) return; const dx = e.clientX - grip.x; if (!grip.moved && Math.abs(dx) < 8) return;
   if (!grip.moved) { grip.moved = true; try { $('hill').setPointerCapture(e.pointerId); } catch (err) {} }
   slide = Math.max(0, Math.min(W - F, grip.from - dx)); const i = Math.max(0, Math.min(last, Math.round(T(slide + F / 2)))); if (i !== here) go(i); paint(); });
-['pointerup', 'pointercancel'].forEach(k => $('hill').addEventListener(k, e => { if (!grip || e.pointerId !== grip.id) return; if (grip.moved) swiped = performance.now(); grip = null; stir(); }));   // sliding along the ridge
+['pointerup', 'pointercancel'].forEach(k => addEventListener(k, e => { if (!grip || e.pointerId !== grip.id) return; if (grip.moved) swiped = performance.now(); grip = null; stir(); }));   // sliding along the ridge
 const where = e => { const q = $('hill').getBoundingClientRect(); return { x: Math.min(W, Math.max(0, e.clientX - q.left)), y: e.clientY - q.top }; };
 [picture, $('bird')].forEach(el => {
   el.addEventListener('pointermove', e => { if (e.pointerType === 'touch' && !e.buttons || roam.on || zoom) return; e.target.closest('.season label, .season select') ? over(null) : over(where(e), el !== picture && !e.buttons && dotAt(e) < 0); });
