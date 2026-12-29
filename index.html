@@ -217,6 +217,8 @@ a:focus-visible, .btn:focus-visible {
   padding-block: 0.2rem;
 }
 .nav a:hover { text-decoration: underline; }
+/* Ten items: a little tighter on wide screens, so that the name and the menu still share one row. */
+@media (min-width: 62.01rem) { .site-header .wrap { gap: 0.35rem 1rem; } .nav ul { gap: 0.2rem 0.85rem; } .nav a { font-size: 0.9rem; } }
 /* Phones and narrow tablets: the church name scrolls away with the page, and only the menu stays pinned, on one row that slides sideways. */
 @media (max-width: 62rem) {
   .site-header {
@@ -759,6 +761,7 @@ mark.blank {
         <li><a href="#beliefs">Beliefs</a></li>
         <li><a href="psalms/">Psalms</a></li>
         <li><a href="devotions/">Devotions</a></li>
+        <li><a href="liturgy/">Liturgy</a></li>
         <li><a href="#watch">Watch</a></li>
         <li><a href="#news">News &amp; Events</a></li>
         <li><a href="#give">Give</a></li>
@@ -903,6 +906,7 @@ mark.blank {
           <div class="part">
             <h3>Worship</h3>
             <p>Our services follow the historic liturgy of the church from Lutheran Service Book, the hymnal we use every Sunday. The bulletin has the order of service, so you can follow along, sing, or simply listen.</p>
+            <p>New to the liturgy? <a href="liturgy/">Walk through the service</a> part by part before you come.</p>
           </div>
           <div class="part">
             <h3>The Lord's Supper</h3>
