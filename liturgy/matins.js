@@ -26,8 +26,8 @@ const SERVICE = SERVICES.matins = {
   parts: [
     { id: 'opening-versicles', plain: 'Lord, open my lips', section: 0, name: 'Opening Versicles', say: 'VER-sih-kulz', page: 'Page 219', posture: 'Stand', who: 'answer',
       now: 'The service begins with a prayer, which we speak back and forth. We ask God to open our lips so that we can praise Him. Then we ask Him to come quickly and help us.',
-      ref: 'Psalm 51:15', verse: 'O Lord, open my lips,\n  and my mouth shall show forth Your praise.',
-      ref2: 'Psalm 70:1', verse2: 'Make haste, O God, to deliver me;\n  make haste to help me, O LORD.',
+      ref: 'Psalm 51:15', verse: 'O Lord, open my lips,\n  and my mouth· shall show forth Your praise.',
+      ref2: 'Psalm 70:1', verse2: 'Make haste, O God,· to deliver me;\n  make haste to help me,· O LORD.',
       why: 'A versicle is a short verse. One person begins it and everyone else finishes it.\nThese two verses come from the Psalms, and Christians have begun their daily prayers with them for more than a thousand years. Monks got out of bed in the dead of night to pray, and on the way to the chapel they were already saying, “Make haste, O God.” Before we say anything about God, we ask Him to give us the words.',
       tip: 'Matins does not open with a hymn, as many services do. The first words are this short prayer.',
       picture: ['zechariah-writes', 'Zechariah has not been able to speak for months. He writes that his son’s name is John.'] },
@@ -43,14 +43,14 @@ const SERVICE = SERVICES.matins = {
 
     { id: 'venite', plain: 'Oh, come, let us sing', section: 0, name: 'Venite', say: 'veh-NEE-tay', page: 'Page 220', posture: 'Stand', who: 'answer',
       now: 'We sing the great morning psalm of the Church. We call one another to come to God with joy and to bow down before Him.',
-      ref: 'Psalm 95:1–2', verse: 'Oh, come, let us sing to the LORD;\n  let us make a joyful noise to the rock of our salvation.\nLet us come before His presence with thanksgiving,\n  and make a joyful noise to Him with psalms.',
-      ref2: 'Psalm 95:6–7', verse2: 'Oh, come, let us worship and bow down;\n  let us kneel before the LORD our Maker.\nFor He is our God,\n  and we are the people of His pasture, and the sheep of His hand.',
+      ref: 'Psalm 95:1–2', verse: 'Oh, come, let us sing· to the LORD;\n  let us make a joyful noise· to the rock· of our salvation.\nLet us come· before His presence· with thanksgiving,\n  and make a joyful noise· to Him with psalms.',
+      ref2: 'Psalm 95:6–7', verse2: 'Oh, come, let us worship· and bow down;\n  let us kneel· before the LORD· our Maker.\nFor He is our God,\n  and we are the people· of His pasture,· and the sheep of His hand.',
       why: 'Venite is Latin for “O come.” By the early 500s Psalm 95 was the fixed psalm for the start of the day in Rome, and it still opens the singing at Matins today.\nThe psalm gives us two reasons to come. God made the hills and the sea, and He made us. And He is our Shepherd, and we are His sheep.',
       tip: 'The tune is a chant, so several words may be sung on one note. If that is new to you, listen to the first verse and join in when you are ready.' },
 
     { id: 'psalm', plain: 'We pray the Psalms', section: 0, name: 'Psalm', page: 'On the insert', posture: 'Stand', who: 'both',
       now: 'The psalm changes from week to week. We speak it back and forth. A short verse, called the antiphon, comes at the beginning and again at the end.',
-      ref: 'Psalm 92:1–2', verse: 'It is a good thing to give thanks to the LORD,\n  and to sing praises to Your name, O Most High,\nto show forth Your lovingkindness in the morning,\n  and Your faithfulness every night.',
+      ref: 'Psalm 92:1–2', verse: 'It is a good thing· to give thanks to the LORD,\n  and to sing praises· to Your name,· O Most High,\nto show forth· Your lovingkindness· in the morning,\n  and Your faithfulness· every night.',
       why: 'The psalms are prayers, and they are God’s Word too. God gives us the words, and we pray them back to Him.\nIn the 500s Benedict wrote a rule for monks, and in it they prayed all 150 psalms every week. When the Reformation came, Lutherans kept much of this pattern, with Psalms 1 to 109 in the morning service and Psalms 110 to 150 in the evening. We pray one psalm or part of one, and we finish it with “Glory be to the Father.”',
       tip: 'The psalm is printed on the insert in your bulletin.',
       picture: ['david-psalms', 'King David sings a psalm with his harp, and the words are written down.'] },
@@ -66,7 +66,7 @@ const SERVICE = SERVICES.matins = {
     { id: 'responsory', plain: 'We answer God’s Word', section: 1, name: 'Responsory', say: 're-SPON-suh-ree', page: 'Page 221', posture: 'Sit', who: 'answer',
       now: 'We answer the readings with more words from the Bible. They say that God’s Word stands forever and that those who hear it are blessed. Between the verses we say that we love the house where God’s glory dwells.',
       ref: 'Luke 11:28', verse: 'Blessed are those who hear the word of God, and keep it.',
-      ref2: 'Psalm 26:8', verse2: 'LORD, I have loved the habitation of Your house,\n  and the place where Your glory dwells.',
+      ref2: 'Psalm 26:8', verse2: 'LORD, I have loved· the habitation· of Your house,\n  and the place· where Your glory dwells.',
       why: 'There were once nearly 850 responsories, and a different one followed each reading. The Lutheran reformers usually kept just one, after the last reading.\nIt gives us time to take in what we have heard. God’s Word is like good food, and it is better not to hurry.',
       tip: 'The leader begins with a verse, and everyone answers with the same words each time.',
       notes: { lent: 'Lent has its own responsory. It speaks of Christ, who was given up to death for our sins.', easter: 'Easter has its own responsory. It says that Christ is risen, and it ends with Alleluias.' },
@@ -74,12 +74,12 @@ const SERVICE = SERVICES.matins = {
         lent: { page: 'Pages 221–222',
           now: 'We answer the readings with more words from the Bible. In Lent they tell us that Jesus speaks to the Father for us, and that the one whose sin is forgiven is blessed.',
           ref: '1 John 2:1–2', verse: 'And if any man sins, we have an Advocate with the Father, Jesus Christ the righteous. And He is the propitiation for our sins, and not for ours only, but also for the sins of the whole world.',
-          ref2: 'Psalm 32:1', verse2: 'Blessed is he whose transgression is forgiven,\n  whose sin is covered.',
+          ref2: 'Psalm 32:1', verse2: 'Blessed is he· whose transgression· is forgiven,\n  whose sin is covered.',
           why: 'There were once nearly 850 responsories, and a different one followed each reading. The Lutheran reformers usually kept just one, after the last reading.\nThe Lenten verses use two large words. An advocate is someone who speaks for you when you are accused. A propitiation is a sacrifice that turns away God’s anger. Jesus is both.' },
         easter: { page: 'Pages 221–222',
           now: 'We answer the readings with more words from the Bible. In this season they tell us that Christ is risen from the dead, and they call us to sing to the Lord and give Him glory.',
           ref: '1 Corinthians 15:20', verse: 'But now is Christ risen from the dead, and become the firstfruits of those who slept.',
-          ref2: 'Psalm 96:2', verse2: 'Sing to the LORD, bless His name;\n  show forth His salvation from day to day.',
+          ref2: 'Psalm 96:2', verse2: 'Sing to the LORD,· bless His name;\n  show forth His salvation· from day to day.',
           why: 'There were once nearly 850 responsories, and a different one followed each reading. The Lutheran reformers usually kept just one, after the last reading.\nThe firstfruits are the first part of the harvest, and they promise that the rest is coming. Jesus rose first, and He will raise all who belong to Him.' } },
       picture: ['mary-and-martha', 'Mary sits at Jesus’ feet to hear His word. Martha is busy with her work.'] },
 
@@ -138,14 +138,14 @@ const SERVICE = SERVICES.matins = {
 
     { id: 'collects', plain: 'Prayers for the day', section: 2, name: 'Collects', say: 'KAH-lekts', page: 'Page 228', posture: 'Stand', who: 'answer',
       now: 'The pastor prays the Collect of the Day, one short prayer that fits this Sunday. The hymnal follows it with the Collect for Grace. It thanks God for bringing us safely to this morning, and it asks Him to keep us from sin and danger until night.',
-      ref: 'Psalm 102:1', verse: 'Hear my prayer, O LORD,\n  and let my cry come to You.',
+      ref: 'Psalm 102:1', verse: 'Hear my prayer, O LORD,\n  and let my cry· come to You.',
       ref2: 'Lamentations 3:22–23', verse2: 'It is of the LORD’s mercies that we are not consumed, because His compassions fail not. They are new every morning; great is Your faithfulness.',
       why: 'A collect gathers the prayers of everyone into a few words. The Collect for Grace is found in prayer books from the 600s and 700s, and it may be older than that. It came into English in the Book of Common Prayer.\nIt asks for two kinds of help, because a new day brings two kinds of trouble. We ask God to guard us from what could hurt us and from the wrong we might do.' },
 
     { id: 'benedicamus', plain: 'Let us bless the Lord', section: 2, name: 'Benedicamus', say: 'ben-eh-dih-KAH-moos', page: 'Page 228', posture: 'Stand', who: 'answer',
       now: 'The service is nearly over. We are called one more time to bless the Lord, and we answer with thanks.',
-      ref: 'Psalm 103:1', verse: 'Bless the LORD, O my soul,\n  and all that is within me, bless His holy name.',
-      ref2: 'Psalm 41:13', verse2: 'Blessed be the LORD God of Israel\n  from everlasting, and to everlasting. Amen, and Amen.',
+      ref: 'Psalm 103:1', verse: 'Bless the LORD, O my soul,\n  and all that is within me,· bless His holy name.',
+      ref2: 'Psalm 41:13', verse2: 'Blessed be the LORD· God of Israel\n  from everlasting,· and to everlasting.· Amen, and Amen.',
       why: 'Benedicamus is Latin for “let us bless.” Since about the year 1000 the daily services of the Church have ended this way. The Psalms do something like it. They are divided into five books, and each of the first four ends by blessing the LORD.\nWhen God blesses us, He gives us something. When we bless Him, we thank Him for what He has given.' },
 
     { id: 'benediction', plain: 'God blesses us', section: 2, name: 'Benediction', page: 'Page 228', posture: 'Stand', who: 'give',
@@ -156,7 +156,7 @@ const SERVICE = SERVICES.matins = {
 
     { id: 'closing-hymn', plain: 'We go out singing', section: 2, name: 'Closing Hymn', page: 'Number in the bulletin', posture: 'Sit', who: 'answer',
       now: 'We sing one more hymn, and Matins is over. The Lord’s Supper is offered afterward, in a short service of its own.',
-      ref: 'Psalm 113:3', verse: 'From the rising of the sun to the going down of the same\n  the LORD’s name is to be praised.',
+      ref: 'Psalm 113:3', verse: 'From the rising of the sun· to the going down· of the same\n  the LORD’s name· is to be praised.',
       why: 'The service ends, and the praise goes on. God gives us people to serve at home, at work, and in our town, and we can thank Him there too.\nWe sit for this hymn. When it ends with a stanza in praise of the Father, the Son, and the Holy Spirit, we stand for that stanza.',
       tip: 'Trinity practices closed communion. If you are not a member of a Missouri Synod congregation and would like to receive the Lord’s Supper after Matins, please speak with the pastor first. Everyone is welcome to stay and say hello.' }
   ]

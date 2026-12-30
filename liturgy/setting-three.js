@@ -37,7 +37,7 @@ const SERVICE = SERVICES['setting-three'] = {
       now: 'The pastor calls us to draw near to God and confess our sins. We tell God the truth about ourselves, each one saying “I.” Then the pastor, by Christ’s command, forgives our sins. That forgiveness is as sure as if Christ our Lord dealt with us Himself.',
       why: 'For most of the Church’s history this was not part of the service. It was a preparation for it, and that is why it comes first. The confession we speak here was used in the Lutheran churches of Saxony, in Germany, and the pastors who founded our church body brought it with them. The power to forgive is not the pastor’s own. Jesus gave His Church the authority to forgive sins in His name. The hymnal lets people kneel or stand here, and at Trinity we stand.',
       tip: 'There is a quiet pause before the confession, so that each of us can think of our own sins before God. The hymnal prints two confessions side by side. We use the one on the left.',
-      ref2: 'Psalm 32:5', verse2: 'I acknowledged my sin to You, and my iniquity I have not hidden.\n  I said, I will confess my transgressions to the LORD; and You forgave the iniquity of my sin.',
+      ref2: 'Psalm 32:5', verse2: 'I acknowledged· my sin to You,· and my iniquity· I have not hidden.\n  I said, I will confess· my transgressions· to the LORD;· and You forgave· the iniquity of my sin.',
       rite: [['P', 'Beloved in the Lord! Let us draw near with a true heart and confess our sins unto God our Father, beseeching Him in the name of our Lord Jesus Christ to grant us forgiveness.'],
         ['P', 'Our help is in the name of the Lord,'], ['C', 'who made heaven and earth.'],
         ['P', 'I said, I will confess my transgressions unto the Lord,'], ['C', 'and You forgave the iniquity of my sin.'],
@@ -49,7 +49,7 @@ const SERVICE = SERVICES['setting-three'] = {
 
     from('introit', { page: 'Page 186',
       now: 'We enter with a psalm. Its verses change each week and tell us what the day is about. The pastor and the people speak them back and forth, and then we give glory to the Holy Trinity.',
-      rite: [['R', 'The verses of the Introit are on the insert in the bulletin. After them:'], ['C', 'Glory be to the Father and to the Son\n  and to the Holy Ghost;\nas it was in the beginning,\n  is now, and ever shall be, world without end. Amen.']] }),
+      rite: [['R', 'The verses of the Introit are on the insert in the bulletin. After them:'], ['C', 'Glory be to the Father· and to the Son\n  and to the Holy Ghost;\nas it was in the beginning,\n  is now,· and ever shall be,· world without end. Amen.']] }),
 
     from('kyrie', { page: 'Page 186',
       now: 'We call to our Lord for help. Three times we sing for mercy: “Lord, have mercy upon us. Christ, have mercy upon us. Lord, have mercy upon us.”',
@@ -62,7 +62,7 @@ const SERVICE = SERVICES['setting-three'] = {
       why: `The angels sang when Christ was born, and we take up their song because He comes to us here in His Word and His Supper. The Gloria was a morning hymn in the East by the 300s and was part of the service in the West by the 500s. ${THOU}`,
       notes: { advent: 'The Gloria rests in Advent, so that the angels’ song is fresh again at Christmas.', christmas: 'After resting in Advent, the angels’ song is back.', lent: 'The Gloria rests in Lent and returns at Easter.', easter: 'After resting in Lent, the Gloria is back.' },
       rite: [['P', 'Glory be to God on high:'],
-        ['C', 'and on earth peace, goodwill toward men.\nWe praise Thee, we bless Thee, we worship Thee,\nwe glorify Thee, we give thanks to Thee, for Thy great glory.\nO Lord God, heav’nly King, God the Father Almighty.\nO Lord, the only-begotten Son, Jesus Christ;\nO Lord God, Lamb of God, Son of the Father,\nthat takest away the sin of the world, have mercy upon us.\nThou that takest away the sin of the world, receive our prayer.\nThou that sittest at the right hand of God the Father, have mercy upon us.\nFor Thou only art holy; Thou only art the Lord.\nThou only, O Christ, with the Holy Ghost,\nart most high in the glory of God the Father. Amen.']] }),
+        ['C', 'and on earth peace,· goodwill toward men.\nWe praise Thee,· we bless Thee,· we worship Thee,\nwe glorify Thee,· we give thanks to Thee,· for Thy great glory.\nO Lord God, heav’nly King,· God the Father Almighty.\nO Lord, the only-begotten Son,· Jesus Christ;\nO Lord God, Lamb of God,· Son of the Father,\nthat takest away· the sin of the world,· have mercy upon us.\nThou that takest away· the sin of the world,· receive our prayer.\nThou that sittest· at the right hand· of God the Father,· have mercy upon us.\nFor Thou only art holy;· Thou only art the Lord.\nThou only, O Christ,· with the Holy Ghost,\nart most high in the glory· of God the Father. Amen.']] }),
 
     from('collect', { page: 'Page 189',
       rite: [['P', 'The Lord be with you.'], ['C', 'And with thy spirit.'], ['P', 'Let us pray.'], ['R', 'The pastor prays the Collect of the Day.'], ['C', 'Amen.']] }),
@@ -85,9 +85,9 @@ const SERVICE = SERVICES['setting-three'] = {
     from('creed', { page: 'Page 191',
       now: 'We have heard Christ speak in the Gospel. Now we say together what we believe, with Christians around the world and long before us.',
       why: 'The creed comes from the councils of Nicaea (325) and Constantinople (381), where the Church confessed from Scripture that the Son and the Holy Spirit are true God with the Father. Churches in the East began to say it in the service in the 500s, and Rome did so in 1014. In this setting it comes right after the Gospel, where it has stood in the West for a thousand years. The shorter Apostles’ Creed, which follows it in the hymnal, grew out of the creed used at baptisms in Rome.',
-      rite: [['C', 'I believe in one God,\n  the Father Almighty,\n  maker of heaven and earth\n    and of all things visible and invisible.'],
-        ['c', 'And in one Lord Jesus Christ,\n  the only-begotten Son of God,\n  begotten of His Father before all worlds,\n  God of God, Light of Light,\n  very God of very God,\n  begotten, not made,\n  being of one substance with the Father,\n  by whom all things were made;\n  who for us men and for our salvation came down from heaven\n  and was incarnate by the Holy Spirit of the virgin Mary\n  and was made man;\n  and was crucified also for us under Pontius Pilate.\n  He suffered and was buried.\n  And the third day He rose again according to the Scriptures\n    and ascended into heaven\n  and sits at the right hand of the Father.\n  And He will come again with glory to judge both the living and the dead,\n  whose kingdom will have no end.'],
-        ['c', 'And I believe in the Holy Spirit,\n  the Lord and giver of life,\n  who proceeds from the Father and the Son,\n  who with the Father and the Son together is worshiped and glorified,\n  who spoke by the prophets.\n  And I believe in one holy Christian and apostolic Church,\n  I acknowledge one Baptism for the remission of sins,\n  and I look for the resurrection of the dead\n  and the life ✠ of the world to come. Amen.'],
+      rite: [['C', 'I believe in one God,\n  the Father Almighty,\n  maker of heaven and earth\n    and of all things visible· and invisible.'],
+        ['c', 'And in one Lord Jesus Christ,\n  the only-begotten· Son of God,\n  begotten of His Father· before all worlds,\n  God of God, Light of Light,\n  very God of very God,\n  begotten, not made,\n  being of one substance· with the Father,\n  by whom all things· were made;\n  who for us men· and for our salvation· came down from heaven\n  and was incarnate· by the Holy Spirit· of the virgin Mary\n  and was made man;\n  and was crucified also for us· under Pontius Pilate.\n  He suffered and was buried.\n  And the third day· He rose again· according to the Scriptures\n    and ascended into heaven\n  and sits at the right hand· of the Father.\n  And He will come again· with glory· to judge both the living· and the dead,\n  whose kingdom· will have no end.'],
+        ['c', 'And I believe in the Holy Spirit,\n  the Lord and giver of life,\n  who proceeds· from the Father and the Son,\n  who with the Father· and the Son together· is worshiped and glorified,\n  who spoke by the prophets.\n  And I believe· in one holy Christian· and apostolic Church,\n  I acknowledge one Baptism· for the remission of sins,\n  and I look· for the resurrection· of the dead\n  and the life ✠ of the world· to come. Amen.'],
         ['R', '“Us men” means all people. Where we say “Christian,” the ancient text has “catholic,” which means the whole Church as it confesses the whole Christian faith.']] }),
 
     from('hymn-of-the-day'),
@@ -98,9 +98,9 @@ const SERVICE = SERVICES['setting-three'] = {
 
     { id: 'offertory', plain: 'Create in me a clean heart', section: 1, name: 'Offertory', page: 'Page 192', posture: 'Stand', who: 'answer',
       now: 'We have heard God’s Word, and we answer with a prayer of King David. We ask God for a clean heart, for His Holy Spirit, and for the joy of being saved.',
-      ref: 'Psalm 51:17', verse: 'The sacrifices of God are a broken spirit:\n  a broken and a contrite heart, O God, You will not despise.',
+      ref: 'Psalm 51:17', verse: 'The sacrifices of God· are a broken spirit:\n  a broken· and a contrite heart,· O God,· You will not despise.',
       why: `In the early Church a psalm was sung while the gifts were gathered and the altar was made ready for the Supper. Its verses changed from week to week. For a long time most Lutheran churches did without it. Lutherans in America brought it back in the 1800s, with a few fixed verses in place of the changing ones. These verses from Psalm 51 became the best known. They fit this place. The sermon has shown us our need, and the Lord’s Supper is still ahead. ${THOU}`,
-      rite: [['C', 'Create in me a clean heart, O God,\n  and renew a right spirit within me.\nCast me not away from Thy presence,\n  and take not Thy Holy Spirit from me.\nRestore unto me the joy of Thy salvation,\n  and uphold me with Thy free spirit. Amen.']] },
+      rite: [['C', 'Create in me· a clean heart, O God,\n  and renew a right spirit· within me.\nCast me not away· from Thy presence,\n  and take not· Thy Holy Spirit from me.\nRestore unto me the joy· of Thy salvation,\n  and uphold me· with Thy free spirit.· Amen.']] },
 
     from('offering', { name: 'Offering', page: 'Page 193', posture: 'Sit',
       now: 'We sit, and our gifts are gathered and brought forward.',
@@ -115,13 +115,13 @@ const SERVICE = SERVICES['setting-three'] = {
         ['R', 'The pastor goes on with a thanksgiving that changes with the season. It begins, “It is truly meet, right, and salutary,” and it ends, “evermore praising You and saying:” “Meet” is an old word for fitting, and “salutary” means good for us.']] }),
 
     from('sanctus', { page: 'Page 195',
-      rite: [['C', 'Holy, holy, holy Lord God of Sabaoth;\nheav’n and earth are full of Thy glory.\nHosanna, hosanna, hosanna in the highest.\nBlessed is He, blessed is He,\n  blessed is He that cometh in the name of the Lord.\nHosanna, hosanna, hosanna in the highest.'],
+      rite: [['C', 'Holy, holy, holy· Lord God of Sabaoth;\nheav’n and earth· are full of Thy glory.\nHosanna, hosanna,· hosanna in the highest.\nBlessed is He,· blessed is He,\n  blessed is He· that cometh· in the name of the Lord.\nHosanna, hosanna,· hosanna in the highest.'],
         ['R', 'Sabaoth (SAH-bay-oath) is Hebrew for the hosts, or armies, of heaven.']] }),
 
     from('lords-prayer', { page: 'Page 196',
       why: 'The Didache, a book of instruction from about the end of the first century, told Christians to pray this prayer three times a day. By the 300s it was being prayed at Communion. There we ask for daily bread and for forgiveness just before we come to the Lord’s table. In the hymnal the pastor may sing this prayer alone, and the people sing its last line. At Trinity we all speak it together.',
       tip: undefined,
-      rite: [['C', 'Our Father who art in heaven,\n  hallowed be Thy name,\n  Thy kingdom come,\n  Thy will be done on earth\n    as it is in heaven;\n  give us this day our daily bread;\n  and forgive us our trespasses\n    as we forgive those\n    who trespass against us;\n  and lead us not into temptation,\n  but deliver us from evil.\nFor Thine is the kingdom\n  and the power and the glory\n  forever and ever. Amen.']] }),
+      rite: [['C', 'Our Father who art in heaven,\n  hallowed be Thy name,\n  Thy kingdom come,\n  Thy will be done on earth\n    as it is in heaven;\n  give us this day· our daily bread;\n  and forgive us· our trespasses\n    as we forgive those\n    who trespass against us;\n  and lead us not· into temptation,\n  but deliver us from evil.\nFor Thine is the kingdom\n  and the power· and the glory\n  forever and ever. Amen.']] }),
 
     from('words', { page: 'Page 197', tip: undefined,
       rite: [['P', 'Our Lord Jesus Christ, on the night when He was betrayed, took bread, and when He had given thanks, He broke it and gave it to the disciples and said: “Take, eat; this is My ✠ body, which is given for you. This do in remembrance of Me.”'],
@@ -132,7 +132,7 @@ const SERVICE = SERVICES['setting-three'] = {
 
     from('agnus-dei', { page: 'Page 198',
       why: 'Agnus Dei is Latin for “Lamb of God.” John the Baptist pointed to Jesus with these words, and we sing them just before we receive His body and blood. The song comes from the East. It became part of the service at Rome just before the year 700, when many Christians from the East had fled there. This setting follows the German form that Lutherans have sung since the Reformation. It begins “O Christ,” so that we call on Him by name.',
-      rite: [['C', 'O Christ, Thou Lamb of God,\n  that takest away the sin of the world,\n  have mercy upon us.\nO Christ, Thou Lamb of God,\n  that takest away the sin of the world,\n  have mercy upon us.\nO Christ, Thou Lamb of God,\n  that takest away the sin of the world,\n  grant us Thy peace. Amen.']] }),
+      rite: [['C', 'O Christ, Thou Lamb of God,\n  that takest away· the sin of the world,\n  have mercy upon us.\nO Christ, Thou Lamb of God,\n  that takest away· the sin of the world,\n  have mercy upon us.\nO Christ, Thou Lamb of God,\n  that takest away· the sin of the world,\n  grant us Thy peace. Amen.']] }),
 
     from('distribution', { page: 'Page 199',
       rite: [['R', 'The pastor says to each person:'], ['P', 'Take, eat; this is the true body of our Lord and Savior Jesus Christ, given into death for your sins.'], ['P', 'Take, drink; this is the true blood of our Lord and Savior Jesus Christ, shed for the forgiveness of your sins.'],
@@ -141,7 +141,7 @@ const SERVICE = SERVICES['setting-three'] = {
     from('canticle', { name: 'Nunc Dimittis', plain: 'The song of Simeon', say: 'NUNK dih-MIH-tuss', page: 'Page 199', seasons: undefined, notes: undefined, ref2: undefined, verse2: undefined,
       now: 'We have received the Lord’s gift, and we sing the song of Simeon. Its Latin name, Nunc Dimittis, comes from its first words, “Now You let depart.”',
       why: `Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It has been in every English hymnal of our church body since 1889. ${THOU}`,
-      rite: [['C', 'Lord, now lettest Thou Thy servant depart in peace\n  according to Thy word,\nfor mine eyes have seen Thy salvation,\n  which Thou hast prepared before the face of all people,\na light to lighten the Gentiles\n  and the glory of Thy people Israel.'], ['c', 'Glory be to the Father and to the Son\n  and to the Holy Ghost;\nas it was in the beginning,\n  is now, and ever shall be, world without end. Amen.']] }),
+      rite: [['C', 'Lord, now lettest Thou· Thy servant· depart in peace\n  according to Thy word,\nfor mine eyes· have seen Thy salvation,\n  which Thou hast prepared· before the face· of all people,\na light to lighten the Gentiles\n  and the glory· of Thy people Israel.'], ['c', 'Glory be to the Father· and to the Son\n  and to the Holy Ghost;\nas it was in the beginning,\n  is now,· and ever shall be,· world without end. Amen.']] }),
 
     from('post-communion', { name: 'Thanksgiving', plain: 'We give thanks before we go', page: 'Page 200', seasons: undefined, ref2: undefined, verse2: undefined,
       now: 'A verse from the Psalms calls us to give thanks, and we answer it. Then the pastor thanks God for His gift and asks Him to strengthen us through it as we go home.',
@@ -155,13 +155,13 @@ const SERVICE = SERVICES['setting-three'] = {
 
     { id: 'benedicamus', plain: 'Let us bless the Lord', section: 2, name: 'Salutation and Benedicamus', say: 'beh-neh-dih-KAH-moose', page: 'Page 202', posture: 'Stand', who: 'both',
       now: 'The pastor greets us once more with the Lord’s blessing, and we return it. Then we are called to bless the Lord, and we answer, “Thanks be to God.”',
-      ref: 'Psalm 103:1', verse: 'Bless the LORD, O my soul:\n  and all that is within me, bless His holy name.',
+      ref: 'Psalm 103:1', verse: 'Bless the LORD, O my soul:\n  and all that is within me,· bless His holy name.',
       why: 'Benedicamus is Latin for “Let us bless.” To bless the Lord is to speak well of Him and to thank Him for what He has done. Churches in what is now France seem to have ended the service with these words long ago, and Rome was using them by the 1000s. In 1523 Luther kept them for the end of the Lutheran service. The pastor has now said “The Lord be with you” three times: before the prayer of the day, before the great thanksgiving, and here before the blessing.',
       rite: [['P', 'The Lord be with you.'], ['C', 'And with thy spirit.'], ['A', 'Bless we the Lord.'], ['C', 'Thanks be to God.']] },
 
     from('benediction', { page: 'Page 202',
       now: 'God has the last word, and it is a blessing. The pastor puts the LORD’s name on us, and we answer with three Amens. Then we sit for the closing hymn, and we stand if its last stanza praises the Holy Trinity.',
-      rite: [['P', 'The Lord bless you and keep you.\nThe Lord make His face shine upon you\n  and be gracious unto you.\nThe Lord lift up His countenance upon you and ✠ give you peace.'], ['C', 'Amen, amen, amen.']] }),
+      rite: [['P', 'The Lord bless you· and keep you.\nThe Lord make His face· shine upon you\n  and be gracious unto you.\nThe Lord lift up· His countenance upon you· and ✠ give you peace.'], ['C', 'Amen, amen, amen.']] }),
   ],
 };
 

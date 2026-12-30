@@ -256,7 +256,7 @@ p.hunt { border-left: 4px solid var(--accent); } p.hunt b::before { content: '';
 .rite { margin-top: 1.6rem; padding: 1.15rem 1.4rem 1.1rem; background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
 .rite h3 { margin-top: 0; } .rite > div { max-width: 44rem; }
 .rite p { position: relative; margin: 0.5rem 0 0; padding-left: 1.75rem; line-height: 1.55; } .rite p > b { position: absolute; left: 0; top: 0; color: var(--rubric); font-family: var(--body); font-weight: 700; }
-.rite .c { font-weight: 600; } .l { --in: 0; --step: 1.25em; --hang: 2.25em; display: block; padding-left: calc(var(--in) * var(--step) + var(--hang)); text-indent: calc(var(--hang) * -1); } .rite .l { text-wrap: wrap; } @media (max-width: 640px) { .l { --step: 0.9em; --hang: 1.8em; } .rite { padding-inline: 1rem; } .rite p { padding-left: 1.4rem; } .rite .l { font-size: 0.95em; } } .rite .r { padding-left: 0; margin-top: 0.75rem; font-style: italic; color: var(--muted); font-size: 0.9375rem; } .rite .r:first-child { margin-top: 0.5rem; }
+.rite .c { font-weight: 600; } .l { --in: 0; --step: 1.25em; --hang: 2.25em; display: block; padding-left: calc(var(--in) * var(--step) + var(--hang)); text-indent: calc(var(--hang) * -1); } .ph { display: inline-block; vertical-align: top; text-indent: 0; } @media (max-width: 640px) { .l { --step: 0.9em; --hang: 1.8em; } .rite { padding-inline: 1rem; } .rite p { padding-left: 1.4rem; } .rite .l { font-size: 0.95em; } } .rite .r { padding-left: 0; margin-top: 0.75rem; font-style: italic; color: var(--muted); font-size: 0.9375rem; } .rite .r:first-child { margin-top: 0.5rem; }
 .rite .credit { padding-left: 0; margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; line-height: 1.5; color: var(--muted); } .rite .credit b { position: static; margin: 0 0.15rem 0 0; } .rite .credit b + b, .rite .credit b:nth-of-type(2) { margin-left: 0.6rem; }
 @media (min-width: 1000px) { .rite.poem > div { max-width: none; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 3rem; } .rite.poem p { grid-column: 1; } .rite.poem .r { grid-column: 2; grid-row: 2; align-self: center; max-width: 24rem; } }
 @media (min-width: 860px) { .rite.long > div { max-width: none; columns: 2; column-gap: 2.75rem; column-rule: 1px solid var(--rule); } .rite.long p { orphans: 2; widows: 2; break-inside: avoid; } .rite.long p.runs { break-inside: auto; } .rite.long p:first-child { margin-top: 0; } .rite.long .r { break-inside: avoid; } }
@@ -764,15 +764,15 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=16"></script>
-<script src="matins.js?v=16"></script>
+<script src="setting-one.js?v=17"></script>
+<script src="matins.js?v=17"></script>
 <script src="deeper.js?v=13"></script>
 <script src="whose.js?v=13"></script>
 <script src="readings.js?v=13"></script>
-<script src="year.js?v=16"></script>
+<script src="year.js?v=17"></script>
 <script src="lectionary.js?v=14"></script>
 <script src="sparrow.js?v=13"></script>
-<script src="setting-three.js?v=16"></script>
+<script src="setting-three.js?v=17"></script>
 <script src="scenes.js?v=15"></script>
 <script src="path.js?v=13"></script>
 <script>
@@ -1522,8 +1522,8 @@ const note = () => {
 const stay = () => { const e = place.el; if (!e || !e.isConnected || !e.offsetWidth) return; const d = e.getBoundingClientRect().top - cover() - place.off; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); };
 addEventListener('scroll', () => { clearTimeout(place.wait); place.wait = setTimeout(note, 140); }, { passive: true });
 addEventListener('resize', () => { if (innerWidth === place.w) return; place.w = innerWidth; place.hold = true; place.timers.forEach(clearTimeout); stay(); place.timers = [60, 200, 450, 900].map(ms => setTimeout(stay, ms)); place.timers.push(setTimeout(() => { place.hold = false; note(); }, 1000)); });
-/* laid(t) sets out words that have lines of their own, as the hymnal prints them. A line begins after \n; two spaces at its beginning set it in by one step, four by two. A line too long for the page goes on further in, so that it can't be taken for a new line. */
-const laid = t => t.includes('\n') ? t.split('\n').map(l => { const k = l.match(/^ */)[0].length / 2; return `<span class="l"${k ? ` style="--in:${k}"` : ''}>${esc(l.trim())}</span>`; }).join(' ') : esc(t);
+/* laid(t) sets out words that have lines of their own, as the hymnal prints them. A line begins after \n; two spaces at its beginning set it in by one step, four by two. A line too long for the page goes on further in, so that it can't be taken for a new line; it breaks only where the text has a “·”, between phrases (the pastor, Dec 29, 2026: "make sure the other breaks … still occur at natural points in the sentences"). */
+const laid = t => t.includes('\n') ? t.split('\n').map(l => { const k = l.match(/^ */)[0].length / 2; return `<span class="l"${k ? ` style="--in:${k}"` : ''}>${l.trim().split('· ').map(h => `<span class="ph">${esc(h)}</span>`).join(' ')}</span>`; }).join(' ') : esc(t);
 let showYear = () => {};
 function show() {
   if (SERVICE.year) return showYear();

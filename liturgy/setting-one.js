@@ -55,7 +55,7 @@ const SERVICE = SERVICES['setting-one'] = {
   parts: [
     { id: 'opening-hymn', plain: 'We gather and sing', section: 0, name: 'Opening Hymn', page: 'Number in the bulletin', posture: 'Stand', who: 'answer',
       now: 'We come from our homes and our work, and we sing with one voice. The hymn often fits the season or asks God to be with us.',
-      ref: 'Psalm 95:1', verse: 'Oh, come, let us sing to the LORD;\n  let us make a joyful noise to the rock of our salvation.',
+      ref: 'Psalm 95:1', verse: 'Oh, come, let us sing· to the LORD;\n  let us make a joyful noise· to the rock· of our salvation.',
       why: 'God’s people have sung to Him since He brought Israel through the sea (Exodus 15). At Trinity we stand for this hymn, and we stay standing as God’s name is spoken.',
       tip: 'Hymns have numbers and the services have page numbers. The services are near the front of the hymnal, and the hymns come after them.' },
 
@@ -74,10 +74,10 @@ const SERVICE = SERVICES['setting-one'] = {
       tip: 'There is a quiet pause before the confession, so that each of us can think of our own sins before God.',
       picture: ['paralyzed-man', 'Jesus forgives and heals a man who could not walk. His friends let him down through the roof.'] },
 
-    { id: 'introit', rite: [["R", "The verses of the Introit are on the insert in the bulletin. After them:"], ["C", "Glory be to the Father and to the Son\n  and to the Holy Spirit;\nas it was in the beginning,\n  is now, and will be forever. Amen."]],
+    { id: 'introit', rite: [["R", "The verses of the Introit are on the insert in the bulletin. After them:"], ["C", "Glory be to the Father· and to the Son\n  and to the Holy Spirit;\nas it was in the beginning,\n  is now,· and will be forever. Amen."]],
       plain: 'The entrance psalm', section: 1, name: 'Introit', say: 'in-TRO-it', page: 'Page 152', posture: 'Stand', who: 'answer',
       now: 'We enter with a psalm. Its verses change each week and tell us what the day is about.',
-      ref: 'Psalm 43:4', verse: 'Then I will go to the altar of God, to God my exceeding joy;\n  yes, upon the harp I will praise You, O God my God.',
+      ref: 'Psalm 43:4', verse: 'Then I will go· to the altar of God,· to God my exceeding joy;\n  yes, upon the harp· I will praise You,· O God my God.',
       why: 'The word comes from the Latin for “enter.” By the 400s or 500s a psalm was sung in Rome while the ministers came in, and over time it was shortened to a few verses. In the West the “Glory be to the Father” was added after it, partly to confess that the Son is true God with the Father, because some denied it.',
       tip: 'The words are on the insert in your bulletin.',
       notes: { lent: 'By an old custom, the “Glory be to the Father” after the psalm is left out in Holy Week.' } },
@@ -147,7 +147,7 @@ const SERVICE = SERVICES['setting-one'] = {
       why: 'In the synagogue the reading was followed by teaching, and Jesus did the same at Nazareth (Luke 4:20–21). By the end of the Middle Ages there was often no sermon at all. The Reformation brought it back, and Luther taught that Christians should never gather without it.',
       picture: ['sermon-on-the-mount', 'Jesus teaches the people from the mountain.'] },
 
-    { id: 'creed', rite: [["C", "I believe in one God,\n  the Father Almighty,\n  maker of heaven and earth\n    and of all things visible and invisible."], ["c", "And in one Lord Jesus Christ,\n  the only-begotten Son of God,\n  begotten of His Father before all worlds,\n  God of God, Light of Light,\n  very God of very God,\n  begotten, not made,\n  being of one substance with the Father,\n  by whom all things were made;\n  who for us men and for our salvation came down from heaven\n  and was incarnate by the Holy Spirit of the virgin Mary\n  and was made man;\n  and was crucified also for us under Pontius Pilate.\n  He suffered and was buried.\n  And the third day He rose again according to the Scriptures\n    and ascended into heaven\n  and sits at the right hand of the Father.\n  And He will come again with glory to judge both the living and the dead,\n  whose kingdom will have no end."], ["c", "And I believe in the Holy Spirit,\n  the Lord and giver of life,\n  who proceeds from the Father and the Son,\n  who with the Father and the Son together is worshiped and glorified,\n  who spoke by the prophets.\n  And I believe in one holy Christian and apostolic Church,\n  I acknowledge one Baptism for the remission of sins,\n  and I look for the resurrection of the dead\n  and the life ✠ of the world to come. Amen."], ["R", "“Us men” means all people. Where we say “Christian,” the ancient text has “catholic,” which means the whole Church as it confesses the whole Christian faith."]],
+    { id: 'creed', rite: [["C", "I believe in one God,\n  the Father Almighty,\n  maker of heaven and earth\n    and of all things visible· and invisible."], ["c", "And in one Lord Jesus Christ,\n  the only-begotten· Son of God,\n  begotten of His Father· before all worlds,\n  God of God, Light of Light,\n  very God of very God,\n  begotten, not made,\n  being of one substance· with the Father,\n  by whom all things· were made;\n  who for us men· and for our salvation· came down from heaven\n  and was incarnate· by the Holy Spirit· of the virgin Mary\n  and was made man;\n  and was crucified also for us· under Pontius Pilate.\n  He suffered and was buried.\n  And the third day· He rose again· according to the Scriptures\n    and ascended into heaven\n  and sits at the right hand· of the Father.\n  And He will come again· with glory· to judge both the living· and the dead,\n  whose kingdom· will have no end."], ["c", "And I believe in the Holy Spirit,\n  the Lord and giver of life,\n  who proceeds· from the Father and the Son,\n  who with the Father· and the Son together· is worshiped and glorified,\n  who spoke by the prophets.\n  And I believe· in one holy Christian· and apostolic Church,\n  I acknowledge one Baptism· for the remission of sins,\n  and I look· for the resurrection· of the dead\n  and the life ✠ of the world· to come. Amen."], ["R", "“Us men” means all people. Where we say “Christian,” the ancient text has “catholic,” which means the whole Church as it confesses the whole Christian faith."]],
       plain: 'We say what we believe', section: 1, name: 'Nicene Creed', page: 'Page 158', posture: 'Stand', who: 'answer',
       now: 'We have heard God’s Word. Now we say together what we believe, with Christians around the world and long before us.',
       ref: 'Matthew 16:16', verse: 'And Simon Peter answered and said, “You are the Christ, the Son of the living God.”',
@@ -161,7 +161,7 @@ const SERVICE = SERVICES['setting-one'] = {
 
     { id: 'offering', plain: 'We bring our gifts', section: 1, name: 'Offering and Offertory', page: 'Page 159', posture: 'Sit, then stand', who: 'answer',
       now: 'We bring our gifts, and then we stand and sing words from Psalm 116.',
-      ref: 'Psalm 116:12–13', verse: 'What shall I render to the LORD\n  for all His benefits toward me?\nI will take the cup of salvation,\n  and call upon the name of the LORD.',
+      ref: 'Psalm 116:12–13', verse: 'What shall I render· to the LORD\n  for all His benefits· toward me?\nI will take the cup· of salvation,\n  and call· upon the name of the LORD.',
       why: 'In the early Church people brought gifts for the needy, along with bread and wine for the Supper. Our gifts are thanks and not payment. The psalm asks what we can give the LORD, and its first answer is to take the cup that He gives.',
       picture: ['wise-men', 'The wise men bring their gifts to Jesus.'] },
 
@@ -191,7 +191,7 @@ const SERVICE = SERVICES['setting-one'] = {
       tip: 'The hymnal prints two orders side by side here. We follow the one on the left.',
       picture: ['lords-supper', 'Jesus gives the Supper to His disciples.'] },
 
-    { id: 'lords-prayer', rite: [["R", "The pastor asks the Lord to teach us to pray, and we all pray together:"], ["C", "Our Father who art in heaven,\n  hallowed be Thy name,\n  Thy kingdom come,\n  Thy will be done on earth\n    as it is in heaven;\n  give us this day our daily bread;\n  and forgive us our trespasses\n    as we forgive those\n    who trespass against us;\n  and lead us not into temptation,\n  but deliver us from evil.\nFor Thine is the kingdom\n  and the power and the glory\n  forever and ever. Amen."]],
+    { id: 'lords-prayer', rite: [["R", "The pastor asks the Lord to teach us to pray, and we all pray together:"], ["C", "Our Father who art in heaven,\n  hallowed be Thy name,\n  Thy kingdom come,\n  Thy will be done on earth\n    as it is in heaven;\n  give us this day· our daily bread;\n  and forgive us· our trespasses\n    as we forgive those\n    who trespass against us;\n  and lead us not· into temptation,\n  but deliver us from evil.\nFor Thine is the kingdom\n  and the power· and the glory\n  forever and ever. Amen."]],
       plain: 'Our Father', section: 2, name: 'The Lord’s Prayer', page: 'Page 162', posture: 'Stand', who: 'answer',
       now: 'We pray as God’s children, in the words Jesus gave us.',
       ref: 'Matthew 6:9', verse: 'After this manner therefore pray: Our Father who art in heaven, hallowed be Thy name.',
@@ -221,18 +221,18 @@ const SERVICE = SERVICES['setting-one'] = {
     { id: 'canticle', plain: 'We sing our thanks', section: 2, name: 'Post-Communion Canticle', page: 'Page 164 or 165', posture: 'Stand', who: 'answer',
       now: 'We have received the Lord’s gift, and we sing. We use either Simeon’s song, the Nunc Dimittis (NUNK dih-MIH-tuss), or “Thank the Lord.”',
       ref: 'Luke 2:29–30', verse: 'Lord, now You let Your servant depart in peace, according to Your word; for my eyes have seen Your salvation.',
-      ref2: 'Psalm 105:1', verse2: 'O give thanks to the LORD; call upon His name;\n  make known His deeds among the peoples.',
+      ref2: 'Psalm 105:1', verse2: 'O give thanks to the LORD;· call upon His name;\n  make known His deeds· among the peoples.',
       why: 'Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It has been in every English hymnal of our church body since 1889. “Thank the Lord” was written by John Arthur about 1970.',
       notes: { easter: 'In the Easter season we sing “Thank the Lord” in place of Simeon’s song.', pentecost: 'We sing Simeon’s song for most of this season, and “Thank the Lord” on the last Sundays of the church year.' },
       seasons: { advent: NUNC, christmas: NUNC, epiphany: NUNC, lent: NUNC, easter: {
-        page: 'Page 164', ref: 'Psalm 105:1', verse: 'O give thanks to the LORD; call upon His name;\n  make known His deeds among the peoples.', ref2: null, picture: null,
+        page: 'Page 164', ref: 'Psalm 105:1', verse: 'O give thanks to the LORD;· call upon His name;\n  make known His deeds· among the peoples.', ref2: null, picture: null,
         now: 'We have received Christ’s body and blood, and we sing “Thank the Lord.” Its words come mostly from Psalm 105, which calls us to make known what the LORD has done.',
         why: 'In Psalm 105 Israel thanks the LORD for keeping His promise to Abraham and leading His people out of Egypt with joy. At Easter we give thanks that God has kept His promises in Christ, who died and rose for us. John Arthur wrote this song about 1970. It ends with Alleluia, the word we laid aside in Lent.' } },
       picture: ['simeon', 'Simeon holds the infant Jesus in the temple.'] },
 
     { id: 'post-communion', plain: 'We pray before we go', section: 2, name: 'Post-Communion Collect', page: 'Page 166', posture: 'Stand', who: 'answer',
       now: 'We thank God for His gift and ask Him to strengthen us through it as we go home. The hymnal gives three prayers, and the pastor prays one of them.',
-      ref: 'Psalm 116:17', verse: 'I will offer to You the sacrifice of thanksgiving,\n  and will call upon the name of the LORD.',
+      ref: 'Psalm 116:17', verse: 'I will offer to You· the sacrifice of thanksgiving,\n  and will call· upon the name of the LORD.',
       why: 'The first prayer is Luther’s own, from the German service he prepared in 1526. It looks both ways, up to God in faith and out to our neighbor in love.\nThe second comes from England in the 1200s, where the priest prayed it as he held the body of Christ. It thanks the Father for sending His Son and for giving us pardon and peace in the Sacrament. Then it asks Him to rule our hearts and minds by His Holy Spirit.\nThe third is new, written for a hymnal supplement our church body published in 1998. It calls the Supper a foretaste of the feast to come, and asks God to keep us firm in the faith until we keep that feast with all the saints (Revelation 19:9).',
       seasons: {
         advent: COLLECT_3('It looks ahead to the day when Christ comes again, and in Advent we wait for that day. Isaiah promised that the LORD would make a feast for all peoples and swallow up death in victory (Isaiah 25:6–8). In the Supper we already have a taste of that feast.',

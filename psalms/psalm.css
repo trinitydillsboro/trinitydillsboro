@@ -211,6 +211,8 @@ h2 {
 /* A verse as the Lutheran Service Book sets it: number at the margin, second half on its own line, indented; what runs over goes further in, so that it is not taken for a line of its own */
 .verse { padding-left: 4.7rem; text-indent: -4.7rem; }
 .verse .half { display: block; text-indent: -1.2rem; }
+/* A phrase stays together: where a line runs over, it breaks between phrases (daily-devotions/phrases.py marks them) */
+.ph { display: inline-block; vertical-align: top; text-indent: 0; }
 .verse-number { display: inline-block; width: 1.9rem; text-indent: 0; font-family: var(--font-body); font-size: 0.8rem; color: var(--rubric); font-variant-numeric: tabular-nums; }
 /* a verse that begins inside a line in the hymnal */
 .verse-number.mid { width: auto; }
