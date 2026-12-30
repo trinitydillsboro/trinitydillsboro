@@ -763,17 +763,17 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=11"></script>
-<script src="matins.js?v=11"></script>
-<script src="deeper.js?v=11"></script>
-<script src="whose.js?v=11"></script>
-<script src="readings.js?v=11"></script>
-<script src="year.js?v=11"></script>
-<script src="lectionary.js?v=11"></script>
-<script src="sparrow.js?v=11"></script>
-<script src="setting-three.js?v=11"></script>
-<script src="scenes.js?v=11"></script>
-<script src="path.js?v=11"></script>
+<script src="setting-one.js?v=12"></script>
+<script src="matins.js?v=12"></script>
+<script src="deeper.js?v=12"></script>
+<script src="whose.js?v=12"></script>
+<script src="readings.js?v=12"></script>
+<script src="year.js?v=12"></script>
+<script src="lectionary.js?v=12"></script>
+<script src="sparrow.js?v=12"></script>
+<script src="setting-three.js?v=12"></script>
+<script src="scenes.js?v=12"></script>
+<script src="path.js?v=12"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -890,7 +890,7 @@ function draw() {
   const step = 5, xs = []; for (let x = -20; x <= W + 20 + step; x += step) xs.push(x); const fxs = zoom ? xs.filter(x => x <= F + 50) : xs;   // a little past both edges, for the far hills move
   const curve = (f, pts = xs) => pts.map((x, i) => `${i ? 'L' : 'M'}${x} ${f(x).toFixed(1)}`).join('');
   const fill = (f, pts) => curve(f, pts) + `V${H + 2}H-20Z`;
-  const ridge = x => Y(T(x)), far = farHill, house = church(), sign = calvary();
+  const ridge = x => Y(T(x)), far = farHill, sign = calvary(), house = church();   /* the thing first: it levels the ground it stands on, and the church is set on the ground as it then is */
   /* Engraved lines below a ridge. They follow it, flatten out toward the bottom, and break off here and there like cuts in a woodblock. */
   const engrave = (f, color, gap, count, strength, pts) => Array.from({ length: count }, (_, k) => {
     const n = k + 1, flat = Math.pow(.93, n), low = H - 2, d = curve(x => low - (low - f(x)) * flat + n * gap * .35, pts);
@@ -1196,16 +1196,18 @@ function perch() {   // after the mountain is drawn
 /* Its house. A little church stands on the far hill ("the sparrow has found a house," Psalm 84:3). When the reader goes on to the words below, the sparrow flies home, and the windows light up. It comes out again when the cursor comes back to the mountain, or on a phone when the mountain comes back into view. */
 /* At the right stands a higher mountain, with room at the top for the scene of the season. */
 const mount = () => { const s = zoom ? .95 : F < 600 ? .64 : F < 1000 ? .92 : 1.16; return { x: zoom ? F - 84 : F < 600 ? F - 51 : Math.min(F * .915, F - 92 * s), s, top: H * (F < 600 ? .34 : .41) }; };
-const farHill = x => { const low = H * (.56 - .13 * Math.sin(x / F * 11 + 1) - .06 * Math.sin(x / F * 23)), { x: at, s, top } = mount(), d = Math.max(0, Math.abs(x - at) - 34 * s) / (92 * s), flat = top + Math.min(1, Math.abs(x - at) / (80 * s)) ** 2 * 5 * s, y = low + (Math.min(low, flat) - low) * Math.exp(-(d ** 1.8)); if (!shelf) return y; const t = Math.min(1, Math.max(0, (Math.abs(x - shelf.x) - shelf.half) / (x < shelf.x ? shelf.down : shelf.up))); const to = shelf.y + (y - shelf.y) * t * t * (3 - 2 * t); return x > shelf.x && x < at ? Math.min(to, shelf.y) : to; };   // between the shoulder and the top the ground never dips
+const farHill = x => { const low = H * (.56 - .13 * Math.sin(x / F * 11 + 1) - .06 * Math.sin(x / F * 23)), { x: at, s, top } = mount(), d = Math.max(0, Math.abs(x - at) - 34 * s) / (92 * s), flat = top + Math.min(1, Math.abs(x - at) / (80 * s)) ** 2 * 5 * s, y = low + (Math.min(low, flat) - low) * Math.exp(-(d ** 1.8)); if (!shelf) return y; const t = Math.min(1, Math.max(0, (Math.abs(x - shelf.x) - shelf.half) / (x < shelf.x ? shelf.down : shelf.up))); const to = shelf.y + (y - shelf.y) * t * t * (3 - 2 * t); return !shelf.level && x > shelf.x && x < at ? Math.min(to, shelf.y) : to; };   // between the shoulder and the top the ground never dips (close view)
 /* On the second hill stands one small thing for each season (the pastor’s wish): in Lent a cross, and in the other seasons what scenes.js draws. It takes the highest place on the far hills that can be seen between the people on the mountain and the church, clear of the book and the cup. */
 /* In the close view on a phone the only place high enough is the side of the mountain, and a stable or a tomb set on a slope hangs over its edge (the pastor, Dec 29, 2026). So the mountain has a level shoulder there (`shelf`), and the thing stands on it. The shoulder is nearly as high as the top, so that the sparrow and the book or the cup at the two summits of the ridge pass below the thing and not across it. */
 let cross = null, shelf = null;
 function calvary() {
   cross = shelf = null; const art = season === 'lent' ? { wide: 12, tall: 40 } : HILLSIGN[season]; if (!art) return '';
   const k = F < 600 ? .7 : 1, m = mount(), c = church(); let best = null;
-  const seek = cap => { for (const room of [art.wide, 20, 12]) { if (best) break; for (let x = c.x + 70 * c.s + (room - 12) * k; x <= m.x - 100 * m.s - (room - 12) * k; x += 3) { const y = farHill(x), tilt = art.wide > 30 ? Math.abs(farHill(x + art.wide * k * .7) - farHill(x - art.wide * k * .7)) : 0, score = y + tilt; if ((zoom ? y < cap : Y(T(x)) - y > 22 * k && tops().every(i => Math.abs(x - X(i)) > (28 + room) * k + 10)) && (!best || score < best.score)) best = { x, y, k, score }; } } };
+  const seek = cap => { for (const room of [art.wide, 20, 12]) { if (best) break; for (let x = c.x + 70 * c.s + (room - 12) * k; x <= m.x - 100 * m.s - (room - 12) * k; x += 3) { const y = farHill(x), tilt = art.wide > 30 ? Math.abs(farHill(x + art.wide * k * .7) - farHill(x - art.wide * k * .7)) : 0, cut = zoom ? 0 : [-1, 1].reduce((n, e) => n + Math.max(0, 10 - (Y(T(x + e * room * k)) - y)), 0), crowd = zoom ? 0 : Math.max(0, c.x + 30 * c.s + 80 - (x - room * k)), score = y + tilt + cut * 1.5 + crowd;   /* cut: how far the ridge and its circles come across the two ends of the thing; it stands a little lower on its hill rather than be cut by them. crowd: how near it comes to the church, so that the two do not read as one picture */  if ((zoom ? y < cap : Y(T(x)) - y > 22 * k && tops().every(i => Math.abs(x - X(i)) > (28 + room) * k + 10)) && (!best || score < best.score)) best = { x, y, k, score }; } } };
   seek(H - 178); if (!best && zoom) seek(H);   // In the close view the ridge slides past, so the thing stands higher than the ridge ever climbs (H - 162), if there is such a place.   // a wide thing looks for level ground as well On a narrow screen it makes do with less room.
-  if (!best) return ''; if (zoom) { best.y = Math.min(best.y, m.top + 8); shelf = { x: best.x, y: best.y, half: art.wide * k / 2 + 5, down: 50, up: 22 }; } cross = { ...best, wide: art.wide, tall: art.tall };
+  if (!best) return ''; if (zoom) { best.y = Math.min(best.y, m.top + 8); shelf = { x: best.x, y: best.y, half: art.wide * k / 2 + 5, down: 50, up: 22 }; }
+  else shelf = { x: best.x, y: best.y, half: art.wide * k * .9 + 2, down: 34, up: 34, level: true };   /* In the wide view too the thing stands on level ground: the highest place that can be seen is often a slope, and the tomb hung over it (the pastor, Dec 29, 2026: "The tomb is overhanging the mountain in the back"). */
+  cross = { ...best, wide: art.wide, tall: art.tall };
   if (season !== 'lent') return `<g id="hillsign" transform="translate(${best.x.toFixed(1)} ${(best.y + 2).toFixed(1)}) scale(${k})">${art.draw(d => (farHill(best.x + d * k) - best.y) / k, F < 600)}</g>`;
   return `<g id="calvary" transform="translate(${best.x.toFixed(1)} ${(best.y + 2).toFixed(1)}) scale(${k})"><path d="M-2.700 0V-25H-11.500V-30.400H-2.700V-40H2.700V-30.400H11.500V-25H2.700V0Z"/><path class="grain" d="M0-37V-3M-9-27.700H9"/></g>`;
 }
