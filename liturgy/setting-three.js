@@ -1,6 +1,6 @@
 /* Divine Service, Setting Three (Lutheran Service Book, page 184), as Trinity uses it.
    Much of what is said about a part is the same in every setting, so this file begins from Setting One (setting-one.js, deeper.js, whose.js, sparrow.js; it is loaded after them) and says only what is different here.
-   rite: the words of the service themselves. The hymnal marks the text of Setting Three "Public domain" (page 990), so they may be shown in full; the music is under copyright and is not shown. The lines break where the hymnal breaks them (the pastor, Dec 29, 2026: "I want to them have line breaks like in the hymnal"): \n begins a line, and two spaces after it set the line in by one step, four by two. What the hymnal gives only under notes is broken where the melody comes to rest. A small letter (c or p) means that the same speaker goes on, so no letter is printed. Psalm verses in ref/verse are set out the same way, half verse by half verse.
+   rite: the words of the service themselves. The hymnal marks the text of Setting Three "Public domain" (page 990 of the ebook edition; the first printing of 2006 still had "© 1941 Concordia"), so they may be shown in full; the music is under copyright and is not shown. The lines break where the hymnal breaks them (the pastor, Dec 29, 2026: "I want to them have line breaks like in the hymnal"): \n begins a line, and two spaces after it set the line in by one step, four by two. What the hymnal gives only under notes is broken where the melody comes to rest. A small letter (c or p) means that the same speaker goes on, so no letter is printed. Psalm verses in ref/verse are set out the same way, half verse by half verse.
      Each line is [who, words]: P pastor, C congregation, A pastor or assistant, R a note about what happens. A new line (\n) in the words starts a new line on the page.
    Trinity's order for this setting comes from the bulletin of October 25, 2026 and the cue sheet for the pastor's microphone (the Creed follows the Gospel; the left-hand confession; everyone speaks the Lord's Prayer). */
 (SERVICES => {
@@ -21,7 +21,7 @@ const SERVICE = SERVICES['setting-three'] = {
     easter: 'White and gold. The Gloria in Excelsis and the Alleluia return.',
     pentecost: 'Green for most of these Sundays. The service is sung in full.'
   },
-  credit: 'The text of Setting Three is in the public domain (<i>Lutheran Service Book</i>, page 990). The music is not, so only the words are shown.',
+  credit: 'The text of Setting Three is in the public domain (<i>Lutheran Service Book</i>, ebook edition, page 990). The music is not, so only the words are shown.',
   quiz: ['invocation', 'confession', 'introit', 'kyrie', 'hymn-of-praise', 'collect', 'readings', 'alleluia', 'gospel', 'creed', 'sermon', 'offertory', 'offering', 'prayer', 'preface', 'sanctus', 'lords-prayer', 'words', 'pax', 'agnus-dei', 'distribution', 'canticle', 'benedicamus', 'benediction'],
   unfair: { ...ONE.unfair, confession: ['offertory', 'kyrie'], offertory: ['confession', 'kyrie'], offering: ['post-communion', 'canticle', 'offertory'], canticle: ['pax', 'post-communion', 'offering', 'benediction'], distribution: ['words', 'post-communion'], words: ['distribution'], benedicamus: ['post-communion', 'hymn-of-praise', 'opening-hymn', 'alleluia'], alleluia: ['benedicamus', 'hymn-of-praise', 'sanctus'] },
   sections: ONE.sections,
@@ -83,7 +83,7 @@ const SERVICE = SERVICES['setting-three'] = {
         ref: 'Joel 2:13', verse: 'Rend your heart, and not your garments, and turn to the LORD your God: for He is gracious and merciful, slow to anger, and of great kindness.' } },
       rite: [['C', 'Alleluia. Alleluia. Alleluia.']] }),
 
-    from('gospel', { page: 'Page 191',
+    from('gospel', { page: 'Page 190',
       rite: [['P', 'The Holy Gospel according to St. [Matthew, Mark, Luke, or John], the [number] chapter.'], ['C', 'Glory be to Thee, O Lord.'], ['R', 'After the reading:'], ['P', 'This is the Gospel of the Lord.'], ['C', 'Praise be to Thee, O Christ.']] }),
 
     from('creed', { page: 'Page 191',
@@ -157,7 +157,7 @@ const SERVICE = SERVICES['setting-three'] = {
         ['A', 'O God the Father, the fountain and source of all goodness, who in loving-kindness sent Your only-begotten Son into the flesh, we thank You that for His sake You have given us pardon and peace in this Sacrament, and we ask You not to forsake Your children but always to rule our hearts and minds by Your Holy Spirit that we may be enabled constantly to serve You; through Jesus Christ, Your Son, our Lord, who lives and reigns with You and the Holy Spirit, one God, now and forever.'],
         ['C', 'Amen.']] }),
 
-    { id: 'benedicamus', plain: 'Let us bless the Lord', section: 2, name: 'Salutation and Benedicamus', say: 'beh-neh-dih-KAH-moose', page: 'Page 202', posture: 'Stand', who: 'both',
+    { id: 'benedicamus', plain: 'Let us bless the Lord', section: 2, name: 'Salutation and Benedicamus', say: 'beh-neh-dih-KAH-moose', page: 'Page 201', posture: 'Stand', who: 'both',
       now: 'The pastor greets us once more with the Lord’s blessing, and we return it. Then we are called to bless the Lord, and we answer, “Thanks be to God.”',
       ref: 'Psalm 103:1', verse: 'Bless the LORD, O my soul:\n  and all that is within me,· bless His holy name.',
       why: 'Benedicamus is Latin for “Let us bless.” To bless the Lord is to speak well of Him and to thank Him for what He has done. Churches in what is now France seem to have ended the service with these words long ago, and Rome was using them by the 1000s. In 1523 Luther kept them for the end of the Lutheran service. The pastor has now said “The Lord be with you” three times: before the prayer of the day, before the great thanksgiving, and here before the blessing.',

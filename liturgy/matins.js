@@ -71,12 +71,12 @@ const SERVICE = SERVICES.matins = {
       tip: 'The leader begins with a verse, and everyone answers with the same words each time.',
       notes: { lent: 'Lent has its own responsory. It speaks of Christ, who was given up to death for our sins.', easter: 'Easter has its own responsory. It says that Christ is risen, and it ends with Alleluias.' },
       seasons: {
-        lent: { page: 'Pages 221–222',
+        lent: { page: 'Page 222',
           now: 'We answer the readings with more words from the Bible. In Lent they tell us that Jesus speaks to the Father for us, and that the one whose sin is forgiven is blessed.',
           ref: '1 John 2:1–2', verse: 'And if any man sins, we have an Advocate with the Father, Jesus Christ the righteous. And He is the propitiation for our sins, and not for ours only, but also for the sins of the whole world.',
           ref2: 'Psalm 32:1', verse2: 'Blessed is he· whose transgression· is forgiven,\n  whose sin is covered.',
           why: 'There were once nearly 850 responsories, and a different one followed each reading. The Lutheran reformers usually kept just one, after the last reading.\nThe Lenten verses use two large words. An advocate is someone who speaks for you when you are accused. A propitiation is a sacrifice that turns away God’s anger. Jesus is both.' },
-        easter: { page: 'Pages 221–222',
+        easter: { page: 'Page 222',
           now: 'We answer the readings with more words from the Bible. In this season they tell us that Christ is risen from the dead, and they call us to sing to the Lord and give Him glory.',
           ref: '1 Corinthians 15:20', verse: 'But now is Christ risen from the dead, and become the firstfruits of those who slept.',
           ref2: 'Psalm 96:2', verse2: 'Sing to the LORD,· bless His name;\n  show forth His salvation· from day to day.',
@@ -136,7 +136,7 @@ const SERVICE = SERVICES.matins = {
       why: 'The Didache, a book of instruction from about the end of the first century, told Christians to pray this prayer three times a day. In the 500s Benedict had it said aloud every morning and evening where monks lived together. He gave a reason: “thorns of contention” are sure to spring up among people who share a house, and here they would all ask God for forgiveness and promise to forgive.\nLuther taught Christian families to pray it in the morning and at night.',
       tip: 'The words are printed on page 227 if you would like to follow along.' },
 
-    { id: 'collects', plain: 'Prayers for the day', section: 2, name: 'Collects', say: 'KAH-lekts', page: 'Page 228', posture: 'Stand', who: 'answer',
+    { id: 'collects', plain: 'Prayers for the day', section: 2, name: 'Collects', say: 'KAH-lekts', page: 'Page 227', posture: 'Stand', who: 'answer',
       now: 'The pastor prays the Collect of the Day, one short prayer that fits this Sunday. The hymnal follows it with the Collect for Grace. It thanks God for bringing us safely to this morning, and it asks Him to keep us from sin and danger until night.',
       ref: 'Psalm 102:1', verse: 'Hear my prayer, O LORD,\n  and let my cry· come to You.',
       ref2: 'Lamentations 3:22–23', verse2: 'It is of the LORD’s mercies that we are not consumed, because His compassions fail not. They are new every morning; great is Your faithfulness.',
