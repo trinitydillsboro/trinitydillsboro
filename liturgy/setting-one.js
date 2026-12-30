@@ -4,7 +4,8 @@
    plain: the same part in everyday words.
    rest: seasons in which the part is laid aside. notes: what changes in a season.
    why: a new line (\n) starts a new paragraph.
-   seasons: words that take the place of the usual ones in a season (null leaves something out). */
+   seasons: words that take the place of the usual ones in a season (null leaves something out).
+   rite: the words of the service themselves, as lines of [who, words] (see setting-three.js). In Setting One only the words that are common property are given (the pastor, Dec 29, 2026: "Just add the free parts"): the Invocation, the Gloria Patri after the Introit (the pastor, the same evening: "add that"; Setting One has it in the newer wording, "is now, and will be forever"), the people's answer in the Kyrie, the Nicene Creed, the Words of Our Lord and the Lord's Prayer. The Creed, the Words and the Lord's Prayer read word for word as in Setting Three, whose text the hymnal calls public domain (page 990). The rest of Setting One is claimed by the hymnal, by ICET or by Lutheran Book of Worship and is not printed. */
 (SERVICES => {
 const GLORIA = {   // the Hymn of Praise when we sing only the Gloria
   page: 'Page 154', tip: null, ref2: null,
@@ -32,6 +33,7 @@ const COLLECT_3 = (fits, ref2, verse2) => ({ ref2, verse2,
 });
 const SERVICE = SERVICES['setting-one'] = {
   name: 'Divine Service, Setting One', title: 'Walk through the Divine Service',
+  credit: 'These are words that belong to all Christians, so they are free to print. Most of the other words of Setting One are under copyright. For those, the page number shows where to find them in <i>Lutheran Service Book</i>.',
   brief: 'In the Divine Service God serves us with His Word and with Christ’s body and blood, and we answer with prayer and praise. Slide the mountain with your thumb, or tap a part.',   // on a phone, so that the mountain shows on the first screen
   intro: 'In the Divine Service God serves us. He speaks to us in His Word, Christ gives us His body and blood, and we answer with prayer and praise. Tap a point on the mountain, or take it step by step.',
   welcome: 'Worship begins at 10:00 on Sunday. If you come early, you will find prayers inside the front cover of the hymnal to help you get ready. The bulletin gives the order of the service, with page numbers in the hymnal, and an asterisk (*) means we stand. Please sit whenever you need to. You are welcome to sing, to speak along, or simply to listen.',
@@ -57,7 +59,8 @@ const SERVICE = SERVICES['setting-one'] = {
       why: 'God’s people have sung to Him since He brought Israel through the sea (Exodus 15). At Trinity we stand for this hymn, and we stay standing as God’s name is spoken.',
       tip: 'Hymns have numbers and the services have page numbers. The services are near the front of the hymnal, and the hymns come after them.' },
 
-    { id: 'invocation', plain: 'In God’s name', section: 0, name: 'Invocation', page: 'Page 151', posture: 'Stand', who: 'give',
+    { id: 'invocation', rite: [["R", "Anyone may make the sign of the cross here, in remembrance of Baptism."], ["P", "In the name of the Father and of the ✠ Son and of the Holy Spirit."], ["C", "Amen."]],
+      plain: 'In God’s name', section: 0, name: 'Invocation', page: 'Page 151', posture: 'Stand', who: 'give',
       now: 'The service begins with God’s name. The pastor speaks the name of the Father and of the Son and of the Holy Spirit, and we say “Amen.”',
       ref: 'Matthew 28:19', verse: 'Go therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Spirit.',
       why: 'These words are spoken over everyone who is baptized. There God puts His name on us and makes us His own, and so we come to Him as His children. The sign of the cross, which anyone may make here, is a reminder of Baptism. God’s name comes at the end of the service too, when it is put on us again in the Benediction.',
@@ -71,14 +74,16 @@ const SERVICE = SERVICES['setting-one'] = {
       tip: 'There is a quiet pause before the confession, so that each of us can think of our own sins before God.',
       picture: ['paralyzed-man', 'Jesus forgives and heals a man who could not walk. His friends let him down through the roof.'] },
 
-    { id: 'introit', plain: 'The entrance psalm', section: 1, name: 'Introit', say: 'in-TRO-it', page: 'Page 152', posture: 'Stand', who: 'answer',
+    { id: 'introit', rite: [["R", "The verses of the Introit are on the insert in the bulletin. After them:"], ["C", "Glory be to the Father and to the Son and to the Holy Spirit;\nas it was in the beginning, is now, and will be forever. Amen."]],
+      plain: 'The entrance psalm', section: 1, name: 'Introit', say: 'in-TRO-it', page: 'Page 152', posture: 'Stand', who: 'answer',
       now: 'We enter with a psalm. Its verses change each week and tell us what the day is about.',
       ref: 'Psalm 43:4', verse: 'Then I will go to the altar of God, to God my exceeding joy; yes, upon the harp I will praise You, O God my God.',
       why: 'The word comes from the Latin for “enter.” By the 400s or 500s a psalm was sung in Rome while the ministers came in, and over time it was shortened to a few verses. In the West the “Glory be to the Father” was added after it, partly to confess that the Son is true God with the Father, because some denied it.',
       tip: 'The words are on the insert in your bulletin.',
       notes: { lent: 'By an old custom, the “Glory be to the Father” after the psalm is left out in Holy Week.' } },
 
-    { id: 'kyrie', plain: 'Lord, have mercy', section: 1, name: 'Kyrie', say: 'KIH-ree-ay', page: 'Page 152', posture: 'Stand', who: 'answer',
+    { id: 'kyrie', rite: [["R", "The pastor sings four short prayers: for peace, for our salvation, for the whole world and the Church, and for this house and all who worship here. After each one we sing:"], ["C", "Lord, have mercy."], ["R", "The pastor asks the Lord once more to help and defend us, and we sing:"], ["C", "Amen."]],
+      plain: 'Lord, have mercy', section: 1, name: 'Kyrie', say: 'KIH-ree-ay', page: 'Page 152', posture: 'Stand', who: 'answer',
       now: 'We call to our King for help: for peace, for the Church, for the whole world, and for everyone gathered here. After each prayer we sing, “Lord, have mercy.”',
       ref: 'Mark 10:47', verse: 'And when he heard that it was Jesus of Nazareth, he began to cry out, and say, “Jesus, Son of David, have mercy on me.”',
       why: 'The name is short for Kyrie eleison, Greek for “Lord, have mercy.” In parts of the ancient world people shouted it to their ruler as he came into a town. This is not a second confession of sins. We have just been forgiven, and now we bring the needs of the world to the One who can help. This longer form, with its list of prayers, comes from the churches of the East.',
@@ -142,7 +147,8 @@ const SERVICE = SERVICES['setting-one'] = {
       why: 'In the synagogue the reading was followed by teaching, and Jesus did the same at Nazareth (Luke 4:20–21). By the end of the Middle Ages there was often no sermon at all. The Reformation brought it back, and Luther taught that Christians should never gather without it.',
       picture: ['sermon-on-the-mount', 'Jesus teaches the people from the mountain.'] },
 
-    { id: 'creed', plain: 'We say what we believe', section: 1, name: 'Nicene Creed', page: 'Page 158', posture: 'Stand', who: 'answer',
+    { id: 'creed', rite: [["C", "I believe in one God,\nthe Father Almighty,\nmaker of heaven and earth\nand of all things visible and invisible."], ["C", "And in one Lord Jesus Christ,\nthe only-begotten Son of God,\nbegotten of His Father before all worlds,\nGod of God, Light of Light,\nvery God of very God,\nbegotten, not made,\nbeing of one substance with the Father,\nby whom all things were made;\nwho for us men and for our salvation came down from heaven\nand was incarnate by the Holy Spirit of the virgin Mary\nand was made man;\nand was crucified also for us under Pontius Pilate.\nHe suffered and was buried.\nAnd the third day He rose again according to the Scriptures\nand ascended into heaven\nand sits at the right hand of the Father.\nAnd He will come again with glory to judge both the living and the dead,\nwhose kingdom will have no end."], ["C", "And I believe in the Holy Spirit,\nthe Lord and giver of life,\nwho proceeds from the Father and the Son,\nwho with the Father and the Son together is worshiped and glorified,\nwho spoke by the prophets.\nAnd I believe in one holy Christian and apostolic Church,\nI acknowledge one Baptism for the remission of sins,\nand I look for the resurrection of the dead\nand the life ✠ of the world to come. Amen."], ["R", "“Us men” means all people. Where we say “Christian,” the ancient text has “catholic,” which means the whole Church as it confesses the whole Christian faith."]],
+      plain: 'We say what we believe', section: 1, name: 'Nicene Creed', page: 'Page 158', posture: 'Stand', who: 'answer',
       now: 'We have heard God’s Word. Now we say together what we believe, with Christians around the world and long before us.',
       ref: 'Matthew 16:16', verse: 'And Simon Peter answered and said, “You are the Christ, the Son of the living God.”',
       why: 'The creed comes from the councils of Nicaea (325) and Constantinople (381), where the Church confessed from Scripture that the Son and the Holy Spirit are true God with the Father. Churches in the East began to say it in the service in the 500s, and Rome did so in 1014. The shorter Apostles’ Creed on the next page grew out of the creed used at baptisms in Rome.',
@@ -177,14 +183,16 @@ const SERVICE = SERVICES['setting-one'] = {
       ref: 'Mark 14:23', verse: 'And He took the cup, and when He had given thanks, He gave it to them; and they all drank of it.',
       why: 'Jesus gave thanks before He gave the Supper. In the old prayers of the East, the Church retold the whole story of how God saved us. In Rome this place was filled with prayers about our offering to God. Luther took those out, because the Supper is God’s gift to us and not a sacrifice we make to Him.' },
 
-    { id: 'words', plain: 'This is My body, this is My blood', section: 2, name: 'The Words of Our Lord', page: 'Page 162', posture: 'Stand', who: 'give',
+    { id: 'words', rite: [["P", "Our Lord Jesus Christ, on the night when He was betrayed, took bread, and when He had given thanks, He broke it and gave it to the disciples and said: “Take, eat; this is My ✠ body, which is given for you. This do in remembrance of Me.”"], ["P", "In the same way also He took the cup after supper, and when He had given thanks, He gave it to them, saying: “Drink of it, all of you; this cup is the new testament in My ✠ blood, which is shed for you for the forgiveness of sins. This do, as often as you drink it, in remembrance of Me.”"]],
+      plain: 'This is My body, this is My blood', section: 2, name: 'The Words of Our Lord', page: 'Page 162', posture: 'Stand', who: 'give',
       now: 'The pastor speaks the words of Jesus over the bread and wine. By these words Christ gives us His true body and blood, in, with, and under the bread and wine, for the forgiveness of our sins.',
       ref: 'Mark 14:22–24', verse: 'And as they ate, Jesus took bread, and blessed, and broke it, and gave it to them, and said, “Take, eat; this is My body.” And He took the cup, and when He had given thanks, He gave it to them; and they all drank of it. And He said to them, “This is My blood of the new testament, which is shed for many.”',
       why: 'This is the highest point of the service. For centuries priests had said these words so softly that the people could not hear them. Luther had them sung aloud for everyone, because he saw in them the whole Gospel in a few words.',
       tip: 'The hymnal prints two orders side by side here. We follow the one on the left.',
       picture: ['lords-supper', 'Jesus gives the Supper to His disciples.'] },
 
-    { id: 'lords-prayer', plain: 'Our Father', section: 2, name: 'The Lord’s Prayer', page: 'Page 162', posture: 'Stand', who: 'answer',
+    { id: 'lords-prayer', rite: [["R", "The pastor asks the Lord to teach us to pray, and we all pray together:"], ["C", "Our Father who art in heaven,\nhallowed be Thy name,\nThy kingdom come,\nThy will be done on earth as it is in heaven;\ngive us this day our daily bread;\nand forgive us our trespasses as we forgive those who trespass against us;\nand lead us not into temptation,\nbut deliver us from evil.\nFor Thine is the kingdom and the power and the glory forever and ever. Amen."]],
+      plain: 'Our Father', section: 2, name: 'The Lord’s Prayer', page: 'Page 162', posture: 'Stand', who: 'answer',
       now: 'We pray as God’s children, in the words Jesus gave us.',
       ref: 'Matthew 6:9', verse: 'After this manner therefore pray: Our Father who art in heaven, hallowed be Thy name.',
       why: 'The Didache, a book of instruction from about the end of the first century, told Christians to pray this prayer three times a day. By the 300s it was being prayed at Communion. There we ask for daily bread and for forgiveness just before we come to the Lord’s table.',
