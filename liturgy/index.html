@@ -76,6 +76,10 @@ h1 { font-size: clamp(1.75rem, 5.5vw, 2.6rem); }
 .services a { min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
 .services a:hover { color: var(--rubric); }
 .services a[aria-current] { color: var(--ink); font-weight: 700; border-color: var(--rubric); }
+.settings { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: -0.75rem 0 0.35rem; font-size: 0.9375rem; } .settings[hidden] { display: none; }
+.settings a { min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--muted); } .settings a:hover { color: var(--rubric); }
+.settings a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--rubric); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .season { position: absolute; z-index: 1; inset: 0.75rem 0 auto; pointer-events: none; }
 .season .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; }
 .season label, .season select { pointer-events: auto; }
@@ -248,6 +252,13 @@ p.hunt { border-left: 4px solid var(--accent); } p.hunt b::before { content: '';
 .newcomer { margin-top: 1.25rem; padding: 0.9rem 1.1rem; border: 1px solid var(--line); border-left: 4px solid var(--rubric); border-radius: 4px; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; justify-content: space-between; } .newcomer p:last-child { display: flex; gap: 0.6rem; flex-wrap: wrap; } .newcomer .btn { min-height: 44px; }
 .sunday { margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--line); line-height: 1.75; } .sunday .label { display: block; margin-bottom: 0.1rem; } .sunday .all { font-size: 0.9375rem; }
 .whose { margin-top: 1.1rem; padding-left: 0.9rem; border-left: 3px solid var(--accent); font-size: 0.97em; line-height: 1.55; } .whose .label { display: block; margin-bottom: 0.15rem; } .whose cite { font-weight: 400; font-size: 0.9375rem; color: var(--muted); margin-top: 0.25rem; }
+/* The words of the service, where they are free to print (Setting Three): the pastor's lines plain, the congregation's in heavier type as in the hymnal, notes in italics. A long text runs in two columns on a wide screen. */
+.rite { margin-top: 1.6rem; padding: 1.15rem 1.4rem 1.1rem; background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
+.rite h3 { margin-top: 0; } .rite > div { max-width: 44rem; }
+.rite p { position: relative; margin: 0.5rem 0 0; padding-left: 1.75rem; line-height: 1.55; } .rite p > b { position: absolute; left: 0; top: 0; color: var(--rubric); font-family: var(--body); font-weight: 700; }
+.rite .c { font-weight: 600; } .rite .l { display: block; padding-left: 1.1em; text-indent: -1.1em; } .rite .r { padding-left: 0; margin-top: 0.75rem; font-style: italic; color: var(--muted); font-size: 0.9375rem; } .rite .r:first-child { margin-top: 0.5rem; }
+.rite .credit { padding-left: 0; margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; line-height: 1.5; color: var(--muted); } .rite .credit b { position: static; margin: 0 0.15rem 0 0; } .rite .credit b + b, .rite .credit b:nth-of-type(2) { margin-left: 0.6rem; }
+@media (min-width: 860px) { .rite.long > div { max-width: none; columns: 2; column-gap: 2.75rem; column-rule: 1px solid var(--rule); } .rite.long p { orphans: 2; widows: 2; break-inside: avoid; } .rite.long p.runs { break-inside: auto; } .rite.long p:first-child { margin-top: 0; } .rite.long .r { break-inside: avoid; } }
 .ask .who { font: 400 clamp(1.15rem, 3vw, 1.4rem)/1.45 var(--display); } .ask .who b { font-weight: 400; color: var(--rubric); }
 #plays { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.9rem 1.1rem; } #plays .btn { background: var(--paper); } #plays [aria-pressed=true] { background: var(--rubric); color: var(--rubric-ink); border-color: var(--rubric); }
 @media (min-width: 860px) {   /* two columns; beside a picture, "Why we do it" goes wherever there is more room (see balance) */
@@ -493,7 +504,8 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 
 <main id="main">
 <div class="wrap top">
-  <nav class="services" id="services" aria-label="Choose a section"><a href="#setting-one"><span>Divine Service,&nbsp;</span>Setting One</a><a href="#matins">Matins</a><a href="#lectionary"><span>The&nbsp;</span>Readings</a><a href="#church-year"><span>The&nbsp;</span>Church Year</a></nav>
+  <nav class="services" id="services" aria-label="Choose a section"><a href="#setting-one"><span>Divine&nbsp;</span>Service</a><a href="#matins">Matins</a><a href="#lectionary"><span>The&nbsp;</span>Readings</a><a href="#church-year"><span>The&nbsp;</span>Church Year</a></nav>
+  <nav class="settings" id="settings" aria-label="Choose a setting of the Divine Service" hidden><a href="#setting-one">Setting One</a><a href="#setting-three">Setting Three</a></nav>
   <h1 id="title"></h1>
   <p id="intro"></p>
   <p id="today" class="today"></p>
@@ -734,7 +746,7 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 <section class="about wrap" aria-labelledby="about-title">
   <h2 id="about-title">About this guide</h2>
   <dl>
-    <div><dt class="label">The explanations</dt><dd>They are our own. Much of the wording of the services is under copyright, so we do not print them here. The page numbers show where to find them in <i>Lutheran Service Book</i>.</dd></div>
+    <div><dt class="label">The explanations</dt><dd>They are our own. Much of the wording of the services is under copyright, so we do not print them here. The page numbers show where to find them in <i>Lutheran Service Book</i>. Divine Service, Setting Three is the exception. Its words are in the public domain (page 990 of the hymnal), so each part of that setting shows them in full.</dd></div>
     <div><dt class="label">A hymnal of your own</dt><dd>The hymnal we use is <i>Lutheran Service Book</i>. You can <a href="https://www.cph.org/lutheran-service-book-pew-edition" target="_blank" rel="noopener">buy your own copy from Concordia Publishing House</a>. It is a good prayer book for home, with the psalms, the hymns, daily readings, and the Small Catechism.</dd></div>
     <div><dt class="label">The history</dt><dd>Most of it comes from <i>Lutheran Service Book: Companion to the Services</i> (Concordia Publishing House, 2022). When a part names an old writer or Luther, the source is given under “Look closer,” usually as that book’s notes give it. The Lutheran Confessions are quoted from the <i>Concordia Triglotta</i> (1921).</dd></div>
     <div><dt class="label">The Bible</dt><dd>Passages printed here are from the King James Version, with the language updated for today. That is what “KJV, updated” means. The links open the English Standard Version at esv.org. The list of Sunday readings is the three-year lectionary in <i>Lutheran Service Book</i>.</dd></div>
@@ -751,16 +763,17 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=6"></script>
-<script src="matins.js?v=6"></script>
-<script src="deeper.js?v=6"></script>
-<script src="whose.js?v=6"></script>
-<script src="readings.js?v=6"></script>
-<script src="year.js?v=6"></script>
-<script src="lectionary.js?v=6"></script>
-<script src="sparrow.js?v=6"></script>
-<script src="scenes.js?v=6"></script>
-<script src="path.js?v=6"></script>
+<script src="setting-one.js?v=7"></script>
+<script src="matins.js?v=7"></script>
+<script src="deeper.js?v=7"></script>
+<script src="whose.js?v=7"></script>
+<script src="readings.js?v=7"></script>
+<script src="year.js?v=7"></script>
+<script src="lectionary.js?v=7"></script>
+<script src="sparrow.js?v=7"></script>
+<script src="setting-three.js?v=7"></script>
+<script src="scenes.js?v=7"></script>
+<script src="path.js?v=7"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -801,7 +814,7 @@ const lookCloser = p => { const c = SERVICE.look[p.id]; const d = (SERVICE.deep 
 let closer = false;   // a reader who opens "Look closer" finds it open at the next part too
 const named = s => esc(s).replace(/\[(.+?)\]/g, '<b>$1</b>');   // a name in brackets is printed in bold
 const whose = (p, s = season) => { const w = ((window.WHOSE || {})[which] || {}).parts?.[p.id]; return (w && !Array.isArray(w) ? s in w ? w[s] : w.usual : w) || null; };   // who first said the words of this part
-const HEARD = { 'setting-one readings': [0, 2], 'setting-one gospel': [3], 'matins psalm': [1], 'matins readings': [0, 2, 3] };
+const HEARD = { 'setting-one readings': [0, 2], 'setting-one gospel': [3], 'setting-three readings': [0, 2], 'setting-three gospel': [3], 'matins psalm': [1], 'matins readings': [0, 2, 3] };
 const age = (p, s = season) => { const a = ((window.WHOSE || {})[which] || {}).ages?.[p.id]; return (a && !Array.isArray(a) ? a[s] || a.usual : a) || null; };   // the time its words come from
 /* Footprints. The page remembers the parts the reader has come to, in each service. The sparrow leaves a track at each one, and sings when the whole service has been walked. */
 let walked = {}; try { walked = JSON.parse(localStorage.getItem('liturgy-walked')) || {}; } catch (e) {}
@@ -860,14 +873,20 @@ function label(name, max) {
 const summits = () => live.tops.forEach(o => { const c = X(o.i) - slide, x = Math.max(o.half + 10, Math.min(F - o.half - 10, c)); o.e.querySelectorAll('tspan').forEach(t => t.setAttribute('x', (x + slide).toFixed(1))); o.e.style.opacity = Math.max(0, Math.min(1, (F / 2 + 30 - Math.abs(c - F / 2)) / 40)).toFixed(2); });   // in the close view on a phone
 const labels = () => { live.name = here; live.at = slide; live.names.forEach((e, i) => { e.classList.toggle('on', i === here); e.style.opacity = ((i === here ? 1 : .72) * Math.max(0, Math.min(1, (F / 2 - 6 - Math.abs(X(i) - slide - F / 2)) / 34))).toFixed(2); }); summits(); };   // the names under the circles and over the summits, as they stand at this place of the ridge
 let grip = null, swiped = 0;   // a thumb that is sliding the ridge, and when it last let go
+const settled = () => zoom ? Math.max(0, Math.min(W - F, X(here) - F / 2)) : 0;   // how far the ridge is slid when the open part stands in the middle
+/* From one part to the next on a phone the ridge glides, as it does under a thumb (the pastor, Dec 29, 2026: "When you click through with the arrows, it kind of reloads the background of the image, and it kind of looks jerky"). It used to be drawn afresh and set down at its new place at once. Now the drawing stays as it is (`turning`), and frame() slides it. Only a jump of more than a window's width is made at once. */
+let turning = false;
+const tracks = (i, r) => `<path class="tracks" transform="translate(0 ${r + 9.5}) rotate(${i % 2 ? 24 : -16})" d="M0 0v-4.600M0 0l-2.700-3.300M0 0l2.700-3.300M0 0v2.200" fill="none" stroke="var(--on)" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>`;   // the sparrow's footprints under a circle where the reader has been
+const bringOn = () => { if (still.matches || Math.abs(settled() - slide) > F) { slide = settled(); live.run = live.roll = 0; } };
 function draw() {
+  if (turning && zoom && !SERVICE.year && picture.clientWidth === F && live.place === placed()) { const dot = $('hill').querySelector(`.dot[data-at="${here}"]`); if (been(parts[here].id) && W >= 600 && !dot.querySelector('.tracks')) dot.insertAdjacentHTML('afterbegin', tracks(here, 9)); if (!grip) bringOn(); dress(); perch(); paint(); stir(); blow(9000); return; }
   /* On a phone the picture shows one stretch of the ridge, about five parts, with circles large enough for a thumb and the names of the parts under them. The whole ridge is drawn, wider than the window, and paint() slides it. The far hills and the sky stay where they are. (The phone review of Dec 29, 2026.) */
   { const hill = $('hill'), wide = picture.clientWidth, was = zoom; zoom = !SERVICE.year && wide > 0 && wide < 600;
     picture.classList.toggle('close', zoom);
     if (zoom) { const gap = Math.min(96, Math.max(wide / 5, Math.max(...parts.flatMap(p => inSeason(p).name.split(/[ -]+/)).map(widthOf)) + 8)); F = wide;   // no word of a name is ever broken, so the widest word sets how far apart the circles stand
       edge = F / 2 - .3 * gap; hill.style.width = Math.round(2 * edge + (last + .6) * gap) + 'px'; hill.style.height = '312px'; } else if (was) { hill.style.width = hill.style.height = hill.style.transform = nest.style.transform = ''; slide = 0; } }
   W = $('hill').clientWidth; H = $('hill').clientHeight; if (!W) return;
-  if (zoom) slide = Math.max(0, Math.min(W - F, grip ? slide : X(here) - F / 2)); else { F = W; slide = 0; edge = Math.max(16, (W - 1100) / 2); }
+  if (zoom) { if (grip || live.place === placed()) slide = Math.max(0, Math.min(W - F, slide)); else { slide = settled(); live.run = live.roll = 0; } if (!grip) bringOn(); } else { F = W; slide = 0; edge = Math.max(16, (W - 1100) / 2); }
   const step = 5, xs = []; for (let x = -20; x <= W + 20 + step; x += step) xs.push(x); const fxs = zoom ? xs.filter(x => x <= F + 50) : xs;   // a little past both edges, for the far hills move
   const curve = (f, pts = xs) => pts.map((x, i) => `${i ? 'L' : 'M'}${x} ${f(x).toFixed(1)}`).join('');
   const fill = (f, pts) => curve(f, pts) + `V${H + 2}H-20Z`;
@@ -896,7 +915,7 @@ function draw() {
     `</g><g id="clouds"></g><g id="stars"></g><g id="far"><path d="${fill(far, fxs)}" fill="var(--far)"/>${engrave(far, 'var(--accent)', 9, 9, white ? .55 : .4, fxs)}${season === 'christmas' ? snow(far, 3.4, fxs) : ''}<g id="church" transform="translate(${house.x.toFixed(1)} ${house.y.toFixed(1)}) scale(${house.s})">${CHURCH}</g>${sign}${scene()}</g>` +
     `<path d="${fill(ridge)}" fill="var(--hill)"/>${engrave(ridge, 'var(--thread)', 9, 24, white ? .85 : .34)}${season === 'christmas' ? snow(ridge, 5) : ''}${yr ? road() : `<path d="${curve(ridge)}" fill="none" stroke="var(--on)" stroke-width="1.5"/>`}` +
     parts.map((p, i) => {
-      return `<g class="dot" data-at="${i}">${been(p.id) && W >= 600 ? `<path transform="translate(0 ${r + 9.5}) rotate(${i % 2 ? 24 : -16})" d="M0 0v-4.600M0 0l-2.700-3.300M0 0l2.700-3.300M0 0v2.200" fill="none" stroke="var(--on)" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>` : ''}<g opacity="${resting(p) ? .4 : 1}"><circle r="${r}" fill="${yr ? SERVICE.hues[i] : p.who === 'give' ? 'var(--on)' : 'var(--hill)'}" stroke="var(--on)" stroke-width="2"/>${p.who === 'both' ? `<path d="M0 ${.5 - r}a${r - .5} ${r - .5} 0 0 0 0 ${2 * r - 1}z" fill="var(--on)"/>` : ''}</g></g>`;
+      return `<g class="dot" data-at="${i}">${been(p.id) && W >= 600 ? tracks(i, r) : ''}<g opacity="${resting(p) ? .4 : 1}"><circle r="${r}" fill="${yr ? SERVICE.hues[i] : p.who === 'give' ? 'var(--on)' : 'var(--hill)'}" stroke="var(--on)" stroke-width="2"/>${p.who === 'both' ? `<path d="M0 ${.5 - r}a${r - .5} ${r - .5} 0 0 0 0 ${2 * r - 1}z" fill="var(--on)"/>` : ''}</g></g>`;
     }).join('') +
     peaks.map(([i, t, d]) => {
       const two = W < (d ? 600 : 1000), lines = two ? t.slice(1) : t.slice(0, 1);   // the names of the three times of the year need two lines sooner
@@ -906,7 +925,7 @@ function draw() {
     }).join('') + flag + (zoom ? parts.map((p, i) => `<text class="pname${i === here ? ' on' : ''}" y="${H - 44}">${label(inSeason(p).name, (W - 2 * edge) / (last + .6) - 8).map((v, k) => `<tspan x="${X(i).toFixed(1)}" dy="${k ? 15 : 0}">${esc(v)}</tspan>`).join('')}</text>`).join('') : '') +
     things.map((o, k) => `<g class="thing" data-k="${k}">${o.draw}</g>`).join('') +
     `<circle id="spot" r="${r + 5}" fill="var(--rubric)" stroke="#fff" stroke-width="3"/>`;
-  if (live.place !== placed()) { live.place = placed(); live.spot = here; } live.names = zoom ? [...$('hill').querySelectorAll('.pname')] : null; live.tops = zoom ? [...$('hill').querySelectorAll('.peak')].map((e, k) => ({ e, i: peaks[k][0], half: e.getComputedTextLength() / 2 })) : null; live.name = -1;
+  if (live.place !== placed()) { live.place = placed(); live.spot = here; } live.names = zoom ? [...$('hill').querySelectorAll('.pname')] : null; live.tops = zoom ? [...$('hill').querySelectorAll('.peak')].map((e, k) => ({ e, i: peaks[k][0], half: e.getComputedTextLength() / 2 })) : null; live.name = -1; live.sun = here;
   /* The picture has just been drawn afresh, and its two summit names are new. They are put in their places and given their strength at once, with no fading: while a thumb slid the ridge on a phone, they flashed at full strength in the wrong place each time a new part came to the middle (the pastor, Dec 29, 2026: "the text for the service of the word and sacrament keep glitching"). */
   if (zoom) { live.tops.forEach(o => { o.e.style.transition = 'none'; }); labels(); live.tops.forEach(o => { void getComputedStyle(o.e).opacity; o.e.style.transition = ''; }); }
   dress(); perch(); paint(); stir(); weather();
@@ -972,26 +991,29 @@ function sky() {
 const sunSize = () => F < 600 ? 24 : 36;
 const sunAt = () => zoom ? F * .35 : X(last * (W < 600 ? .66 : .84));   // on a phone it rises to the left of the mountain with the scene
 const lightAt = i => SERVICE.sunrise ? (Y(last * .84) + sunSize() * .35) * (1 - i / last) + (sunSize() + 22) * i / last : Y(supper);   // how high the light stands
-const live = { spot: null, place: '', wave: 0, high: 0, pan: 0, last: 0, on: false, name: -1 }, rear = () => live.pan * 26 - slide;   // rear: how far the far hills stand to the left of their place on the ridge's own picture. In the close view they do not slide with the ridge.
+const live = { spot: null, place: '', wave: 0, high: 0, pan: 0, last: 0, on: false, name: -1, sun: 0, run: 0, roll: 0 }, rear = () => live.pan * 26 - slide;   // rear: how far the far hills stand to the left of their place on the ridge's own picture. In the close view they do not slide with the ridge.
 let cursor = null;   // where the cursor is over the picture, in pixels
 function paint() {
   const reach = Math.max(26, (W - 2 * edge) / (last + .6) * .95), lift = x => live.high * Math.exp(-(((x - live.wave) / reach) ** 2)), tall = W < 600 ? 7 : 10;
   $('hill').querySelectorAll('.dot').forEach(e => { const i = +e.dataset.at, k = lift(X(i)); e.setAttribute('transform', `translate(${X(i).toFixed(1)} ${(Y(i) - k * tall).toFixed(2)}) scale(${(1 + k * .4).toFixed(3)})`); });
   $('hill').querySelectorAll('.top').forEach(e => { const i = +e.dataset.at; e.setAttribute('transform', `translate(${(X(i) - 14).toFixed(1)} ${(Y(i) - 46 - lift(X(i)) * tall * 1.2).toFixed(2)})`); });
   $('hill').querySelectorAll('.thing').forEach(e => { const o = things[+e.dataset.k]; if (o) e.setAttribute('transform', `translate(${X(o.t).toFixed(1)} ${(Y(o.t) - o.up - lift(X(o.t)) * tall * (o.up > 5 ? 1.2 : .5)).toFixed(2)}) scale(${o.k})`); });
-  const k = lift(X(live.spot)), sun = lightAt(live.spot) - lightAt(here), cx = SERVICE.sunrise ? sunAt() : X(supper);
+  const k = lift(X(live.spot)), sun = lightAt(live.spot) - lightAt(live.sun), cx = SERVICE.sunrise ? sunAt() : X(supper);
   $('spot').setAttribute('transform', `translate(${X(live.spot).toFixed(1)} ${(Y(live.spot) - k * tall).toFixed(2)}) scale(${(1 + k * .12).toFixed(3)})`);
-  const sx = zoom && SERVICE.sunrise ? slide.toFixed(1) : 0; $('light').setAttribute('transform', `translate(${sx} ${sun.toFixed(1)})`); $('rays').setAttribute('transform', `translate(${sx} ${sun.toFixed(1)}) rotate(${(live.pan * 5).toFixed(2)} ${cx.toFixed(1)} ${lightAt(here).toFixed(1)})`);
+  const sx = zoom && SERVICE.sunrise ? slide.toFixed(1) : 0; $('light').setAttribute('transform', `translate(${sx} ${sun.toFixed(1)})`); $('rays').setAttribute('transform', `translate(${sx} ${sun.toFixed(1)}) rotate(${(live.pan * 5).toFixed(2)} ${cx.toFixed(1)} ${lightAt(live.sun).toFixed(1)})`);
   $('far').setAttribute('transform', `translate(${(-rear()).toFixed(2)} 0)`);
   if (zoom || live.slid) { const to = zoom && slide ? `translateX(${(-slide).toFixed(1)}px)` : ''; live.slid = zoom; $('hill').style.transform = nest.style.transform = to; ['clouds', 'stars'].forEach(id => $(id).setAttribute('transform', `translate(${slide.toFixed(1)} 0)`));   // the ridge and the sparrow slide, and the sky stays
     if (zoom && (live.name !== here || live.at !== slide)) labels(); }   // the name of a summit stays whole: it keeps inside the window while its summit is in sight, and fades when the summit has gone (it used to be cut off at the edge: "Service of the Wor")   // a name that would be cut off by the edge of the window fades out before it gets there
 }
+/* The glide of the ridge on a phone: it starts softly, slows down softly, and goes on without a jolt when the arrow is pressed again on the way. The red circle moves in the same time, so it stays in the middle while the ridge passes under it. Gives the new place and the new speed. */
+const glide = (at, to, speed, dt) => { const w = 9.5, s = dt / 1000, d = at - to, c = speed + w * d, e = Math.exp(-w * s); return [to + (d + c * s) * e, (speed - w * c * s) * e]; };
 function frame(t) {
   if (!W || root.dataset.view) { live.on = false; return; }
-  const dt = Math.min(50, t - live.last || 16), ease = ms => still.matches ? 1 : 1 - Math.exp(-dt / ms), near = (a, b, d) => Math.abs(a - b) < d ? b : a; live.last = t;
+  const dt = Math.min(50, live.last ? t - live.last : 16), ease = ms => still.matches ? 1 : 1 - Math.exp(-dt / ms), near = (a, b, d) => Math.abs(a - b) < d ? b : a; live.last = t;
   if (cursor) live.wave = live.high < .02 ? cursor.x : near(live.wave + (cursor.x - live.wave) * ease(45), cursor.x, .1);
-  const want = cursor && !still.matches ? 1 : 0, pan = want ? (cursor.x - slide) / F - .5 : 0, aim = zoom ? Math.max(0, Math.min(W - F, X(here) - F / 2)) : 0; if (!grip?.moved) slide = near(slide + (aim - slide) * ease(130), aim, .4);
-  live.high = near(live.high + (want - live.high) * ease(110), want, .01); live.pan = near(live.pan + (pan - live.pan) * ease(220), pan, .002); live.spot = near(live.spot + (here - live.spot) * ease(90), here, .01);
+  const want = cursor && !still.matches ? 1 : 0, pan = want ? (cursor.x - slide) / F - .5 : 0, aim = settled(), glides = zoom && !grip?.moved && !still.matches;
+  if (glides) { [slide, live.run] = glide(slide, aim, live.run, dt); if (Math.abs(slide - aim) < .3 && Math.abs(live.run) < 6) { slide = aim; live.run = 0; } } else { live.run = 0; if (!grip?.moved) slide = aim; }
+  live.high = near(live.high + (want - live.high) * ease(110), want, .01); live.pan = near(live.pan + (pan - live.pan) * ease(220), pan, .002); if (glides) { [live.spot, live.roll] = glide(live.spot, here, live.roll, dt); if (Math.abs(live.spot - here) < .004 && Math.abs(live.roll) < .06) { live.spot = here; live.roll = 0; } } else { live.roll = 0; live.spot = near(live.spot + (here - live.spot) * ease(90), here, .01); }
   paint();
   live.on = live.high !== want || live.pan !== pan || live.spot !== here || !!cursor && live.wave !== cursor.x || !grip?.moved && slide !== aim;
   if (live.on) requestAnimationFrame(frame);
@@ -1108,7 +1130,7 @@ function rest() { bird.does = null; $('bird').classList.remove('acts', 'sings', 
 function travel(to) {   // to a new place along the ridge, in short hops
   stopMoving(); quiet(); const from = { x: bird.x, y: bird.y, s: bird.s }, first = !bird.to; bird.to = to;
   if (first || still.matches) { put(to.x, to.y); return settle(); }
-  if (zoom && Math.abs(from.x - to.x) > F / 2 + 70) { from.x = to.x - F / 2 - 70; from.y = roof() + Y(T(Math.max(0, from.x))) + 2; from.s = 1; put(from.x, from.y); document.querySelectorAll('.say[aria-hidden]').forEach(e => e.remove()); }   // In the close view a jump of many parts slides the ridge at once. The sparrow hops in from just past the window's left edge, not from where it was: far to the right it made the page wider than the window for a second, and anything past the right edge does.
+  if (zoom && (from.x < slide - 70 || from.x > slide + F + 70)) { from.x = Math.min(to.x - F / 2, slide) - 70; from.y = roof() + Y(T(Math.max(0, from.x))) + 2; from.s = 1; put(from.x, from.y); document.querySelectorAll('.say[aria-hidden]').forEach(e => e.remove()); }   // In the close view a jump of many parts slides the ridge at once. The sparrow hops in from just past the window's left edge, not from where it was: far to the right it made the page wider than the window for a second, and anything past the right edge does.
   if (from.s < .98) return fly(arc(to, false), settle);   // it is still in the air
   fold();
   const far = Math.hypot(to.x - from.x, to.y - from.y), hops = Math.min(5, Math.max(1, Math.round(far / 45))), time = 230 * hops + 90, lift = Math.min(26, 9 + far / hops / 5), began = performance.now(); rest(); bird.moving = true; face();
@@ -1517,6 +1539,7 @@ function show() {
       <div id="left"><h3>What’s happening</h3><p class="lead">${esc(p.now)}</p>${first ? `<p class="whose"><b class="label">Whose words are these?</b>${named(first[0])}${first[1] ? `<cite>${first[1]}</cite>` : ''}</p>` : ''}${p.picture ? bible : because}</div>
       <div id="right">${p.picture ? `<figure><img src="pictures/${p.picture[0]}.webp" width="1000" height="840" alt="Woodcut: ${p.picture[1]}"><figcaption>${p.picture[1]}</figcaption></figure>${because}` : bible}</div>
     </div>
+    ${p.rite ? `<section class="rite${p.rite.reduce((n, l) => n + l[1].length, 0) > 700 ? ' long' : ''}"><h3>The words of the service</h3><div>${p.rite.map(([w, t]) => w === 'R' ? `<p class="r">${esc(t)}</p>` : `<p class="${w === 'C' ? 'c' : 'p'}${t.length > 450 ? ' runs' : ''}"><b>${w === 'C' ? 'C<span class="sr"> (the congregation)</span>' : 'P<span class="sr"> (the pastor)</span>'}</b>${t.includes('\n') ? esc(t).split('\n').map(l => `<span class="l">${l}</span>`).join('') : esc(t)}</p>`).join('')}</div><p class="credit"><b>P</b> the pastor <b>C</b> the congregation. ${SERVICE.credit}</p></section>` : ''}
     ${c ? `<details class="closer" id="closer"${closer ? ' open' : ''}><summary>Look closer</summary><div>
       <div class="sheet"><div class="text">${halves(c.text)}</div>
       <div class="beside">${c.quote ? `<blockquote>${c.quote[0].split('\n').map(esc).join('<br>')}<cite>${source(c.quote[1])}</cite></blockquote>` : ''}<div>${from ? `<div class="from"><p class="label">${from.length > 1 ? 'Sources' : 'Source'}</p><ul>${from.map(s => `<li>${s}</li>`).join('')}</ul></div>` : ''}<div class="also"><p class="label">Read more in the Bible (ESV)</p><ul>${c.also.split('; ').map(r => `<li>${esv(r)}</li>`).join('')}</ul></div></div></div></div>
@@ -1550,19 +1573,22 @@ let toStop = () => {};   // on the page of the church year: scroll to a season
 function go(i) {
   if (i === here && SERVICE.year) toStop(i);
   if (i < 0 || i > last || i === here) return;
-  went = performance.now(); here = i; history.replaceState(null, '', `#${which}-${parts[i].id}`); show();
+  went = performance.now(); here = i; history.replaceState(null, '', `#${which}-${parts[i].id}`); turning = true; try { show(); } finally { turning = false; }
 }
 function toTop() { const e = $(SERVICE.year ? 'walk-year' : 'walk'); if (e.getBoundingClientRect().top < 0) e.scrollIntoView({ behavior: 'instant' }); }
 function read(i) { go(i); $('walk').scrollIntoView(); }
 
-/* Where a link points: #matins-venite, #matins, or a part of Setting One by itself (#kyrie). An older link had a slash (#matins/venite). */
+/* Where a link points: #matins-venite, #setting-three-kyrie, #matins, or a part of Setting One by itself (#kyrie). An older link had a slash (#matins/venite). */
 function find(hash) {
-  const [, a, b] = hash.slice(1).match(/^(setting-one|matins)(?:[-/](.+))?$/) || [0, hash.slice(1)], one = SERVICES[a] && !SERVICES[a].year, key = one ? a : 'setting-one', id = one ? b : a;   // the church year has its own links
+  const [, a, b] = hash.slice(1).match(/^(setting-one|setting-three|matins)(?:[-/](.+))?$/) || [0, hash.slice(1)], one = SERVICES[a] && !SERVICES[a].year, key = one ? a : 'setting-one', id = one ? b : a;   // the church year has its own links
   const i = SERVICES[key].parts.findIndex(p => p.id === id);
   return one || i >= 0 ? [key, Math.max(0, i)] : null;
 }
 const left = {};   // where the reader was in the other service
-const current = hash => document.querySelectorAll('#services a').forEach(a => a.hash === hash ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+/* The Divine Service has one link in the row of sections, and under it a second row with its settings (one liturgy in several settings, as the hymnal has it). */
+let setting = 'setting-one';   // the setting of the Divine Service that was open last
+const current = hash => { const ds = /^#setting-/.test(hash); document.querySelectorAll('#services a').forEach(a => a.hash === (ds ? '#setting-one' : hash) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $('settings').hidden = !ds; document.querySelectorAll('#settings a').forEach(a => a.hash === hash ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); };
 function openReadings() {
   root.dataset.view = 'readings'; current('#lectionary');
   $('title').textContent = 'The readings through three years';
@@ -1576,7 +1602,7 @@ function open(key, i) {
   if (key !== which || was) {
     if (SERVICE && SERVICE.year) season = $('season').value;   // back from the road of the year: the season that was chosen for the services
     which = key; SERVICE = SERVICES[key]; parts = SERVICE.parts; last = parts.length - 1; survey();
-    if (SERVICE.year) root.dataset.year = ''; else { delete root.dataset.year; prior = key; }
+    if (SERVICE.year) root.dataset.year = ''; else { delete root.dataset.year; prior = key; if (/^setting-/.test(key)) setting = key; }
     $('title').textContent = SERVICE.title; intro(SERVICE.intro, SERVICE.brief); $('before').textContent = SERVICE.welcome;
     $('hill').setAttribute('aria-valuemax', last + 1);
     current('#' + key);
@@ -1585,11 +1611,15 @@ function open(key, i) {
 }
 $('services').addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
-  e.preventDefault(); const key = a.hash.slice(1);
+  e.preventDefault(); let key = a.hash.slice(1); if (key === 'setting-one') key = setting;
   if (key === 'lectionary') { if (which) left[which] = here; history.replaceState(null, '', '#lectionary'); return openReadings(); }
   if (key === 'church-year') { if (which) left[which] = here; history.replaceState(null, '', '#church-year'); openYear(); return scrollTo({ top: 0, behavior: 'instant' }); }
   if (key === which && !root.dataset.view) return;
   open(key, left[key] || 0); history.replaceState(null, '', `#${which}-${parts[here].id}`);
+});
+$('settings').addEventListener('click', e => {   // from one setting to the other, at the same part where both have it
+  const a = e.target.closest('a'); if (!a) return; e.preventDefault(); const key = a.hash.slice(1); if (key === which) return;
+  const j = SERVICES[key].parts.findIndex(p => p.id === parts[here].id); open(key, j >= 0 ? j : left[key] || 0); history.replaceState(null, '', `#${which}-${parts[here].id}`);
 });
 const thingAt = at => things.find(o => Math.abs(at.x - X(o.t)) < o.wide * o.k + 4 && at.y < Y(o.t) - o.up + 5 && at.y > Y(o.t) - o.up - o.tall * o.k - 5);
 const thing = o => { const key = `thing ${o.t}`, n = seen[key] = (seen[key] ?? -1) + 1, word = o.says[n % o.says.length]; if (o.i === here) return look(word); go(o.i); owed = word; };
@@ -1659,7 +1689,7 @@ function speak(words) {
 /* Where its words stand: above it, or beside it near the top of the picture. They are set there when it speaks, and again whenever it moves while they are up, so that they go with it (the pastor, Dec 29, 2026: "the text does not follow the sparrow until it disappears but remains in the same place"). */
 function wordsStand(first) {
   const s = $('say'), wide = roam.on ? root.clientWidth : nest.clientWidth, sky = roam.on ? scrollY + 70 : 0, { w, h } = lead, bx = bird.x + Math.sin(bird.tilt) * 36, by = bird.y + 36 - Math.cos(bird.tilt) * 36, y = by - lead.tall - h - 24;
-  const m = !roam.on && mount(), left = m && m.x - 74 * m.s + (zoom ? slide : 0), lo = !roam.on && zoom ? slide : 0, spot = up => ({ up, x: Math.min(lo + wide - w - 24, Math.max(lo + 24, up ? bx - w / 2 : bx - lo > wide / 2 ? bx - 52 - w : bx + 52)), top: up ? y : Math.max(sky + 16, by - 30 - h) }), covers = o => m && o.x + w > left && o.top < roof() + m.top + 10;
+  const m = !roam.on && mount(), lies = zoom ? grip ? slide : settled() : 0, left = m && m.x - 74 * m.s + lies, lo = !roam.on && zoom ? lies : 0, spot = up => ({ up, x: Math.min(lo + wide - w - 24, Math.max(lo + 24, up ? bx - w / 2 : bx - lo > wide / 2 ? bx - 52 - w : bx + 52)), top: up ? y : Math.max(sky + 16, by - 30 - h) }), covers = o => m && o.x + w > left && o.top < roof() + m.top + 10;
   let at = spot(y > sky + 8);   // above it, or beside it near the top of the picture
   if (roam.at === 'band') { const q = $('roost').getBoundingClientRect(), px = q.left + scrollX, x = Math.min(wide - w - 12, Math.max(12, px - 26)); s.querySelector('svg')?.remove(); box(s, px - x, 'under'); s.style.left = x + 'px'; s.style.top = q.top + scrollY + 16 + 'px'; lead.x = bird.x; lead.y = bird.y; lead.up = 'under'; return first ? spring(s, px - x, -8) : 0; }
   if (roam.at === 'road') { const [l, r] = ROAD.room(bird.y); if (r - l >= w + 8) at.x = Math.max(l + 4, Math.min(r - w - 4, at.x)); }   // beside a card its words keep to the open side of the picture, where there is room
@@ -1843,16 +1873,26 @@ let openYear = () => {};
   const first = i => { const el = $(`stop-${S[i].id}`); return el.previousElementSibling?.matches('.milestone') ? el.previousElementSibling : el; };
   const lead = () => Math.min(parseFloat(getComputedStyle(first(1)).marginTop) * .62, innerHeight * .42);   // how much of the scene above a season is shown when the reader is taken to it
   const stack = () => (getComputedStyle(picture).position === 'sticky' ? picture.offsetHeight : 0) + 46;
-  toStop = i => scrollTo({ top: first(i).getBoundingClientRect().top + scrollY - stack() - 14 - lead(), behavior: 'instant' });
+  /* The arrows walk along the path to the next season, so that the reader sees the way (the pastor, Dec 29, 2026, of the arrows: "I'm wondering if we can't make the animation of the background moving smooth"). A long way, such as from the last season back to the first, is made at once. */
+  let strolls = false, stroll = 0;
+  const halt = () => { if (stroll) { cancelAnimationFrame(stroll); stroll = 0; spy(); } };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(k => addEventListener(k, halt, { passive: true }));   // the reader's own hand always comes first
+  toStop = i => {
+    halt(); const from = scrollY, to = Math.max(0, Math.min(root.scrollHeight - innerHeight, from + first(i).getBoundingClientRect().top - stack() - 14 - lead())), far = Math.abs(to - from);
+    if (!strolls || still.matches || far > innerHeight * 6) return scrollTo({ top: to, behavior: 'instant' });
+    const time = Math.min(1500, 500 + far * .28); let began = 0;   // by hand, for a browser's own smooth scroll takes a way of this length in a fifth of a second on some phones
+    const pace = t => { if (!SERVICE.year || root.dataset.view) return stroll = 0; began ||= t; const v = Math.min(1, (t - began) / time), e = v * v * v * (v * (6 * v - 15) + 10); scrollTo({ top: from + (to - from) * e, behavior: 'instant' }); if (v < 1) stroll = requestAnimationFrame(pace); else { stroll = 0; spy(); } };
+    stroll = requestAnimationFrame(pace);
+  };
   let spying = 0;
   const spy = now => {   // which season has come up under the picture. Above them all, at the top of the page, it is Advent, where the path begins.
-    const on = () => SERVICE.year && !root.dataset.view; if (!on()) return; clearTimeout(spying);
+    const on = () => SERVICE.year && !root.dataset.view && !stroll; if (!on()) return; clearTimeout(spying);
     const run = () => { if (!on()) return; const line = innerHeight * .56; let k = -1; S.forEach((s, i) => { if ((i ? $(`stop-${S[i - 1].id}`).getBoundingClientRect().bottom + 30 : first(0).getBoundingClientRect().top - 400) < line) k = i; }); const want = Math.max(0, k);
       if (want !== here) { quiet = true; go(want); quiet = false; } if (k < 0 && location.hash !== '#church-year') history.replaceState(null, '', '#church-year'); };
     if (now) run(); else spying = setTimeout(run, 110);
   };
   addEventListener('scroll', () => spy(), { passive: true });
-  const walkTo = i => go((i + S.length) % S.length);
+  const walkTo = i => { strolls = true; try { go((i + S.length) % S.length); } finally { strolls = false; } };
   openYear = id => { const i = S.findIndex(s => s.id === id); quiet = i < 0; open('church-year', i >= 0 ? i : part); quiet = false; if (i < 0) spy(true); scrolled(); };
   $('times').innerHTML = YEAR.times.map(([n, w]) => `<div><dt>${n}</dt><dd>${w}</dd></div>`).join('');
   $('year-here').textContent = `This church year began on ${K.long(A)}. Its last day is ${K.long(END - 1)}.`;
