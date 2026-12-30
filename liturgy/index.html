@@ -256,8 +256,9 @@ p.hunt { border-left: 4px solid var(--accent); } p.hunt b::before { content: '';
 .rite { margin-top: 1.6rem; padding: 1.15rem 1.4rem 1.1rem; background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; }
 .rite h3 { margin-top: 0; } .rite > div { max-width: 44rem; }
 .rite p { position: relative; margin: 0.5rem 0 0; padding-left: 1.75rem; line-height: 1.55; } .rite p > b { position: absolute; left: 0; top: 0; color: var(--rubric); font-family: var(--body); font-weight: 700; }
-.rite .c { font-weight: 600; } .rite .l { display: block; padding-left: 1.1em; text-indent: -1.1em; } .rite .r { padding-left: 0; margin-top: 0.75rem; font-style: italic; color: var(--muted); font-size: 0.9375rem; } .rite .r:first-child { margin-top: 0.5rem; }
+.rite .c { font-weight: 600; } .l { --in: 0; --step: 1.25em; --hang: 2.25em; display: block; padding-left: calc(var(--in) * var(--step) + var(--hang)); text-indent: calc(var(--hang) * -1); } .rite .l { text-wrap: wrap; } @media (max-width: 640px) { .l { --step: 0.9em; --hang: 1.8em; } .rite { padding-inline: 1rem; } .rite p { padding-left: 1.4rem; } .rite .l { font-size: 0.95em; } } .rite .r { padding-left: 0; margin-top: 0.75rem; font-style: italic; color: var(--muted); font-size: 0.9375rem; } .rite .r:first-child { margin-top: 0.5rem; }
 .rite .credit { padding-left: 0; margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); font-size: 0.8125rem; line-height: 1.5; color: var(--muted); } .rite .credit b { position: static; margin: 0 0.15rem 0 0; } .rite .credit b + b, .rite .credit b:nth-of-type(2) { margin-left: 0.6rem; }
+@media (min-width: 1000px) { .rite.poem > div { max-width: none; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 3rem; } .rite.poem p { grid-column: 1; } .rite.poem .r { grid-column: 2; grid-row: 2; align-self: center; max-width: 24rem; } }
 @media (min-width: 860px) { .rite.long > div { max-width: none; columns: 2; column-gap: 2.75rem; column-rule: 1px solid var(--rule); } .rite.long p { orphans: 2; widows: 2; break-inside: avoid; } .rite.long p.runs { break-inside: auto; } .rite.long p:first-child { margin-top: 0; } .rite.long .r { break-inside: avoid; } }
 .ask .who { font: 400 clamp(1.15rem, 3vw, 1.4rem)/1.45 var(--display); } .ask .who b { font-weight: 400; color: var(--rubric); }
 #plays { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 0.9rem 1.1rem; } #plays .btn { background: var(--paper); } #plays [aria-pressed=true] { background: var(--rubric); color: var(--rubric-ink); border-color: var(--rubric); }
@@ -763,15 +764,15 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=13"></script>
-<script src="matins.js?v=13"></script>
+<script src="setting-one.js?v=16"></script>
+<script src="matins.js?v=16"></script>
 <script src="deeper.js?v=13"></script>
 <script src="whose.js?v=13"></script>
 <script src="readings.js?v=13"></script>
-<script src="year.js?v=13"></script>
+<script src="year.js?v=16"></script>
 <script src="lectionary.js?v=14"></script>
 <script src="sparrow.js?v=13"></script>
-<script src="setting-three.js?v=13"></script>
+<script src="setting-three.js?v=16"></script>
 <script src="scenes.js?v=15"></script>
 <script src="path.js?v=13"></script>
 <script>
@@ -1521,12 +1522,14 @@ const note = () => {
 const stay = () => { const e = place.el; if (!e || !e.isConnected || !e.offsetWidth) return; const d = e.getBoundingClientRect().top - cover() - place.off; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); };
 addEventListener('scroll', () => { clearTimeout(place.wait); place.wait = setTimeout(note, 140); }, { passive: true });
 addEventListener('resize', () => { if (innerWidth === place.w) return; place.w = innerWidth; place.hold = true; place.timers.forEach(clearTimeout); stay(); place.timers = [60, 200, 450, 900].map(ms => setTimeout(stay, ms)); place.timers.push(setTimeout(() => { place.hold = false; note(); }, 1000)); });
+/* laid(t) sets out words that have lines of their own, as the hymnal prints them. A line begins after \n; two spaces at its beginning set it in by one step, four by two. A line too long for the page goes on further in, so that it can't be taken for a new line. */
+const laid = t => t.includes('\n') ? t.split('\n').map(l => { const k = l.match(/^ */)[0].length / 2; return `<span class="l"${k ? ` style="--in:${k}"` : ''}>${esc(l.trim())}</span>`; }).join(' ') : esc(t);
 let showYear = () => {};
 function show() {
   if (SERVICE.year) return showYear();
   step(); const p = inSeason(parts[here]), tip = $('first').checked && p.tip, n = (p.notes || {})[season], first = whose(p), find = $('hunt').checked && own(SPARROW.hunt), old = age(p);
   const c = lookCloser(p), from = c && (c.sources === undefined ? (SERVICE.sources || {})[p.id] : c.sources);
-  const quote = (ref, verse) => `<blockquote>${esc(verse)}<cite>${ref} <span>${VERSION}</span></cite></blockquote>`;
+  const quote = (ref, verse) => `<blockquote>${laid(verse)}<cite>${ref} <span>${VERSION}</span></cite></blockquote>`;
   const bible = `<div class="bible"><h3>From the Bible</h3>${quote(p.ref, p.verse)}${p.ref2 ? quote(p.ref2, p.verse2) : ''}</div>`;
   const heard = HEARD[`${which} ${p.id}`], now = LECTIONARY.today;   // which of this Sunday's readings belong to this part
   const sunday = heard ? `<p class="sunday"><b class="label">${now.on ? 'Today' : `This Sunday, ${now.date}`}</b>${heard.map(i => `${heard.length > 1 ? `${LECTIONARY.labels(now.sunday)[i]}: ` : ''}${LECTIONARY.esv(now.sunday.r[i])}`).join('<br>')}<br><a class="all" href="#lectionary" data-sunday>About the readings for ${now.on ? 'today' : 'this Sunday'}</a></p>` : '';
@@ -1542,7 +1545,7 @@ function show() {
       <div id="left"><h3>What’s happening</h3><p class="lead">${esc(p.now)}</p>${first ? `<p class="whose"><b class="label">Whose words are these?</b>${named(first[0])}${first[1] ? `<cite>${first[1]}</cite>` : ''}</p>` : ''}${p.picture ? bible : because}</div>
       <div id="right">${p.picture ? `<figure><img src="pictures/${p.picture[0]}.webp" width="1000" height="840" alt="Woodcut: ${p.picture[1]}"><figcaption>${p.picture[1]}</figcaption></figure>${because}` : bible}</div>
     </div>
-    ${p.rite ? `<section class="rite${p.rite.reduce((n, l) => n + l[1].length, 0) > 700 ? ' long' : ''}"><h3>The words of the service</h3><div>${p.rite.map(([w, t]) => w === 'R' ? `<p class="r">${esc(t)}</p>` : `<p class="${w === 'C' ? 'c' : 'p'}${t.length > 450 ? ' runs' : ''}"><b>${w === 'C' ? 'C<span class="sr"> (the congregation)</span>' : 'P<span class="sr"> (the pastor)</span>'}</b>${t.includes('\n') ? esc(t).split('\n').map(l => `<span class="l">${l}</span>`).join('') : esc(t)}</p>`).join('')}</div><p class="credit"><b>P</b> the pastor <b>C</b> the congregation. ${SERVICE.credit}</p></section>` : ''}
+    ${p.rite ? `<section class="rite${p.rite.reduce((n, l) => n + l[1].length, 0) > 700 ? p.rite.some(l => l[1].includes('\n')) ? ' poem' : ' long' : ''}"><h3>The words of the service</h3><div>${p.rite.map(([w, t]) => w === 'R' ? `<p class="r">${esc(t)}</p>` : `<p class="${/c/i.test(w) ? 'c' : 'p'}${t.length > 450 ? ' runs' : ''}">${w === 'C' ? '<b>C<span class="sr"> (the congregation)</span></b>' : /[a-z]/.test(w) ? '' : '<b>P<span class="sr"> (the pastor)</span></b>'}${laid(t)}</p>`).join('')}</div><p class="credit"><b>P</b> the pastor <b>C</b> the congregation. ${SERVICE.credit}</p></section>` : ''}
     ${c ? `<details class="closer" id="closer"${closer ? ' open' : ''}><summary>Look closer</summary><div>
       <div class="sheet"><div class="text">${halves(c.text)}</div>
       <div class="beside">${c.quote ? `<blockquote>${c.quote[0].split('\n').map(esc).join('<br>')}<cite>${source(c.quote[1])}</cite></blockquote>` : ''}<div>${from ? `<div class="from"><p class="label">${from.length > 1 ? 'Sources' : 'Source'}</p><ul>${from.map(s => `<li>${s}</li>`).join('')}</ul></div>` : ''}<div class="also"><p class="label">Read more in the Bible (ESV)</p><ul>${c.also.split('; ').map(r => `<li>${esv(r)}</li>`).join('')}</ul></div></div></div></div>
@@ -1763,7 +1766,7 @@ function ask() {
   const p = inSeason(parts[round[turn]]), unfair = play === 'bible' && SERVICE.unfair[p.id] || [], fixed = FIXED[play], choices = fixed ? fixed().map((_, i) => i) : mix([round[turn], ...mix(pool().filter(i => i !== round[turn] && i !== before && !unfair.includes(parts[i].id))).slice(0, 3)]), w = whose(p);
   second = play === 'bible' && !!p.ref2 && Math.random() < .5; const about = `<b>${nameOf(round[turn])}</b>`, the = `the ${about}`.replace('the <b>The', '<b>The');
   $('game').innerHTML = `<p class="score small">${round.map((_, i) => `<i class="${i < turn ? marks[i] : i === turn ? 'on' : ''}"></i>`).join('')}<span>${GAMES[play][2]} ${turn + 1} of ${round.length}</span></p>
-    <div class="ask">${play === 'stand' ? `<blockquote class="who">Do we stand or sit for ${the}?</blockquote>` : play === 'who' ? `<blockquote class="who">What happens in ${the}?</blockquote>` : play === 'age' ? `<blockquote class="who">${about.replace('</b>', '.</b>')} What time does this part come from?</blockquote>` : play === 'next' ? `<blockquote class="who">After the <b>${nameOf(active()[active().indexOf(round[turn]) - 1])}</b> comes …</blockquote>`.replace('the <b>The', '<b>The') : play === 'whose' ? `<blockquote class="who">${named(w[0])}${w[1] ? `<cite>${w[1]}</cite>` : ''}</blockquote>` : `<blockquote>${esc(second ? p.verse2 : p.verse)}<cite>${second ? p.ref2 : p.ref} <span>${VERSION}</span></cite></blockquote>`}<div class="answers${fixed ? ' few' : ''}">${choices.map(i => `<button class="btn" data-i="${i}">${fixed ? fixed()[i] : nameOf(i)}</button>`).join('')}</div></div>`;
+    <div class="ask">${play === 'stand' ? `<blockquote class="who">Do we stand or sit for ${the}?</blockquote>` : play === 'who' ? `<blockquote class="who">What happens in ${the}?</blockquote>` : play === 'age' ? `<blockquote class="who">${about.replace('</b>', '.</b>')} What time does this part come from?</blockquote>` : play === 'next' ? `<blockquote class="who">After the <b>${nameOf(active()[active().indexOf(round[turn]) - 1])}</b> comes …</blockquote>`.replace('the <b>The', '<b>The') : play === 'whose' ? `<blockquote class="who">${named(w[0])}${w[1] ? `<cite>${w[1]}</cite>` : ''}</blockquote>` : `<blockquote>${laid(second ? p.verse2 : p.verse)}<cite>${second ? p.ref2 : p.ref} <span>${VERSION}</span></cite></blockquote>`}<div class="answers${fixed ? ' few' : ''}">${choices.map(i => `<button class="btn" data-i="${i}">${fixed ? fixed()[i] : nameOf(i)}</button>`).join('')}</div></div>`;
   $('reply').innerHTML = '';
 }
 const reply0 = i => play === 'stand' ? reply(i) : 0;
@@ -1817,7 +1820,7 @@ let openYear = () => {};
     const more = `style="--more:${Object.values(SCENES.path).filter(v => v.season === i).length + .5}"`;   // on a phone the open space above a season is taller by this many scenes, and by half of one for the row of small things
     const head = `<h3 id="stop-name-${i}" tabindex="-1">${s.name}</h3>
       <ul class="facts"><li>${chip(s.color)}${s.hue}</li><li>${span(i)}</li><li>${n} Sunday${n > 1 ? 's' : ''}${i === 2 || i === 6 ? ' this year' : ''}</li>${i === nowIn ? '<li class="here">We are here now</li>' : ''}</ul>`, lead = `<p class="lead">${s.lead}</p><p class="why">${s.about}</p>`, hear = `<h4>What we hear</h4><p class="why">${s.hear}</p>`, serve = `<h4>In the service</h4><p class="why">${s.service}</p>`;
-    const bible = `<div class="bible"><p class="label">From the Bible</p><blockquote>“${esc(s.verse)}”<cite>${s.ref} <span>${VERSION}</span></cite></blockquote><p class="said">${s.said}</p></div>`, days = (leafy ? `<details class="waymarks"${i === nowIn ? ' open' : ''}><summary><span class="label">Days along the way</span><small>${rows[i].length} day${rows[i].length > 1 ? 's' : ''}</small></summary>` : `<div class="waymarks"><p class="label">Days along the way</p>`) + `<ul class="days">${rows[i].map(o => `<li class="${o.n < NOW ? 'past' : o.n === next ? 'next' : ''}">${chip(o.color)}${o.d ? `<a href="#lectionary" data-day="${L.days.indexOf(o.d)}">${o.name}</a>` : `<b style="font-weight:400">${o.name}</b>`}<span>${abbr(o.n)}</span></li>`).join('')}</ul>${leafy ? '</details>' : '</div>'}`, gaps = TRAIL.leaves(390)[i].gaps.length;   // on a phone a season has one short card more than it has pictures to stand between them
+    const bible = `<div class="bible"><p class="label">From the Bible</p><blockquote>${laid(`“${s.verse}”`)}<cite>${s.ref} <span>${VERSION}</span></cite></blockquote><p class="said">${s.said}</p></div>`, days = (leafy ? `<details class="waymarks"${i === nowIn ? ' open' : ''}><summary><span class="label">Days along the way</span><small>${rows[i].length} day${rows[i].length > 1 ? 's' : ''}</small></summary>` : `<div class="waymarks"><p class="label">Days along the way</p>`) + `<ul class="days">${rows[i].map(o => `<li class="${o.n < NOW ? 'past' : o.n === next ? 'next' : ''}">${chip(o.color)}${o.d ? `<a href="#lectionary" data-day="${L.days.indexOf(o.d)}">${o.name}</a>` : `<b style="font-weight:400">${o.name}</b>`}<span>${abbr(o.n)}</span></li>`).join('')}</ul>${leafy ? '</details>' : '</div>'}`, gaps = TRAIL.leaves(390)[i].gaps.length;   // on a phone a season has one short card more than it has pictures to stand between them
     return `${t >= 0 ? `<div class="milestone ${cls} first" ${more} data-t="${t}"><b>${YEAR.times[t][0]}</b><span>${YEAR.times[t][1]}</span></div>` : ''}<article class="stop ${cls}${t >= 0 ? '' : ' first'}${s.id === 'easter' ? ' deep' : ''}" ${t >= 0 ? '' : more} id="stop-${s.id}" data-s="${i}" aria-labelledby="stop-name-${i}">
       ${leafy ? (gaps < 3 ? [head + lead, hear + serve + note, bible + days] : gaps < 4 ? [head + lead, hear + serve + note, bible, days] : gaps < 5 ? [head + lead, hear, serve + note, bible, days] : [head + lead, hear, serve, note, bible, days]).map(v => v === bible ? v.replace('class="bible"', 'class="leaf bible"') : `<div class="leaf">${v}</div>`).join('') : `${head}
       <div class="cols"><div>${lead}${hear}${serve}${rows[i].length > 3 ? note : ''}</div>

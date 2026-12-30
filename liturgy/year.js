@@ -42,7 +42,7 @@ window.YEAR = {
       about: 'Lent begins on Ash Wednesday. There are forty days from then until Easter if the Sundays are not counted, as Jesus fasted forty days in the wilderness (Matthew 4:2). In the early Church these were the weeks when people were made ready to be baptized at Easter.',
       hear: 'On the first Sunday the devil tempts Jesus, and Jesus answers him with the Word of God. The Sundays that follow bring us nearer to Jerusalem.',
       service: 'The color is violet. We do not sing the Hymn of Praise, and the word “Alleluia” is put away until Easter.',
-      verse: 'Create in me a clean heart, O God; and renew a right spirit within me.', ref: 'Psalm 51:10',
+      verse: 'Create in me a clean heart, O God;\n  and renew a right spirit within me.', ref: 'Psalm 51:10',
       said: 'David prayed this after he had sinned. We pray his psalm on Ash Wednesday.',
       hill: 'Rain falls, and Jesus is tempted on the far mountain. A cross stands on a hill behind.' },
     { id: 'holy-week', name: 'Holy Week', color: 'red', hue: 'Scarlet or violet', time: 1, wear: ['lent', 2],

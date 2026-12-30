@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="../psalms/psalm.css?v=7">
+<link rel="stylesheet" href="../psalms/psalm.css?v=8">
 <style>
 #day { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 #day[aria-busy="true"] { min-height: 100vh; }
@@ -45,9 +45,20 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; colo
 .part > p, .part blockquote p, .always > p { overflow-wrap: break-word; }
 .part sup { font-size: 0.68em; line-height: 0; margin-right: 0.2em; color: var(--rubric); }
 .part blockquote p, .lords-prayer { font-family: var(--font-display); line-height: 1.7; }
-.part .verse { padding-left: 2.4rem; text-indent: -2.4rem; }
+/* The psalm, line by line as Lutheran Service Book sets it: the second half of each verse stands on its own line, set in */
+.part .verse { padding-left: 5.3rem; text-indent: -5.3rem; }
 .part .verse-number { width: 2.4rem; }
+.part .verse-number.mid { width: auto; }
 .part .gloria { padding-left: 2.4rem; text-indent: 0; }
+.gloria span { display: block; padding-left: 2.9rem; text-indent: -2.9rem; }
+.gloria .half { text-indent: -1.2rem; }
+@media (max-width: 40rem) {
+  .part .verse { padding-left: 4rem; text-indent: -4rem; }
+  .part .verse-number { width: 1.9rem; }
+  .part .gloria { padding-left: 1.9rem; }
+  .gloria span { padding-left: 2.1rem; text-indent: -2.1rem; }
+  .gloria .half { text-indent: -0.9rem; }
+}
 /* The Lord's Prayer, line by line as Lutheran Service Book sets it */
 .lords-prayer span { display: block; padding-left: 1.4rem; text-indent: -1.4rem; }
 .lords-prayer .in { padding-left: 2.8rem; }
