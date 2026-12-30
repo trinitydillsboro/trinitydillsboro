@@ -255,7 +255,7 @@ if (typeof SPARROW !== 'undefined') {
   Object.assign(SPARROW.says, {
     'setting-three-hymn-of-praise': { usual: SPARROW.says['hymn-of-praise'].usual, advent: SPARROW.says['hymn-of-praise'].advent, lent: SPARROW.says['hymn-of-praise'].lent },
     'setting-three-canticle': SPARROW.says.canticle.usual,
-    'setting-three-benedicamus': ['“Bless the LORD, O my soul.”<small>Psalm 103:1 (KJV, updated)</small>', 'Thank You, Lord!'],
+    'setting-three-benedicamus': ['“Bless the LORD, O my soul.”<small>Psalm 103:1</small>', 'Thank You, Lord!'],
     offertory: ['King David prayed these words first.', 'A clean heart is a gift. I am asking for one too.'] });
   Object.assign(SPARROW.hunt, {
     'setting-three-hymn-of-praise': { usual: SPARROW.hunt['hymn-of-praise'].usual, advent: SPARROW.hunt['hymn-of-praise'].advent, lent: SPARROW.hunt['hymn-of-praise'].lent },
