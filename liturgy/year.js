@@ -74,12 +74,12 @@ window.YEAR = {
      Drawn like the things on the second hill: the ground is at 0, the middle is at 0, and they go up. `wide` is half the width and `tall` the height, for a click. `says` is what the sparrow says about it. */
   things: {
     at: [
-      /* Advent: a wreath with four candles. */
-      { wide: 19, tall: 30, says: ['An Advent wreath. Many churches light one more candle each Sunday until Christmas.', 'Four candles for four Sundays. Then the Child is born.'], draw:
+      /* Advent: a wreath with four candles, three blue and one rose (the pastor, Dec 29, 2026: "we need one rose candle on the advent wreath as well"). The rose candle is lit on the Third Sunday in Advent. */
+      { wide: 19, tall: 30, says: ['An Advent wreath. Many churches light one more candle each Sunday until Christmas.', 'Four candles for four Sundays. The rose one is for the third Sunday, when the word is “Rejoice.”<small>Philippians 4:4</small>'], draw:
         '<path d="M-10.500-12.500h3.400v-12h-3.400zM7.100-12.500h3.400v-12H7.100z" fill="#3A62A8"/><path d="M-8.800-25.500c-2-2.500-.6-4.800 0-6.300.8 1.500 2 3.800 0 6.300zM8.800-25.500c-2-2.500-.6-4.800 0-6.300.8 1.500 2 3.800 0 6.300z" fill="#F2C14E"/>' +
         '<ellipse cx="0" cy="-7.500" rx="18" ry="7.500" fill="#2F6B34"/><ellipse cx="0" cy="-8.300" rx="9.500" ry="3.200" fill="#1D4423"/>' +
         '<path d="M-15-9q2-3 5-2.500M-12-3.500q3-1.500 4.500 1M-3-1.500q3-2 5.500 0M7 .2q2-3 5.500-2.500M13-7.500q2.500-1 3.500 1.500M2-12.800q3-1.500 5 .3M-7-12.500q2.500-1.800 4.500 0" fill="none" stroke="#7CC468" stroke-width="1.100" class="own"/>' +
-        '<path d="M-15.200-7h3.400v-13h-3.400zM11.800-7h3.400v-13h-3.400z" fill="#3A62A8"/><path d="M-13.500-21c-2-2.500-.6-4.800 0-6.300.8 1.500 2 3.800 0 6.300zM13.500-21c-2-2.500-.6-4.800 0-6.300.8 1.500 2 3.800 0 6.300z" fill="#F2C14E"/>' +
+        '<path d="M-15.200-7h3.400v-13h-3.400z" fill="#3A62A8"/><path d="M11.800-7h3.400v-13h-3.400z" fill="#E79AB0"/><path d="M-13.500-21c-2-2.500-.6-4.800 0-6.300.8 1.500 2 3.800 0 6.300zM13.500-21c-2-2.500-.6-4.800 0-6.300.8 1.500 2 3.800 0 6.300z" fill="#F2C14E"/>' +
         '<circle cx="-1" cy="-2.200" r="1.300" fill="#C4243A"/><circle cx="1.700" cy="-2.700" r="1.300" fill="#C4243A"/>' },
       /* Christmas: two bells tied with a red bow and holly. (The Child in the manger is one of the scenes on the path, and the pastor did not want Him shown three times. One bell alone, with lines of sound beside it, looked "too much like a phone notification bell.") */
       { wide: 22, tall: 35, says: ['Bells for Christmas morning. “Joy to the world, the Lord is come!”<small>Isaac Watts, 1719</small>', 'Good news is not for keeping quiet. Ring it out.'], draw:
