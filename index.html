@@ -815,7 +815,7 @@ mark.blank {
         <div class="devotion-text">
           <p class="eyebrow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg><span data-devotion="label">Daily Devotions</span></p>
           <h2 id="devotion-title">A devotion for every day</h2>
-          <p class="devotion-about" data-devotion="about">A Bible reading, a psalm, a hymn stanza, and a prayer, with a question to talk about at the table.</p>
+          <p class="devotion-about" data-devotion="about">A psalm, a Bible reading, a hymn stanza, and a prayer, with a question to talk about at the table.</p>
         </div>
         <a class="btn" href="devotions/">Read the Devotion</a>
       </section>
@@ -1450,7 +1450,7 @@ mark.blank {
   }).then(function (text) {
     var page = new DOMParser().parseFromString(text, "text/html");
     var title = page.querySelector("h1").textContent;
-    var reading = page.querySelector(".part h2").lastChild.textContent;
+    var reading = (page.querySelector(".scripture h2") || page.querySelector(".part h2")).lastChild.textContent;
     box.querySelector('[data-devotion="label"]').textContent = "Today’s Devotion";
     box.querySelector("h2").textContent = title;
     box.querySelector('[data-devotion="about"]').textContent = reading.replace(/–/g, "\u2060–\u2060") + ", with a psalm, a hymn stanza, a prayer, and a question to talk about at the table.";
