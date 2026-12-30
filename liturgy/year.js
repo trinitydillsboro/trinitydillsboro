@@ -132,7 +132,8 @@ window.YEAR = {
       { wide: 12, tall: 38, says: ['A Christmas tree. Christmas lasts twelve days, so it may stay up for a while.', 'Green in the middle of winter, and full of lights. It is a happy tree.'], draw:
         '<path d="M-2.200 0V-6h4.400V0Z" fill="#8A6239"/><path d="M0-31L-7-21H-4L-10-12.500H-6L-12-5H12L6-12.500H10L4-21H7Z" fill="#2F6B34"/>' +
         '<path d="M0-38L1.200-33.800 5-33 1.200-32.200 0-28-1.200-32.200-5-33-1.200-33.800Z" fill="#F2C14E"/>' +
-        [[-3, -19], [2.500, -15], [-5.500, -10], [0, -9], [6, -8.500], [1, -23.500]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.300" fill="#F2C14E" class="ns"/>`).join('') },
+        '<path d="M-4.200-21.500Q0-19.500 4.200-21.500M-6.500-13.500Q0-10.500 6.500-13.500M-8.500-6.300Q0-3.200 8.500-6.300" fill="none" stroke="#F7E3A0" stroke-width=".7" class="own" opacity=".9"/><path d="M-2.500-27Q-3.500-24.500-5.500-22.500M-4.500-18Q-6-15.500-8-13.800" fill="none" stroke="#5FAE52" stroke-width=".9" class="own" opacity=".8"/>' +
+        [[-3, -19, '#F2C14E'], [2.500, -15.500, '#C4243A'], [-5.500, -10, '#C4243A'], [0, -8.300, '#F2C14E'], [6, -9, '#7FB2DD'], [1, -24, '#C4243A'], [-2, -14.200, '#7FB2DD'], [3.500, -6.300, '#C4243A'], [-6.500, -5.800, '#F2C14E']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="1.200" fill="${c}" stroke-width=".5"/>`).join('') },
       /* The Baptism of Our Lord: a shell and three drops of water. */
       { wide: 13, tall: 32, says: ['A shell and three drops of water. Jesus is baptized in the Jordan, and we hear it on the first Sunday after the Epiphany.', '“This is My beloved Son, in whom I am well pleased.”<small>Matthew 3:17</small>'], draw:
         '<path d="M0-14C-7-14-13-19.500-13-26.500-9-32.500 9-32.500 13-26.500 13-19.500 7-14 0-14Z" fill="#F7F1E3"/><path d="M0-14.500L-8.500-27.500M0-14.500L-4.200-30M0-14.500V-31M0-14.500L4.200-30M0-14.500L8.500-27.500" fill="none" stroke-width=".9" opacity=".55"/>' +

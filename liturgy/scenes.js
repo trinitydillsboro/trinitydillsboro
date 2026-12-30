@@ -4,6 +4,9 @@
 const SCENES = (() => {
   const SKIN = ['#C99468', '#B57F55', '#D7A67C', '#A8744C'], HAIR = ['#3B2618', '#5A3A22', '#8B8378', '#2A1C14', '#6B4A2B'];
   const GOLD = '#F2C14E';
+  /* A lighter (f above 0) or darker (f below 0) tone of a color, for hems, borders, folds and the shaded side of a robe. */
+  const tone = (hex, f) => { const h = hex.length === 4 ? '#' + [...hex.slice(1)].map(c => c + c).join('') : hex, to = f > 0 ? 255 : 0, a = Math.abs(f); return '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - a) + to * a).toString(16).padStart(2, '0')).join(''); };
+  const LINE = '#6B4027';   // the fine lines of a face
   /* One arm: from the shoulder over the elbow to the hand. */
   const arm = (d, hand, robe, skin, mark) => {
     const v = /^M[^A-Za-z]+Q[^A-Za-z]+$/.test(d) ? d.match(/-?\d*\.?\d+/g).map(Number) : [], end = `<circle cx="${hand[0]}" cy="${hand[1]}" r="1.8" fill="${skin}"/>${mark ? `<circle cx="${hand[0]}" cy="${hand[1]}" r=".7" fill="#A3122A" stroke="none"/>` : ''}`;
@@ -15,36 +18,61 @@ const SCENES = (() => {
     return `<path d="M${L.join('L')}L${R.reverse().join('L')}" fill="${robe}"/>` + end;
   };
   /* A head that looks to the left (-1), to the front (0) or to the right (1). */
-  const head = (y, { look = 0, skin = SKIN[0], hair = HAIR[0], beard = true, long = false, veil = '', up = 0, halo = false, asleep = false }) =>
-    `<g transform="translate(0 ${y}) rotate(${up * look * -16})">` +
-    (halo ? `<circle r="7.6" fill="${GOLD}"/><path d="M0-7.4V-4M-7.4 0H-4M7.4 0H4" stroke="#A3122A" stroke-width="1.5"/>` : '') +
-    (veil ? `<path d="M-5 5.6C-6.4-1-5-5.4 0-5.4S6.4-1 5 5.6Q0 8-5 5.6z" fill="${veil}"/>` : long ? `<path d="M-4.7 5C-5.8-1-5-5 0-5S5.8-1 4.7 5z" fill="${hair}"/>` : '') +
+  /* A head that looks to the left (-1), to the front (0) or to the right (1). (the pastor, Dec 29, 2026: "give it some more detail, or give it some character".) A face has a nose and brows, and a mouth where no beard hides it; an ear shows on the side turned to us. `cloth` is a man's head cloth with a cord round it, `bald` an old man's crown, `curls` a head of curls, `child` a rounder face with red cheeks. */
+  const head = (y, { look = 0, skin = SKIN[0], hair = HAIR[0], beard = true, long = false, veil = '', up = 0, halo = false, asleep = false, cloth = '', bald = false, curls = false, child = false }) => {
+    const e = look * 1.6, cover = veil || cloth, n = look || .6;
+    return `<g transform="translate(0 ${y}) rotate(${up * look * -16})">` +
+    (halo ? `<circle r="7.6" fill="${GOLD}"/><circle r="6.1" fill="none" stroke="#FFF3C4" stroke-width=".6" opacity=".9"/><path d="M0-7.4V-4M-7.4 0H-4M7.4 0H4" stroke="#A3122A" stroke-width="1.5"/>` : '') +
+    (veil ? `<path d="M-5 5.6C-6.4-1-5-5.4 0-5.4S6.4-1 5 5.6Q0 8-5 5.6z" fill="${veil}"/><path d="M${-look * 3.2 - 1.2} 5.4Q${-look * 4.2} 1 ${-look * 3.4}-2.6" fill="none" stroke="${tone(veil, -.22)}" stroke-width=".6"/>` : cloth ? `<path d="M-4.9 6.4C-6.2-1-5-5.5 0-5.5S6.2-1 4.9 6.4Q0 8.2-4.9 6.4z" fill="${cloth}"/>` : long ? `<path d="M-4.7 5C-5.8-1-5-5 0-5S5.8-1 4.7 5z" fill="${hair}"/>` : '') +
+    (cover || long ? '' : look ? `<circle cx="${-look * 3.7}" cy=".6" r=".95" fill="${skin}"/>` : `<circle cx="-4" cy=".5" r=".95" fill="${skin}"/><circle cx="4" cy=".5" r=".95" fill="${skin}"/>`) +
     `<circle r="4.1" fill="${skin}"/>` +
-    (beard ? `<path d="M${-3.9 + look * .5} .9C-3.4 6 3.4 6 ${3.9 + look * .5} .9 2.6 2 1.8 1.5 ${look * 1.2} 1.5S-2.4 2-3.9 .9z" fill="${hair}" stroke="none"/>` : '') +
-    (veil ? '' : `<path d="M-4.2-.2C-4.6-5.8 4.6-5.8 4.2-.2 3.4-2.6 2-2.9 ${look * 1.4}-2.7S-3.4-2.6-4.2-.2z" fill="${hair}" stroke="none"/>`) +
-    (asleep ? `<path d="M${look * 1.6 - 2.05}-.5q.7 .9 1.4 0M${look * 1.6 + .65}-.5q.7 .9 1.4 0" fill="none" stroke-width=".7"/></g>` : `<circle cx="${look * 1.6 - 1.35}" cy="-.4" r=".62" class="ink"/><circle cx="${look * 1.6 + 1.35}" cy="-.4" r=".62" class="ink"/></g>`);
+    (child || veil ? `<circle cx="${e - 2.3}" cy="1.2" r=".85" fill="#E0705A" stroke="none" opacity=".4"/><circle cx="${e + 2.3}" cy="1.2" r=".85" fill="#E0705A" stroke="none" opacity=".4"/>` : '') +
+    (beard ? `<path d="M${-3.9 + look * .5} .9C-3.4 6 3.4 6 ${3.9 + look * .5} .9 2.6 2 1.8 1.5 ${look * 1.2} 1.5S-2.4 2-3.9 .9z" fill="${hair}" stroke="none"/><path d="M${e * .7 - .9} 2.5q.9 .55 1.8 0" fill="none" stroke="${tone(hair, hair === '#8B8378' || hair === '#DAD5CC' ? -.4 : .45)}" stroke-width=".5"/>` : `<path d="M${e * .8 - 1} 1.9q1 ${child ? 1 : .8} 2 0" fill="none" stroke="#8C3F33" stroke-width=".55"/>`) +
+    (veil ? '' : cloth ? `<path d="M-4.3-.4C-4.7-5.9 4.7-5.9 4.3-.4 3-2.9 2-3.1 ${look * 1.2}-3S-3-2.9-4.3-.4z" fill="${cloth}" stroke="none"/><path d="M-4.2-2.2Q0-4.5 4.2-2.2" fill="none" stroke="${tone(cloth, -.5)}" stroke-width="1"/>` :
+      bald ? `<path d="M-4.2 .4C-4.5-1.6-3.9-2.9-3.2-3.5-3.5-2-3.2-.8-2.9 .1zM4.2 .4C4.5-1.6 3.9-2.9 3.2-3.5 3.5-2 3.2-.8 2.9 .1z" fill="${hair}" stroke="none"/>` :
+      curls ? `<path d="M-4.3 0C-4.9-6 4.9-6 4.3 0 3.7-.9 3.2-1.9 3.3-2.6 2.4-1.8 1.5-2.2 1.2-3 .5-2 -.6-2.1-1-3-1.6-2-2.6-2-3.2-2.7-3.1-1.8-3.6-.8-4.3 0z" fill="${hair}" stroke="none"/>` :
+      `<path d="M-4.2-.2C-4.6-5.8 4.6-5.8 4.2-.2 3.4-2.6 2-2.9 ${look * 1.4}-2.7S-3.4-2.6-4.2-.2z" fill="${hair}" stroke="none"/>`) +
+    (asleep ? `<path d="M${e - 2.05}-.5q.7 .9 1.4 0M${e + .65}-.5q.7 .9 1.4 0" fill="none" stroke-width=".7"/>` : `<circle cx="${e - 1.35}" cy="-.4" r=".62" class="ink"/><circle cx="${e + 1.35}" cy="-.4" r=".62" class="ink"/><circle cx="${e - 1.15}" cy="-.6" r=".2" fill="#fff" stroke="none"/><circle cx="${e + 1.55}" cy="-.6" r=".2" fill="#fff" stroke="none"/>`) +
+    (child ? '' : `<path d="M${e - 2.2}-1.7q.8-.5 1.6-.1M${e + .6}-1.8q.8-.4 1.6 .1" fill="none" stroke="${LINE}" stroke-width=".45" opacity=".8"/>`) +
+    `<path d="M${e + n * .15} ${child ? .1 : -.1}q${n * .9} .8 ${n * .1} 1.25" fill="none" stroke="${LINE}" stroke-width=".5" opacity=".85"/></g>`; };
   const at = (g, x, size, body, drop = 0) => `<g transform="translate(${x} ${(g(x) + drop).toFixed(1)}) scale(${size})">${body}</g>`;
   const ROBE = 'M-4.6-23C-6.8-15-7.6-7-7.8 0Q0 1.6 7.8 0C7.6-7 6.8-15 4.6-23 3-25.4-3-25.4-4.6-23z', MANTLE = 'M4.6-23C1-20-1.4-13-1.6-1-3.6 .9-5.6 .7-7.8 0-7.6-7-6.8-15-4.6-23-3-25.4 3-25.4 4.6-23z', FOLDS = 'M2.4-12Q3.6-6 3.4-2M-4-15Q-5-8-4.8-3';
+  /* What every robe has: toes under the hem, a darker side away from the light, a band along the hem, and folds. */
+  const feet = (skin, look, y = 1) => `<ellipse cx="${-3 + look * 1.3}" cy="${y}" rx="2.3" ry="1.25" fill="${skin}"/><ellipse cx="${2.6 + look * 1.3}" cy="${y}" rx="2.3" ry="1.25" fill="${skin}"/>`;
   function stand(o) {
-    const { robe = '#D9C7A2', mantle = '', skin = SKIN[0], arms = [], behind = '', belt = '' } = o;
-    return behind + `<path d="${ROBE}" fill="${robe}"/>${mantle ? `<path d="${MANTLE}" fill="${mantle}"/>` : ''}<path d="${FOLDS}" fill="none" opacity=".35"/>${belt ? `<path d="M-6.3-13.5Q0-12 6.3-13.5" fill="none" stroke="${belt}" stroke-width="2"/>` : ''}` +
+    const { robe = '#D9C7A2', mantle = '', skin = SKIN[0], arms = [], behind = '', belt = '', look = 0, stripes = false, trim = '' } = o, edge = mantle || robe;
+    return behind + (o.bare === false ? '' : feet(skin, look)) + `<path d="${ROBE}" fill="${robe}"/>` +
+      `<path d="M4.6-23C6.8-15 7.6-7 7.8 0Q6.4 .6 5 .8C5.3-7 4.6-15 3.2-22.4z" fill="${tone(robe, -.16)}" stroke="none"/>` +
+      `<path d="M-7.5-2.4Q0-.7 7.5-2.4" fill="none" stroke="${trim || tone(robe, robe === '#fff' || robe === WHITE ? -.14 : .32)}" stroke-width="1"/>` +
+      (mantle ? `<path d="${MANTLE}" fill="${mantle}"/>` + (stripes ? `<path d="M-6.3-15.5Q-3-14 1-16.2M-7.2-9.5Q-4-8 -.9-9.6M-7.6-4Q-4.6-2.6-1.5-3.8" fill="none" stroke="${tone(mantle, -.3)}" stroke-width="1.1"/>` : '') +
+        `<path d="M3.3-22.3C0-19.4-2.5-12.6-2.7-1.3" fill="none" stroke="${tone(mantle, .34)}" stroke-width=".8"/>` : '') +
+      `<path d="${FOLDS}" fill="none" stroke="${tone(edge, -.38)}" stroke-width=".8" opacity=".8"/><path d="M-1.6-9.5Q-2.6-5-2.2-1.6" fill="none" stroke="${tone(edge, -.38)}" stroke-width=".7" opacity=".6"/>` +
+      (belt ? `<path d="M-6.3-13.5Q0-12 6.3-13.5" fill="none" stroke="${belt}" stroke-width="2"/><path d="M-2.4-12.8Q-3.2-9.6-2.6-7.4" fill="none" stroke="${belt}" stroke-width="1.3"/>` : '') +
       head(-28.6, o) + arms.map(([d, hand]) => arm(d, hand, o.sleeve || mantle || robe, skin, o.wounds)).join('');
   }
   function kneel(o) {   // on the knees, turned to one side
     const { robe = '#D9C7A2', skin = SKIN[0], look = 1 } = o, k = look || 1;
-    return `<g transform="scale(${k} 1)"><path d="M-4-16C-6.6-10-9.5-5-11.5 0H6.5C8-3 5.6-9 4.4-16 3-18.4-2.6-18.4-4-16z" fill="${robe}"/><path d="M-3-9Q-5-4-7-2" fill="none" opacity=".35"/></g>` + head(-21.4, o) +
+    return `<g transform="scale(${k} 1)"><ellipse cx="-10.6" cy="-.2" rx="2.4" ry="1.3" fill="${skin}"/><path d="M-4-16C-6.6-10-9.5-5-11.5 0H6.5C8-3 5.6-9 4.4-16 3-18.4-2.6-18.4-4-16z" fill="${robe}"/><path d="M-4-16C-6.6-10-9.5-5-11.5 0H-8.4C-6.6-5-4.4-10-2.6-15.6z" fill="${tone(robe, -.16)}" stroke="none"/><path d="M-10.4-2.2H6.9" fill="none" stroke="${tone(robe, .32)}" stroke-width="1"/><path d="M-3-9Q-5-4-7-2M1.4-8Q2.6-5 2.4-2.6" fill="none" stroke="${tone(robe, -.38)}" stroke-width=".8" opacity=".8"/></g>` + head(-21.4, o) +
       `<g transform="scale(${k} 1)">${arm(o.arm || 'M1.5-14Q4-10 8-12.5', o.hand || [8.6, -13.2], robe, skin)}</g>`;
   }
   function sit(o) {
     const { robe = '#D9C7A2', skin = SKIN[0], look = 1 } = o, k = look || 1;
-    return `<g transform="scale(${k} 1)"><path d="M-4.6-14C-7.4-9-8-4-8 0H9.5C10.6-3.4 7.4-6 4.2-6.4 5.2-9 5.2-12 4.4-14 3-16.4-3-16.4-4.6-14z" fill="${robe}"/><path d="M3.8-6.4Q0-6-2-3.4" fill="none" opacity=".4"/></g>` + head(-19.4, o);
+    return `<g transform="scale(${k} 1)"><ellipse cx="9.4" cy="-.3" rx="2.3" ry="1.3" fill="${skin}"/><path d="M-4.6-14C-7.4-9-8-4-8 0H9.5C10.6-3.4 7.4-6 4.2-6.4 5.2-9 5.2-12 4.4-14 3-16.4-3-16.4-4.6-14z" fill="${robe}"/><path d="M-4.6-14C-7.4-9-8-4-8 0H-5C-5-4.4-4.2-9.4-2.8-13.8z" fill="${tone(robe, -.16)}" stroke="none"/><path d="M-7.8-2.2H9.6" fill="none" stroke="${tone(robe, .32)}" stroke-width="1"/><path d="M3.8-6.4Q0-6-2-3.4M-1-11Q-2-8-1.6-6" fill="none" stroke="${tone(robe, -.38)}" stroke-width=".8" opacity=".8"/></g>` + head(-19.4, o);
   }
   function fall(o) {   // on his face
     const { robe = '#D9C7A2', skin = SKIN[0], hair = HAIR[0], look = 1 } = o;
     return `<g transform="scale(${look} 1)"><path d="M-12 0C-12.5-6-7-9.6-1-8.4 4-7.4 7-4 7.6 0z" fill="${robe}"/><path d="M-8-1.6Q-7-5-3-5.6" fill="none" opacity=".35"/><circle cx="8.6" cy="-3.6" r="3.9" fill="${skin}"/><path d="M5-2.2C3.8-7.6 11-9.4 12.4-4.4 10-5.6 7.4-5 5-2.2z" fill="${hair}" stroke="none"/>${arm('M3-3Q7 .2 11-.4', [12.4, -.8], robe, skin)}</g>`;
   }
-  const sheep = (x, g, k = 1, eats = false) => at(g, x, 1, `<g transform="scale(${k} 1)"><path d="M-4-2V0M3-2V0" stroke-width="1.6"/><path d="M-7-5.2a3 3 0 0 1 1.6-4.4 3.2 3.2 0 0 1 5-1.2 3.2 3.2 0 0 1 5 1.4 3 3 0 0 1 .8 4.6 3 3 0 0 1-3.6 2.8 4 4 0 0 1-5.6 .2 3 3 0 0 1-3.2-3.4z" fill="#FBF7EE"/><path d="${eats ? 'M5-6q5 1 4.4 5-2.6 1.4-3.6-.4-.6-2.4-2.4-3z' : 'M5-10.6q5-.6 5.4 2.6-1.6 2.2-4.2 1.4-1.8-1.4-1.2-4z'}" fill="#4A3A2E"/></g>`);
-  const rock = (x, g, w, h) => at(g, x, 1, `<path d="M${-w} 1Q${-w * 1.1} ${-h * .8} ${-w * .4} ${-h}T${w * .8} ${-h * .8}Q${w * 1.2} ${-h * .3} ${w} 1z" fill="#A89B8A"/><path d="M${-w * .4} ${-h * .5}l${w * .4} ${h * .12}" fill="none" opacity=".4"/>`);
+  const sheep = (x, g, k = 1, eats = false) => at(g, x, 1, `<g transform="scale(${k} 1)"><path d="M-5-2V.2M-2.700-2V.2M1.900-2V.2M4.100-2V.2" stroke-width="1.400"/><path d="M-6.800-6.800q-1.900 .5-1.500 2.500" fill="none" stroke-width="1.300"/><path d="M-6.800-6.800q-1.900 .5-1.500 2.500" fill="none" stroke="#FBF7EE" stroke-width=".5"/><path d="M-7-5.2a3 3 0 0 1 1.6-4.4 3.2 3.2 0 0 1 5-1.2 3.2 3.2 0 0 1 5 1.4 3 3 0 0 1 .8 4.6 3 3 0 0 1-3.6 2.8 4 4 0 0 1-5.6 .2 3 3 0 0 1-3.2-3.4z" fill="#FBF7EE"/><path d="M-4.400-6.400q1.100-1.200 2.200 0M-.8-8.300q1.100-1.200 2.200 0M-2-4.300q1.100-1.200 2.200 0M1.600-5.600q1-1.100 2 0" fill="none" stroke="#CFC5B1" stroke-width=".7"/><path d="${eats ? 'M5-6q5 1 4.4 5-2.6 1.4-3.6-.4-.6-2.4-2.4-3z' : 'M5-10.6q5-.6 5.4 2.6-1.6 2.2-4.2 1.4-1.8-1.400-1.200-4z'}" fill="#4A3A2E"/><path d="${eats ? 'M5.200-6.200q-1.800 .1-2 1.700 1.400 .2 2.400-.7z' : 'M5.400-10.400q-1.900-.3-2.400 1.300 1.400 .5 2.600-.3z'}" fill="#4A3A2E" stroke-width=".7"/><circle cx="${eats ? 7.5 : 8}" cy="${eats ? -3.5 : -8.700}" r=".5" fill="#fff" stroke="none"/></g>`);
+  const rock = (x, g, w, h) => at(g, x, 1, `<path d="M${-w} 1Q${-w * 1.1} ${-h * .8} ${-w * .4} ${-h}T${w * .8} ${-h * .8}Q${w * 1.2} ${-h * .3} ${w} 1z" fill="#A89B8A"/><path d="M${-w * .78} ${-h * .5}Q${-w * .5} ${-h * .86} ${w * .05} ${-h * .84}" fill="none" stroke="#CFC6B6" stroke-width=".9"/><path d="M${w * .34} ${-h * .78}l${-w * .1} ${h * .3} ${w * .12} ${h * .22}M${-w * .4} ${-h * .3}l${w * .3} ${h * .1}" fill="none" opacity=".4" stroke-width=".8"/><path d="M${w * .5} ${-h * .16}Q${w * .9} ${-h * .3} ${w * .98} .4L${w * .4} .8z" fill="#8E8272" stroke="none"/>`);
+  /* Small growing things for the ground of a scene: a tuft of grass, a flower, a low bush, a reed by the water, and loose stones. */
+  const GRASS = '#5E8A4F';
+  const tuft = (x, g, k = 1) => at(g, x, k, `<path d="M-2.200 .4Q-2.400-2.600-3.600-4.400M-.3 .4Q-.4-3.400 .2-5.800M1.700 .4Q2.200-2.400 3.600-3.900" fill="none" stroke="${GRASS}" stroke-width="1.100"/>`);
+  const bloom = (x, g, color = '#D2553F', k = 1) => at(g, x, k, `<path d="M0 .4Q.6-3-.2-6.200M-.1-2.200Q-2.200-2.600-2.800-4.400M.2-3.200Q2-3.400 2.600-5" fill="none" stroke="${GRASS}" stroke-width=".9"/><circle cx="-.2" cy="-7.300" r="2" fill="${color}" stroke-width=".7"/><circle cx="-.2" cy="-7.300" r=".7" fill="${GOLD}" stroke="none"/>`);
+  const bush = (x, g, k = 1, color = '#6F9461') => at(g, x, k, `<path d="M-8 .6a3.600 3.600 0 0 1 1-6.400 4.400 4.400 0 0 1 6.600-2.800 4.400 4.400 0 0 1 6.600 2.600 3.600 3.600 0 0 1 1.800 6.600z" fill="${color}"/><path d="M-4-3.400q1.400-1.400 2.800 0M1-5q1.400-1.400 2.800 0M2-1.800q1.200-1.200 2.400 0" fill="none" stroke="${tone(color, -.3)}" stroke-width=".7"/>`);
+  const reed = (x, g, k = 1) => at(g, x, k, `<path d="M-2 1Q-2.600-7-1.600-13M1.600 1Q1.400-6 2.600-10.500M0 1Q-.6-4-3.800-6.500" fill="none" stroke="#5F8050" stroke-width="1"/><path d="M-1.600-12.500V-17.500" fill="none" stroke="#6B4427" stroke-width="2.400"/><path d="M2.600-10V-14.200" fill="none" stroke="#6B4427" stroke-width="2.200"/>`);
+  const stones = (x, g, k = 1) => at(g, x, k, `<path d="M-5 .8Q-5-2.400-2.400-2.400T.2 .8zM1 .8Q1.200-1.400 3-1.400T5 .8z" fill="#B8AD9C" stroke-width=".8"/>`);
+  const bird = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k} ${Math.abs(k)})"><path d="M-4.600-.3Q-1.600-3.200 1.500-1.800 2.600-2.600 3.600-1.500L5-1.100 3.800-.5Q3.200 1.600 .4 1.700-2.600 1.700-4.600-.3z" fill="#8A6A4A" stroke-width=".7"/><path d="M-1.400-1.200Q-3.400-5.200-.2-6.400 .6-3.600 1.200-1.400z" fill="#A9885F" stroke-width=".7"/><circle cx="3" cy="-1.300" r=".35" class="ink"/></g>`;
   const WHITE = '#FDFBF4', stick = (x, top, d = '') => `<path d="M${x} 0V${top}${d}" fill="none" class="edge" stroke-width="2.6"/><path d="M${x} 0V${top}${d}" fill="none" stroke="#8A5A33" stroke-width="1.3"/>`;
   /* The tempter: a hooded shape with no face. In Lent he stands and points, with burning eyes. At Easter the same shape lies thrown down below the risen Christ, bound with a chain, and his eyes are out (the pastor’s wish: the devil defeated at Easter, compared with his tempting in Lent). */
   const FIEND = '<path d="M-4-27C-8.500-17-9.500-7-11.500 1l4-1.600 3 2.600 3.500-2.400 3.500 2.400 3-2.600 4 1.600C8-6 7-17 3.500-27 2-34-5-34-4-27z" class="shade"/><path d="M-4.600-25.500C-5.200-31 2-32 2-26.500 1-23.500-3.500-22.600-4.600-25.500z" fill="#15111A"/>';
@@ -79,22 +107,22 @@ const SCENES = (() => {
     if (floor) for (let n = 0; n < 3; n++) { const room = Math.min(...[-6, 4, 14, 24, 34].map(d => floor(x + d * k))) - 15 * k, high = g(x) + 24 * k; y = Math.max(high, Math.min(g(x) + down, room)); if (room >= high) break; x += 5; }   // no room so near the ridge: a little farther along, where the ridge has fallen away
     return [x, y, k]; };
 
-  return {
+  const ALL = {
     advent: { name: 'John prepares the way', verse: 'Mark 1:1–8', says: ['Locusts and wild honey for supper! I would eat the locusts.', 'That is a very plain coat. Camel’s hair, I think.', 'He does not talk about himself for long. Someone greater is coming.', 'So many people came to the river. They all had sins to confess.'], art: g =>
       /* The Jordan runs down the hill beside him. */
       `<g transform="translate(0 ${g(16).toFixed(1)})"><path d="M10 1C15 9 1 14 8 23S-6 40 0 54-14 82-10 104-22 140-20 170H56C54 140 58 124 46 102S48 72 36 54 38 36 27 23 32 9 23 1Q16-1 10 1z" fill="#8FC1DA"/><path d="M14 6q4 3 8 0M11 17q5 3 9 0M9 30q5 3 10 0m-5 14q5 3 10 0M5 58q5 3 10 0m2 14q6 3 11 0M2 88q6 3 11 0m8 18q6 3 11 0" fill="none" stroke="#fff" stroke-width="1.300"/></g>` +
       at(g, -8, 1.08, stand({ robe: '#9A6B3F', belt: '#4A2E1A', hair: HAIR[3], long: true, look: 1, skin: SKIN[1], behind: stick(-10.5, -34, 'M-14-29h7'), arms: [['M-4-20Q-8-17-10-16.5', [-10.5, -16.5]], ['M4-20Q9-22 12.5-27', [13.2, -28.4]]] })) +
       at(g, 60, .92, stand({ robe: '#7D5A7A', veil: '#E9DCC3', beard: false, look: -1 })) + at(g, 47, .96, stand({ robe: '#B9824F', mantle: '#5E7A52', look: -1, hair: HAIR[2], skin: SKIN[1] })) +
       at(g, 34, 1, kneel({ robe: '#5B7C99', look: -1, skin: SKIN[2] })) +
-      at(g, -52, .92, stand({ robe: '#C9A45C', mantle: '#8A4B3C', look: 1, skin: SKIN[3] })) + at(g, -36, 1, sit({ robe: '#6E8B6B', veil: '#D8C9B0', beard: false, look: 1 })) },
+      at(g, -52, .92, stand({ robe: '#C9A45C', mantle: '#8A4B3C', stripes: true, cloth: '#E4D8BE', look: 1, skin: SKIN[3] })) + at(g, -36, 1, sit({ robe: '#6E8B6B', veil: '#D8C9B0', beard: false, look: 1 })) },
 
     christmas: { name: 'The angel and the shepherds', verse: 'Luke 2:8–14', says: ['I would have been afraid, too. Then the angel said, “Fear not.”', 'The shepherds heard it first. I like that.', 'A manger! I have looked for crumbs in one. I never expected to find the Savior there.', 'The whole sky was praising God. I am still trying to keep up.'], art: g =>
       `<g class="floats"><g transform="translate(14 -44)"><g class="glory"><circle r="27" fill="${GOLD}" stroke="none" opacity=".3"/><circle r="19" fill="#FFF3C4" stroke="none" opacity=".75"/><path d="${raysOut(21, 33, 20)}" stroke="${GOLD}" stroke-width="1.5"/></g>` +
       WINGS +
       `<g transform="translate(0 15)"><path d="M-4.6-23C-6.6-14-8-6-9 2Q-5 5-2 2.6 1 5.6 4 2.6 7 4.6 9 2 8-6 6.6-14 4.6-23 3-25.4-3-25.4-4.6-23z" fill="${WHITE}"/><path d="M-6-14Q0-12.4 6-14" fill="none" stroke="${GOLD}" stroke-width="1.8"/><circle cy="-29" r="7" fill="${GOLD}"/>${head(-28.6, { hair: '#8A5A2B', beard: false, long: true, look: 0 })}${arm('M-4-20Q-9-18-12-14', [-12.6, -13.2], WHITE, SKIN[2])}${arm('M4-20Q9-23 11-28', [11.6, -29.6], WHITE, SKIN[2])}</g></g></g>` +
-      at(g, -45, .98, stand({ robe: '#8C6A45', mantle: '#4F6B78', look: 1, up: 1, behind: stick(11, -31, 'Q11-37 15.5-36T17-31'), arms: [['M4-20Q8-17 10.5-17', [11, -17]]] })) +
+      at(g, -45, .98, stand({ robe: '#8C6A45', mantle: '#4F6B78', cloth: '#E4D8BE', stripes: true, look: 1, up: 1, behind: stick(11, -31, 'Q11-37 15.5-36T17-31'), arms: [['M4-20Q8-17 10.5-17', [11, -17]]] })) +
       at(g, -24, 1, kneel({ robe: '#A65F3E', look: 1, up: 1, skin: SKIN[2], beard: false, arm: 'M1.5-14Q6-15 8-20', hand: [8.4, -21.4] })) +
-      at(g, 52, .98, stand({ robe: '#6E7F4E', mantle: '#B08A55', look: -1, up: 1, hair: HAIR[2], skin: SKIN[1], arms: [['M-4-20Q-9-22-9-28', [-9, -29.6]]] })) +
+      at(g, 52, .98, stand({ robe: '#6E7F4E', mantle: '#B08A55', bald: true, look: -1, up: 1, hair: HAIR[2], skin: SKIN[1], arms: [['M-4-20Q-9-22-9-28', [-9, -29.6]]] })) +
       sheep(-5, g, 1, true) + sheep(12, g, -1) + sheep(32, g, 1) + sheep(-64, g, 1) + sheep(68, g, -1, true) },
 
     epiphany: { name: 'The Transfiguration', verse: 'Matthew 17:1–9', says: ['Oh, that is bright! I have to look between my feathers.', 'Peter wanted to put up tents and stay. So would I.', 'The voice from the cloud said, “Hear Him.” So I am sitting still.', 'When they looked up again, they saw only Jesus. That was enough.'], art: g =>
@@ -117,16 +145,16 @@ const SCENES = (() => {
       /* Far below, where the kingdoms of the world lay in Lent, the tempter is thrown down and bound. */
       const down = lie(g, small, floor), fiend = `<g transform="translate(${down[0]} ${down[1].toFixed(1)}) rotate(109) scale(${down[2]})"><g class="fiend">${FALLEN}</g></g>`;
       return fiend + `<g transform="translate(0 -26)"><g class="glory"><circle r="23" fill="${GOLD}" stroke="none" opacity=".3"/><path d="${raysOut(21, 31, 24)}" stroke="${GOLD}" stroke-width="1.500"/></g></g>` +
-        back.map(([x, robe, look], i) => at(g, x, .94, stand({ robe, look, skin: SKIN[i % 4], hair: HAIR[(i + 2) % 5] }), -5)).join('') +
-        front.map(([x, robe, look, down], i) => at(g, x, .94, down ? kneel({ robe, look, skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5] }) : stand({ robe, look, mantle: i % 2 ? '#E3D3B0' : '', skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5], beard: i !== 2 }), 2)).join('') +
+        back.map(([x, robe, look], i) => at(g, x, .94, stand({ robe, look, skin: SKIN[i % 4], hair: HAIR[(i + 2) % 5], cloth: i % 3 === 1 ? '#E4D8BE' : '', curls: i % 3 === 2 }), -5)).join('') +
+        front.map(([x, robe, look, down], i) => at(g, x, .94, down ? kneel({ robe, look, skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5] }) : stand({ robe, look, mantle: i % 2 ? '#E3D3B0' : '', stripes: i % 2 === 1, curls: i % 3 === 0, skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5], beard: i !== 2 }), 2)).join('') +
         at(g, 0, 1.14, stand({ ...JESUS, robe: '#fff', mantle: '#F0CF7A', sleeve: '#fff', wounds: true, arms: [['M-4-20Q-9-19-12.500-24', [-13.200, -25.600]], ['M4-20Q9-19 12.500-24', [13.200, -25.600]]] }));
     } },
 
     pentecost: { name: 'The Sermon on the Mount', verse: 'Matthew 5–7', says: ['I like this sermon. There are birds in it.', '“Behold the birds,” He said. So I sat up straight.', 'Flowers do not work or spin, and look how God dresses them.', 'The Lord’s Prayer is in this sermon. You will hear it in church, too.', 'It is a long sermon. Nobody up there seems to mind.'], art: g =>
       rock(0, g, 12, 8) +
       at(g, 0, 1.12, sit({ ...JESUS, robe: '#EADFC6', look: 0 }) + `<path d="M4.400-14C1-11-1-6-1 0H-8C-8-4-7.400-9-4.600-14-3-16.400 3-16.400 4.400-14z" fill="#A3322A"/>` + arm('M-4-12Q-6-7-3-5', [-2, -4.600], '#A3322A', SKIN[0]) + arm('M4-12Q9-12 10.500-17', [11, -18.800], '#EADFC6', SKIN[0]), -7) +
-      [[-60, '#B88A5A', 1, 0], [-45, '#7D5A7A', 1, 1], [60, '#6F8FA8', -1, 0], [44, '#8A4B3C', -1, 1]].map(([x, robe, look, veil], i) => at(g, x, .94, stand({ robe, look, skin: SKIN[i], hair: HAIR[i], veil: veil ? ['#E9DCC3', '#E9DCC3', '', '#C9D3C0'][i] : '', beard: !veil, mantle: veil ? '' : '#DCCBA6' }), -4)).join('') +
-      [[-68, '#6E8B6B', 1, 0, 1], [-50, '#5B7C99', 1, 0, 1], [-31, '#C9A45C', 1, 0, .72], [-20, '#A65F3E', 1, 1, 1], [28, '#6E8B6B', -1, 1, 1], [50, '#C9A45C', -1, 0, 1], [70, '#7D6A9A', -1, 1, .95]].map(([x, robe, look, beard, size], i) => at(g, x, size, sit({ robe, look, beard: !!beard, veil: !beard && size === 1 ? '#E3D3B0' : '', skin: SKIN[(i + 2) % 4], hair: HAIR[(i + 1) % 5] }), 3)).join('') },
+      [[-60, '#B88A5A', 1, 0], [-45, '#7D5A7A', 1, 1], [60, '#6F8FA8', -1, 0], [44, '#8A4B3C', -1, 1]].map(([x, robe, look, veil], i) => at(g, x, .94, stand({ robe, look, skin: SKIN[i], hair: HAIR[i], veil: veil ? ['#E9DCC3', '#E9DCC3', '', '#C9D3C0'][i] : '', beard: !veil, mantle: veil ? '' : '#DCCBA6', stripes: true }), -4)).join('') +
+      [[-68, '#6E8B6B', 1, 0, 1], [-50, '#5B7C99', 1, 0, 1], [-31, '#C9A45C', 1, 0, .72], [-20, '#A65F3E', 1, 1, 1], [28, '#6E8B6B', -1, 1, 1], [50, '#C9A45C', -1, 0, 1], [70, '#7D6A9A', -1, 1, .95]].map(([x, robe, look, beard, size], i) => at(g, x, size, sit({ robe, look, beard: !!beard, child: size < .8, cloth: beard && i % 3 === 0 ? '#D8C9B0' : '', veil: !beard && size === 1 ? '#E3D3B0' : '', skin: SKIN[(i + 2) % 4], hair: HAIR[(i + 1) % 5] }), 3)).join('') },
 
     /* More scenes for the path through the church year (the pastor: "more scenes we didn't have in the liturgy walkthrough", "The end of the path should also reflect the final coming"). path.js sets them beside the cards, each in its season.
        `wide` and `up` are how much room one takes, in the same units. They stand on small flat mounds, so g is nearly level. */
@@ -165,10 +193,10 @@ const SCENES = (() => {
       palms: { season: 4, wide: 118, up: 54, says: ['“Hosanna; Blessed is He that comes in the name of the Lord.”<small>Mark 11:9</small>', 'A king on a borrowed donkey. He comes humble, and He comes to save.', '“Hosanna” means “Save us now.” By Friday He had done it.', 'Palm branches and coats on the path. I would have laid down a feather.'], art: g =>
         `<path d="M20 ${(g(26) + .5).toFixed(1)}C23 ${(g(26) - 2.5).toFixed(1)} 31 ${(g(26) - 2.5).toFixed(1)} 35 ${(g(26) + .5).toFixed(1)} 31 ${(g(26) + 2).toFixed(1)} 24 ${(g(26) + 2).toFixed(1)} 20 ${(g(26) + .5).toFixed(1)}Z" fill="#A65F3E"/>` +
         at(g, -42, .96, stand({ robe: '#B0703F', look: 1, hair: HAIR[2], skin: SKIN[1], arms: [['M4-20Q8-24 9-30', [9, -31.4]]] }) + palm(9, -31)) +
-        at(g, -56, .66, stand({ robe: '#C9A45C', beard: false, look: 1, hair: HAIR[4], skin: SKIN[2], arms: [['M4-20Q8-24 9-30', [9, -31.4]]] }) + palm(9, -31)) +
+        at(g, -56, .66, stand({ child: true, robe: '#C9A45C', beard: false, look: 1, hair: HAIR[4], skin: SKIN[2], arms: [['M4-20Q8-24 9-30', [9, -31.4]]] }) + palm(9, -31)) +
         at(g, -6, 1, DONKEY) +
         at(g, -8, 1.02, sit({ ...JESUS, robe: '#EADFC6', look: 1 }) + `<path d="M4.400-14C1-11-1-6-1 0H-8C-8-4-7.400-9-4.600-14-3-16.400 3-16.400 4.400-14z" fill="#A3322A"/><path d="M-1 0Q1 5 0 10" fill="none" class="edge" stroke-width="5"/><path d="M-1 0Q1 5 0 10" fill="none" stroke="#EADFC6" stroke-width="3.200"/>` + arm('M4-12Q9-12 11-17', [11.6, -18.6], '#EADFC6', SKIN[0]), -20) +
-        at(g, 40, .96, stand({ robe: '#6E8B6B', look: -1, skin: SKIN[3], arms: [['M-4-20Q-8-24-9-30', [-9, -31.4]]] }) + palm(-9, -31, -1)) +
+        at(g, 40, .96, stand({ robe: '#6E8B6B', cloth: '#E4D8BE', look: -1, skin: SKIN[3], arms: [['M-4-20Q-8-24-9-30', [-9, -31.4]]] }) + palm(-9, -31, -1)) +
         at(g, 54, .92, stand({ robe: '#7D5A7A', veil: '#E9DCC3', beard: false, look: -1, arms: [['M-4-20Q-8-24-9-30', [-9, -31.4]]] }) + palm(-9, -31, -1)) },
 
       tomb: { season: 5, wide: 138, up: 60, rise: 68, says: ['“He is risen; He is not here: behold the place where they laid Him.”<small>Mark 16:6</small>', 'They came with spices for a dead man. They went home with news.', 'The stone was very great. It was no trouble at all.', 'An empty tomb! It is the best empty thing I have ever seen.'], art: g =>
@@ -183,11 +211,11 @@ const SCENES = (() => {
         `<g transform="translate(0 -76)"><g class="glory"><circle r="24" fill="${GOLD}" stroke="none" opacity=".3"/><path d="${raysOut(22, 33, 24)}" stroke="${GOLD}" stroke-width="1.400"/></g></g>` +
         `<g transform="translate(0 -48) scale(1.1)">${stand({ ...JESUS, robe: '#fff', mantle: '#F0CF7A', sleeve: '#fff', wounds: true, arms: [['M-4-20Q-9-19-12.500-24', [-13.200, -25.600]], ['M4-20Q9-19 12.500-24', [13.200, -25.600]]] })}</g>` +
         `<path d="M-24-34a6.500 6.500 0 0 1 3-11.500 8.500 8.500 0 0 1 14-4.500 10 10 0 0 1 16 0 8.500 8.500 0 0 1 13 4.500 6.500 6.500 0 0 1 2 11.500z" fill="#FFFDF2" stroke-opacity=".55"/>` +
-        [[-48, '#5B7C99', 1, 0], [-34, '#A65F3E', 1, 1], [-20, '#C9A45C', 1, 0], [20, '#6E8B6B', -1, 0], [34, '#7D6A9A', -1, 1], [48, '#B0703F', -1, 0]].map(([x, robe, look, down], i) => at(g, x, .94, down ? kneel({ robe, look, up: 1, skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5], arm: 'M1.5-14Q5-16 7-21', hand: [7.4, -22.4] }) : stand({ robe, look, up: 1, mantle: i % 2 ? '' : '#E3D3B0', skin: SKIN[i % 4], hair: HAIR[(i + 2) % 5], arms: [[look > 0 ? 'M4-20Q8-23 9-29' : 'M-4-20Q-8-23-9-29', [look * 9, -30.4]]] }))).join('') },
+        [[-48, '#5B7C99', 1, 0], [-34, '#A65F3E', 1, 1], [-20, '#C9A45C', 1, 0], [20, '#6E8B6B', -1, 0], [34, '#7D6A9A', -1, 1], [48, '#B0703F', -1, 0]].map(([x, robe, look, down], i) => at(g, x, .94, down ? kneel({ robe, look, up: 1, skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5], arm: 'M1.5-14Q5-16 7-21', hand: [7.4, -22.4] }) : stand({ robe, look, up: 1, mantle: i % 2 ? '' : '#E3D3B0', stripes: i === 0, bald: i === 5, curls: i === 2, skin: SKIN[i % 4], hair: HAIR[(i + 2) % 5], arms: [[look > 0 ? 'M4-20Q8-23 9-29' : 'M-4-20Q-8-23-9-29', [look * 9, -30.4]]] }))).join('') },
 
       pentecost: { season: 5, wide: 126, up: 56, rise: 60, says: ['A sound like a rushing wind, and a flame over every head. The Holy Spirit had come.', 'They told about Jesus in languages they had never learned, and everyone understood.', '“Pentecost” means the fiftieth day. It is fifty days after Easter.', 'Peter preached, and about three thousand were baptized that day.', 'At the Jordan the Holy Spirit came down like a dove. At Pentecost He came with wind and fire.'], art: g =>
         `<path d="M-62-50q8-4 16 0t16 0M22-54q8-4 16 0t16 0M-30-58q8-4 16 0t16 0" fill="none" stroke="#9DB4D4" stroke-width="1.300"/>` +
-        [[-50, '#5B7C99', 1, 0], [-34, '#A65F3E', 1, 1], [-17, '#C9A45C', 1, 0], [0, '#7D3C3C', 0, 0], [17, '#6E8B6B', -1, 0], [34, '#7D6A9A', -1, 1], [50, '#B0703F', -1, 0]].map(([x, robe, look, down], i) => at(g, x, i === 3 ? 1 : .94, (down ? kneel({ robe, look, up: 1, skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5] }) : stand({ robe, look, up: look ? 1 : 0, mantle: i % 2 ? '' : '#E3D3B0', skin: SKIN[i % 4], hair: HAIR[(i + 2) % 5], arms: i === 3 ? [['M4-20Q9-20 12-25', [12.6, -26.6]], ['M-4-20Q-9-20-12-25', [-12.6, -26.6]]] : [] })) + flame(0, down ? -28.500 : -35.500, 1.05))).join('') },
+        [[-50, '#5B7C99', 1, 0], [-34, '#A65F3E', 1, 1], [-17, '#C9A45C', 1, 0], [0, '#7D3C3C', 0, 0], [17, '#6E8B6B', -1, 0], [34, '#7D6A9A', -1, 1], [50, '#B0703F', -1, 0]].map(([x, robe, look, down], i) => at(g, x, i === 3 ? 1 : .94, (down ? kneel({ robe, look, up: 1, skin: SKIN[(i + 1) % 4], hair: HAIR[i % 5] }) : stand({ robe, look, up: look ? 1 : 0, mantle: i % 2 ? '' : '#E3D3B0', stripes: i === 6, bald: i === 0, curls: i === 4, skin: SKIN[i % 4], hair: HAIR[(i + 2) % 5], arms: i === 3 ? [['M4-20Q9-20 12-25', [12.6, -26.6]], ['M-4-20Q-9-20-12-25', [-12.6, -26.6]]] : [] })) + flame(0, down ? -28.500 : -35.500, 1.05))).join('') },
 
       storm: { season: 6, wide: 116, up: 62, down: 12, says: ['“Peace, be still.” And the wind ceased, and there was a great calm.<small>Mark 4:39</small>', '“What manner of man is this, that even the wind and the sea obey Him?”<small>Mark 4:41</small>', 'He was asleep in the storm. He is true man. He stopped it with a word. He is true God.', 'I do not like wind either. I am glad He is in the boat.'], art: () =>
         `<path d="M-56-40a7.500 7.500 0 0 1 2-14 9.500 9.500 0 0 1 14-6 10.500 10.500 0 0 1 17 2 7.500 7.500 0 0 1 4 18z" fill="#B9BEC8"/><path d="M-46-36l-3 7M-38-36l-3 7M-30-36l-3 7" fill="none" stroke="#7FA0C6" stroke-width="1.200"/><path d="M-58-6q8-12 17-3M-50 2q7-9 15-2" fill="none" stroke="#6FA3C4" stroke-width="2"/>` +
@@ -198,18 +226,18 @@ const SCENES = (() => {
         `<path d="M-60 3q7-7 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0Q54 12 42 13H-50Q-62 12-60 3Z" fill="#6FA3C4"/><path d="M-50 7q4 3 8 0M-20 9q4 3 8 0M12 7q4 3 8 0M40 9q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.100"/>` },
 
       loaves: { season: 6, wide: 128, up: 46, says: ['“There is a lad here, which has five barley loaves, and two small fishes: but what are they among so many?”<small>John 6:9</small>', 'Five loaves, two fish, five thousand men. Twelve baskets were left over!', 'A boy gave his lunch, and Jesus fed everybody. Even I would have had crumbs.', 'He is the Bread of Life. He feeds His people still.'], art: g =>
-        at(g, -54, .92, sit({ robe: '#5B7C99', look: 1, skin: SKIN[1] }), 2) + at(g, -41, .92, sit({ robe: '#7D5A7A', veil: '#E9DCC3', beard: false, look: 1 }), 2) +
+        at(g, -54, .92, sit({ robe: '#5B7C99', cloth: '#E4D8BE', look: 1, skin: SKIN[1] }), 2) + at(g, -41, .92, sit({ robe: '#7D5A7A', veil: '#E9DCC3', beard: false, look: 1 }), 2) +
         at(g, -10, 1.1, stand({ ...JESUS, robe: '#EADFC6', mantle: '#A3322A', sleeve: '#EADFC6', look: 1, arms: [['M-4-20Q-8-24-8-30', [-8, -31.4]], ['M4-20Q8-16 11-15.500', [11.6, -15.4]]] })) +
-        at(g, 12, .68, stand({ robe: '#C9A45C', beard: false, hair: HAIR[4], look: -1, skin: SKIN[2], arms: [['M-4-20Q-8-19-10-17.500', [-10.4, -17.4]]] }) + `<path d="M-17-17.500h9l-1.500 5.500h-6z" fill="#B98A4E"/><circle cx="-14.500" cy="-18.500" r="2" fill="#D9A766"/><circle cx="-11" cy="-18.500" r="2" fill="#D9A766"/>`) +
+        at(g, 12, .68, stand({ child: true, robe: '#C9A45C', beard: false, hair: HAIR[4], look: -1, skin: SKIN[2], arms: [['M-4-20Q-8-19-10-17.500', [-10.4, -17.4]]] }) + `<path d="M-17-17.500h9l-1.500 5.500h-6z" fill="#B98A4E"/><circle cx="-14.500" cy="-18.500" r="2" fill="#D9A766"/><circle cx="-11" cy="-18.500" r="2" fill="#D9A766"/>`) +
         `<g transform="translate(30 ${g(30).toFixed(1)})"><path d="M-10-8H10L8 0H-8Z" fill="#B98A4E"/><path d="M-9-4H9" fill="none" opacity=".4"/><circle cx="-6" cy="-10" r="2.800" fill="#D9A766"/><circle cx="-1" cy="-11" r="2.800" fill="#D9A766"/><circle cx="4.500" cy="-10" r="2.800" fill="#D9A766"/><circle cx="-3.500" cy="-14" r="2.800" fill="#D9A766"/><circle cx="2" cy="-14.500" r="2.800" fill="#D9A766"/><path d="M5-15q3.500-2.500 7 0-3.500 2.500-7 0zM12-15l2.500-2v4z" fill="#9DB4D4"/><path d="M7-18.500q3.500-2.500 7 0-3.500 2.500-7 0zM14-18.500l2.500-2v4z" fill="#9DB4D4"/></g>` +
-        at(g, 52, .92, sit({ robe: '#6E8B6B', look: -1, hair: HAIR[2] }), 2) + at(g, 63, .7, sit({ robe: '#B0703F', look: -1, beard: false, skin: SKIN[2] }), 2) },
+        at(g, 52, .92, sit({ robe: '#6E8B6B', look: -1, hair: HAIR[2] }), 2) + at(g, 63, .7, sit({ child: true, robe: '#B0703F', look: -1, beard: false, skin: SKIN[2] }), 2) },
 
       children: { season: 6, wide: 104, up: 42, says: ['“Suffer the little children to come to Me, and forbid them not: for of such is the kingdom of God.”<small>Mark 10:14</small>', '“Suffer” is an old word for “let.” Let them come!', 'The disciples said the children were too small. Jesus said the kingdom is theirs.', 'He took them up in His arms and blessed them. Nobody is too little for Jesus.'], art: g =>
-        at(g, -46, .96, stand({ robe: '#8C6A45', mantle: '#4F6B78', look: 1, hair: HAIR[2], skin: SKIN[1] })) +
+        at(g, -46, .96, stand({ robe: '#8C6A45', mantle: '#4F6B78', bald: true, look: 1, hair: HAIR[2], skin: SKIN[1] })) +
         rock(0, g, 12, 8) +
         at(g, 0, 1.12, sit({ ...JESUS, robe: '#EADFC6', look: 0 }) + `<path d="M4.400-14C1-11-1-6-1 0H-8C-8-4-7.400-9-4.600-14-3-16.400 3-16.400 4.400-14z" fill="#A3322A"/>` + arm('M-4-12Q-10-15.500-14.200-11.800', [-14.900, -10.900], '#A3322A', SKIN[0]) + arm('M4-12Q10-16.500 14.600-13.600', [15.200, -12.700], '#EADFC6', SKIN[0]), -7) +
-        at(g, -17, .62, stand({ robe: '#C9A45C', beard: false, look: 1, hair: HAIR[4], skin: SKIN[2] }), 2) + at(g, -28, .52, stand({ robe: '#B0703F', beard: false, look: 1, hair: HAIR[0] }), 2) +
-        at(g, 17, .66, stand({ robe: '#7FA0C6', beard: false, look: -1, hair: HAIR[1], long: true, skin: SKIN[0] }), 2) + at(g, 27, .5, sit({ robe: '#8FB58A', beard: false, look: -1, skin: SKIN[2] }), 3) +
+        at(g, -17, .62, stand({ child: true, robe: '#C9A45C', beard: false, look: 1, hair: HAIR[4], skin: SKIN[2] }), 2) + at(g, -28, .52, stand({ child: true, robe: '#B0703F', beard: false, look: 1, hair: HAIR[0] }), 2) +
+        at(g, 17, .66, stand({ child: true, robe: '#7FA0C6', beard: false, look: -1, hair: HAIR[1], long: true, skin: SKIN[0] }), 2) + at(g, 27, .5, sit({ child: true, robe: '#8FB58A', beard: false, look: -1, skin: SKIN[2] }), 3) +
         at(g, 44, .96, stand({ robe: '#7D5A7A', veil: '#E9DCC3', beard: false, look: -1, arms: [['M-4-20Q-7-16-4-14', [-3.400, -13.600]]] }) + `<path d="M-7.300-17.500C-8.300-13.500-6.400-11-3.600-11.200S.2-14-1.800-17.800Z" fill="${WHITE}"/><circle cx="-5" cy="-19" r="2.300" fill="${SKIN[2]}"/><circle cx="-5.800" cy="-19.200" r=".35" class="ink"/><circle cx="-4.300" cy="-19.200" r=".35" class="ink"/>` + arm('M4-20Q4-12.500-2.500-12.800', [-3.300, -13], '#7D5A7A', SKIN[0])) },
 
       /* Four more, where the path has room (the pastor, late Dec 28: "we could probably include more scenes", then "I'll leave it to your judgment"). */
@@ -222,7 +250,7 @@ const SCENES = (() => {
 
       leper: { season: 2, wide: 100, up: 42, says: ['“Jesus, moved with compassion, put forth His hand, and touched him, and said to him, I will; be clean.”<small>Mark 1:41</small>', 'Nobody touched a man with leprosy. Jesus did.', 'He said the word, and the man was clean.', 'In Epiphany we see who Jesus is by what He does.'], art: g =>
         rock(40, g, 9, 6) +
-        at(g, -38, .96, stand({ robe: '#B0703F', mantle: '#5E7A52', look: 1, hair: HAIR[3], skin: SKIN[3] })) + at(g, -25, .98, stand({ robe: '#7FA0C6', look: 1, hair: HAIR[4], beard: false, skin: SKIN[2] })) +
+        at(g, -38, .96, stand({ robe: '#B0703F', mantle: '#5E7A52', stripes: true, curls: true, look: 1, hair: HAIR[3], skin: SKIN[3] })) + at(g, -25, .98, stand({ robe: '#7FA0C6', look: 1, hair: HAIR[4], beard: false, skin: SKIN[2] })) +
         at(g, -4, 1.1, stand({ ...JESUS, robe: '#EADFC6', mantle: '#A3322A', sleeve: '#EADFC6', look: 1, arms: [['M4-20Q10-20 15-16', [15.800, -15.400]]] })) +
         at(g, 22, 1.04, kneel({ robe: '#9A9282', look: -1, hair: HAIR[2], skin: SKIN[0], arm: 'M1.5-14Q5-15 7-19', hand: [7.400, -20.200] })) },
 
@@ -273,6 +301,35 @@ const SCENES = (() => {
         `<path d="M-78 2a9.500 9.500 0 0 1 5-17 12 12 0 0 1 20-5 13 13 0 0 1 22-3 15 15 0 0 1 26-2 15 15 0 0 1 26 2 13 13 0 0 1 22 3 12 12 0 0 1 20 5 9.500 9.500 0 0 1 5 17z" fill="#FFFDF2" stroke-opacity=".55"/>` },
     },
   };
+  /* More to look at in each scene (the pastor, Dec 29, 2026: "Go through each image and see if we can improve it, give it some more detail, or give it some character"). `under` is drawn behind the people of a scene and `over` in front of them. Everything stays inside the room the scene already takes. */
+  const lamp = (x, top, drop) => `<path d="M${x} ${top}V${top + drop}" fill="none" stroke="#5A3D25" stroke-width=".7"/><path d="M${x - 3.400} ${top + drop}Q${x} ${top + drop + 4.600} ${x + 3.400} ${top + drop}z" fill="#C9973F"/>` + flame(x, top + drop - .2, .34);
+  const MORE = {
+    advent: { over: g => reed(4, g, 1.1) + tuft(-22, g) + stones(-27, g, .7) + tuft(25, g, .8) },
+    christmas: { over: g => tuft(-34, g) + tuft(22, g) + tuft(42, g) + tuft(-55, g, .9) },
+    epiphany: { over: g => tuft(-38, g) + tuft(38, g) },
+    lent: { under: g => at(g, -41, 1.2, '<path d="M0 .6Q-.6-4-3.600-7M-.3-3Q2.400-5 3-8.200M-.8-4.600Q-3.600-4.600-5.600-3.200M.6-5Q3.600-4.600 5.200-3.400M-2.400-6Q-2.600-8-1.600-9.400" fill="none" stroke="#7A6248" stroke-width=".9"/>', -3), over: g => stones(2, g) + stones(12, g, .8) + stones(-22, g, .7) },
+    easter: { over: g => tuft(-22, g) + tuft(16, g) + bloom(21, g, '#F4F0E4', .9) + bloom(-17, g, '#E8B13C', .8) },
+    pentecost: { over: g => bloom(-13, g, '#D2553F', .8) + bloom(16, g, '#E8B13C', .8) + tuft(-21, g, .8) + tuft(22, g, .8) },
+    path: {
+      annunciation: { under: g => `<g transform="translate(24 ${(g(24) + .8).toFixed(1)})"><ellipse rx="14" ry="2.600" fill="#A9503C"/><ellipse rx="10.500" ry="1.500" fill="none" stroke="#E7C36A" stroke-width=".7"/></g>` },
+      nativity: { under: () => lamp(0, -45.500, 9), over: g => `<path transform="translate(0 ${g(0).toFixed(1)})" d="M-12 .6q1-3-.6-5.400M-9 .8q2-2.200 1.600-5M10 .6q-1-3 .8-5.200M13 .8q.8-2.400 3-4M-2 .9q.4-2 2-3.200M3 .9q-.2-1.800 1.200-3" fill="none" stroke="#E3B94F" stroke-width="1.100"/>` + tuft(-52, g, .9) + tuft(53, g, .9) },
+      simeon: { under: g => lamp(0, -48, 8) + `<path transform="translate(0 ${g(0).toFixed(1)})" d="M-36 1.400H36M-24 1.400l-2 1.800M-8 1.400l-1 1.800M8 1.400l1 1.800M24 1.400l2 1.800" fill="none" opacity=".3" stroke-width=".8"/>` },
+      baptism: { over: g => reed(37, g, .9) + tuft(-30, g) + stones(-50, g, .8) },
+      prodigal: { under: g => `<g transform="translate(-33 ${g(-33).toFixed(1)})"><path d="M-11.500 1.200q3-1.400 6 0M-3 2.400q3-1.400 6 0" fill="none" opacity=".35"/></g>`, over: g => tuft(31, g) + bloom(-12, g, '#E8B13C', .9) + tuft(-44, g, .8) + stones(27, g, .7) },
+      palms: { over: g => tuft(-30, g) + palm(14, 0, 1).replace('<g transform="translate(14 0) scale(1 1)">', `<g transform="translate(6 ${(g(10) + 1).toFixed(1)}) rotate(78) scale(.8)">`) },
+      tomb: { over: g => bloom(-8, g, '#F4F0E4') + tuft(-3, g, .9) + bloom(29, g, '#E8B13C', .8) },
+      ascension: { over: g => `<g transform="translate(0 ${(g(0) + .6).toFixed(1)})"><ellipse cx="-2.200" rx="1.500" ry=".8" fill="#8E8272" stroke="none" opacity=".7"/><ellipse cx="2.200" rx="1.500" ry=".8" fill="#8E8272" stroke="none" opacity=".7"/></g>` + tuft(-9, g) + tuft(9, g) },
+      pentecost: { under: g => `<g transform="translate(0 ${g(0).toFixed(1)})"><path d="M-58 1.400H58M-40 1.400l-2 1.800M-14 1.400l-1 1.800M14 1.400l1 1.800M40 1.400l2 1.800" fill="none" opacity=".3" stroke-width=".8"/></g>` },
+      storm: { under: () => `<path d="M-3-49.500L-37-12M-3-49.500L39-13.500" fill="none" stroke="#5A3D25" stroke-width=".6"/><path d="M-3-52.500l7.500 1.700-7.500 1.900z" fill="#B23A2E" stroke-width=".7"/><path d="M-41-36.500l-3.600 6.400h3.400l-2.400 6.200" fill="none" stroke="${GOLD}" stroke-width="1.500"/>` },
+      loaves: { over: g => tuft(-66, g, .9) + tuft(-27, g) + tuft(22, g, .9) + bloom(42, g, '#E8B13C', .8) + tuft(-18, g, .8) + bloom(-32, g, '#D2553F', .8) },
+      children: { over: g => bloom(-36, g, '#D2553F', .9) + tuft(-8, g, .8) },
+      leper: { over: g => tuft(10, g, .9) + bloom(33, g, '#E8B13C', .8) + stones(-14, g, .7) },
+      gethsemane: { over: g => tuft(-46, g, .9) + tuft(-30, g, .8) + stones(-12, g, .7) },
+    },
+  };
+  const dress = (o, m) => { if (!m || !o) return; const art = o.art; o.art = (g, ...rest) => (m.under ? m.under(g) : '') + art(g, ...rest) + (m.over ? m.over(g) : ''); };
+  ['advent', 'christmas', 'epiphany', 'lent', 'easter', 'pentecost'].forEach(k => dress(ALL[k], MORE[k])); Object.keys(MORE.path).forEach(k => dress(ALL.path[k], MORE.path[k]));
+  return ALL;
 })();
 
 /* On the second hill, between the church and the scene, stands one small thing for each season (the pastor’s wish, after the cross in Lent, which index.html draws).
@@ -281,7 +338,7 @@ const HILLSIGN = {
   /* Advent: a shoot from the stump of Jesse (Isaiah 11:1). */
   advent: { wide: 16, tall: 45, draw: () =>
     '<path d="M-9.500 0C-13 .4-15 1.200-16 2.600 M9.500 0C13 .4 15 1.200 16 2.600" fill="none"/>' +
-    '<path d="M-10 0C-8.600-4-8-8-8-12.500H8C8-8 8.600-4 10 0Z" fill="#8A6239"/><path d="M-4.500-9V-3M0-8V-1.500M4.500-9.500V-4" fill="none" stroke-width=".8" opacity=".5"/>' +
+    '<path d="M-10 0C-8.600-4-8-8-8-12.500H8C8-8 8.600-4 10 0Z" fill="#8A6239"/><path d="M-4.500-9V-3M0-8V-1.500M4.500-9.500V-4" fill="none" stroke-width=".8" opacity=".5"/><ellipse cx="-2.300" cy="-5.300" rx="1.100" ry="1.500" fill="none" stroke-width=".7" opacity=".55"/><path d="M-7.300-10.500Q-7.800-6-8.600-2.500" fill="none" stroke="#B58A55" stroke-width="1" class="own" opacity=".8"/><path d="M-13.500 1.300l-.8-3M-12 1l.4-3.200M12.500 1l.8-3M14 1.600l1.500-2.400" fill="none" stroke="#5E9A57" stroke-width="1" class="own"/>' +
     '<ellipse cx="0" cy="-12.500" rx="8" ry="2.800" fill="#D2B280"/><ellipse cx="-.5" cy="-12.500" rx="4.200" ry="1.400" fill="none" stroke-width=".7" opacity=".6"/>' +
     '<path d="M2.500-12.500C2.500-20 .5-26 3.500-34" fill="none" stroke="#2F6B34" stroke-width="2.400" class="own"/>' +
     '<path d="M2.600-22C-3-22.500-7-26-8-31-2.500-30.500 1.500-27 2.600-22Z" fill="#58A24C"/><path d="M2.200-27.500C7-27 11-30.500 12.500-35.500 7-35.500 3.500-32 2.200-27.500Z" fill="#6DB65B"/><path d="M3.500-34C1-38 1.800-42 4.200-44.500 6.500-41.500 6.500-37.500 3.500-34Z" fill="#7CC468"/>' },
@@ -291,7 +348,9 @@ const HILLSIGN = {
     '<path d="M-14-15.500L0-24.500 14-15.500V0H-14Z" fill="#3B2A1C"/><circle cx="0" cy="-7.500" r="8" fill="#F2C14E" opacity=".32" class="ns"/>' +
     '<path d="M-17-17h3.400V0H-17zM13.600-17H17V0h-3.400z" fill="#8A6239"/><path d="M-21-15.500L0-30 21-15.500 18.500-12.800 0-25.500-18.500-12.800Z" fill="#A9773F"/>' +
     '<path d="M-5.500-1.500L-7.500 0M5.500-1.500L7.500 0" fill="none"/><path d="M-7.500-7.500H7.500L5.500-1.500H-5.500Z" fill="#C9A36B"/><path d="M-6.500-8.200q2-2.200 4-.3 2.500-2.300 4.500 0 2-1.800 4.500.3" fill="none" stroke="#E2C25A" stroke-width="1" class="own"/>' +
-    '<ellipse cx=".8" cy="-9.300" rx="4.300" ry="2" fill="#F7F1E3"/><circle cx="-3.600" cy="-10" r="1.900" fill="#D7A67C"/>' },
+    '<ellipse cx=".8" cy="-9.300" rx="4.300" ry="2" fill="#F7F1E3"/><path d="M-.5-10.600q1 1.300 0 2.600M2.300-10.700q1 1.300 0 2.800" fill="none" stroke-width=".5" opacity=".45"/><circle cx="-3.600" cy="-10" r="3.200" fill="none" stroke="#F2C14E" stroke-width=".8" class="own"/><circle cx="-3.600" cy="-10" r="1.900" fill="#D7A67C"/>' +
+    '<path d="M-15.300-17l-2.200 2.600M-9.800-20.800l-2.200 2.600M-4.300-24.600l-2.200 2.600M4.300-24.600l2.200 2.600M9.800-20.800l2.200 2.600M15.300-17l2.200 2.600" fill="none" stroke="#D9B26A" stroke-width=".9" class="own"/><path d="M-15.300-14V-2M15.300-14V-2M-6-5.500H6" fill="none" stroke-width=".6" opacity=".4"/>' +
+    '<path d="M-13-.4q1.300-2.600 2.800-.4M-10.500-.3q1-1.800 2.200-.2M9.300-.4q1.300-2.400 2.800-.2" fill="none" stroke="#E2C25A" stroke-width="1" class="own"/>' },
   /* Epiphany: the wise men follow the star (Matthew 2). The Bible does not say how they rode, or that there were three. */
   epiphany: { wide: 40, tall: 70, draw: (g, small) => { const camel = 'M-8.200 0L-7.400-7.500C-9.200-9.500-9-13-6.500-14.200C-5-18.500 2-18.500 3.200-14C4.600-13.600 5.600-14.200 6-16L6.800-20.600C7-23 9.400-24 11.200-23.200L13-21.900C13.600-21.300 13.400-20.100 12.600-19.900L10.600-19.600C9.800-19.500 9.600-18.600 9.600-17.800L9.200-13C9-10.500 8.200-8.600 7.400-8L7.800 0H6.400L6.200-6H4.600L4.400 0H3L2.800-7.400H-3L-3.200 0H-4.600L-4.800-6H-6.600L-6.800 0Z';
     return `<path transform="translate(${small ? 23 : 30} ${small ? (g(17) - 50).toFixed(1) : -60})" d="M0-10L1.800-2 9.500 0 1.800 1.800 0 10-1.800 1.800-9.500 0-1.800-1.800Z" fill="#F2C14E"/>` +
@@ -302,10 +361,15 @@ const HILLSIGN = {
     '<path d="M-10 0V-11.500C-10-20 5-20 5-11.500V0Z" fill="#1F1915"/><path d="M-7.500 0V-9.500C-7.500-15.500 2.500-15.500 2.500-9.500V0Z" fill="#F2C14E" opacity=".3" class="ns"/>' +
     '<path d="M-6.500-.8q2.200-3 4.200-.6 1.800-2 3.800.2" fill="none" stroke="#F7F1E3" stroke-width="1.700" class="own"/>' +
     '<circle cx="16.500" cy="-8.600" r="8.600" fill="#C8BEAD"/><path d="M11.500-12.500Q16.500-16 21.500-12" fill="none" stroke-width=".8" opacity=".5"/>' +
-    '<path d="M-27 0q1-4 2.500-5.500M-26 0q2.500-3 4.500-3.500M25.500 0q.5-4 2-5M27 0q2-2.500 3.500-3" fill="none" stroke="#3F8A3C" stroke-width="1.100" class="own"/>' },
+    '<path d="M-27 0q1-4 2.500-5.500M-26 0q2.500-3 4.500-3.500M25.500 0q.5-4 2-5M27 0q2-2.500 3.500-3" fill="none" stroke="#3F8A3C" stroke-width="1.100" class="own"/>' +
+    '<path d="M-21-6Q-20-17-10-23" fill="none" stroke="#CFC6B6" stroke-width="1.200" class="own" opacity=".8"/><path d="M10.800-9.500Q11.500-14 15.500-15.300" fill="none" stroke="#E9E2D4" stroke-width="1.100" class="own" opacity=".9"/><path d="M-14-3l2.500-3M-3-24.500l1.500 2.500" fill="none" stroke-width=".7" opacity=".45"/>' +
+    '<circle cx="-24.600" cy="-6" r="1.400" fill="#fff" stroke-width=".7"/><circle cx="27.600" cy="-5.300" r="1.400" fill="#F2C14E" stroke-width=".7"/><circle cx="-21.300" cy="-3.800" r="1.200" fill="#F2C14E" stroke-width=".7"/>' },
   /* After Pentecost: the mustard seed has grown, and the birds make nests in its branches (Mark 4:30-32). */
   pentecost: { wide: 22, tall: 46, draw: () => { const bird = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k} 1)"><ellipse cx="0" cy="0" rx="2.900" ry="2" fill="#8A5A3A"/><circle cx="2.400" cy="-1.500" r="1.500" fill="#A0714B"/><path d="M3.700-1.700L5.400-1.300 3.700-.8Z" fill="#E0A63A" stroke-width=".5"/><path d="M-2.600-.3L-5.200-1.400-4.600 .9Z" fill="#6B4630" stroke-width=".5"/></g>`;
     return '<path d="M-3 0C-2.200-7-3.200-12-1.400-19H1.400C3.200-12 2.200-7 3 0Z" fill="#8A6239"/><path d="M-.8-17L-9-25M.8-18L9-26" fill="none" stroke="#8A6239" stroke-width="2.200" class="own"/>' +
       '<path d="M-19-23C-23-31-15-39-7-37-6-46 8-47 10-38 19-39 24-29 18-22.500 15-16-14-16-19-23Z" fill="#3F8A3C"/><path d="M-13-29Q-9-33-4-31M4-38Q8-39 9-35M10-27Q14-30 17-27M-5-24Q0-27 5-24" fill="none" stroke="#2A6B2B" stroke-width=".9" class="own" opacity=".8"/>' +
+      '<path d="M-17-27Q-17.500-33-11-35M-4-40Q0-44 6-42M13-35Q18-34 19-29" fill="none" stroke="#7CC468" stroke-width="1.100" class="own" opacity=".85"/><path d="M-.6-3.500V-12M1-7.500V-15" fill="none" stroke-width=".6" opacity=".45"/>' +
+      '<g stroke-width=".5" fill="#CFE3EE"><ellipse cx="-1.500" cy="-20.700" rx=".8" ry="1"/><ellipse cx="1.500" cy="-20.700" rx=".8" ry="1"/><ellipse cx="0" cy="-21" rx=".8" ry="1.100"/></g><path d="M-3.600-20.400Q0-16.800 3.600-20.400Z" fill="#B08A55" stroke-width=".7"/><path d="M-2.300-19.600l1.500 .8M.8-18.900l1.600-.7" fill="none" stroke-width=".4" opacity=".6"/>' +
+      '<path d="M-6 .2l-.8-2.800M-4.800 0l.5-3M5 0l.8-2.800M6.300 .2l1.300-2.300" fill="none" stroke="#5E9A57" stroke-width="1" class="own"/>' +
       bird(-10.500, -26.500, 1) + bird(3.500, -33, -1) + bird(12.500, -24.500, 1); } }
 };

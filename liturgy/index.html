@@ -763,17 +763,17 @@ i.white { background: var(--L, #FDFBF4) var(--D, #E6DFCB) !important; box-shadow
 </div></footer>
 
 <div id="roam"></div><div id="aloud"></div>
-<script src="setting-one.js?v=10"></script>
-<script src="matins.js?v=10"></script>
-<script src="deeper.js?v=10"></script>
-<script src="whose.js?v=10"></script>
-<script src="readings.js?v=10"></script>
-<script src="year.js?v=10"></script>
-<script src="lectionary.js?v=10"></script>
-<script src="sparrow.js?v=10"></script>
-<script src="setting-three.js?v=10"></script>
-<script src="scenes.js?v=10"></script>
-<script src="path.js?v=10"></script>
+<script src="setting-one.js?v=11"></script>
+<script src="matins.js?v=11"></script>
+<script src="deeper.js?v=11"></script>
+<script src="whose.js?v=11"></script>
+<script src="readings.js?v=11"></script>
+<script src="year.js?v=11"></script>
+<script src="lectionary.js?v=11"></script>
+<script src="sparrow.js?v=11"></script>
+<script src="setting-three.js?v=11"></script>
+<script src="scenes.js?v=11"></script>
+<script src="path.js?v=11"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -1028,6 +1028,7 @@ function spring(e, x, y) {
 const CHURCH = `<path d="M-19 0V-19L-1-30 21-19V0z" fill="#F7F1E4"/><path d="M-23-17.500-1-32 25-17.500 21.500-15-1-28-19.500-15z" fill="#7A4A2E"/>
   <path d="M-8-22V-43H6V-22z" fill="#F7F1E4"/><path d="M-10-42-1-62 8-42z" fill="#7A4A2E"/><path d="M-1-62v-10M-4.500-68.500h7" fill="none" stroke="var(--ink)" stroke-width="1.800"/>
   <path d="M-4-31v-4a3 3 0 0 1 6 0v4z" class="pane"/><path d="M-16-6v-6a2.500 2.500 0 0 1 5 0v6zM10-6v-6a2.500 2.500 0 0 1 5 0v6z" class="pane"/>
+  <path d="M-13.500-14.300V-6M-16-9.800h5M12.500-14.300V-6M10-9.800h5M-1-37.800V-31M-4-34.300h6" fill="none" stroke-width=".7"/><path d="M-15-19.600l-2 1.500M-8.500-23.600l-2 1.500M7.500-23.300l2.200 1.400M14.500-19.800l2.200 1.400M-4.300-50l-1.300 2.800M1.800-50l1.300 2.800M-2.300-55.500l-.9 2M.3-55.500l.9 2" fill="none" stroke="#B88257" stroke-width=".9"/><path d="M-8-26.500H6" fill="none" stroke-width=".7" opacity=".45"/>
   <path d="M-6 0v-10a5 5 0 0 1 10 0V0z" class="inside"/><path d="M-6 0v-10a5 5 0 0 1 10 0V0z" class="door" fill="#9C2A2F"/>`;
 function box(e, tail, up) {   // the box around the sparrow's words, with a point toward the bird. tail: how far along the box the bird is; up: the box is above it, not beside it
   const w = e.offsetWidth, h = e.offsetHeight, r = 10, at = Math.min(w - 20, Math.max(20, tail)), side = Math.max(18, h - 16);
