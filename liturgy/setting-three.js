@@ -18,7 +18,7 @@ const SERVICE = SERVICES['setting-three'] = {
     christmas: 'White and gold. The angels’ song returns.',
     epiphany: 'Green, with white on the first and last Sundays.',
     lent: 'Violet. The Gloria in Excelsis and the Alleluia are laid aside until Easter.',
-    easter: 'White and gold. The Alleluia returns.',
+    easter: 'White and gold. The Gloria in Excelsis and the Alleluia return.',
     pentecost: 'Green for most of these Sundays. The service is sung in full.'
   },
   credit: 'The text of Setting Three is in the public domain (<i>Lutheran Service Book</i>, page 990). The music is not, so only the words are shown.',
@@ -57,7 +57,11 @@ const SERVICE = SERVICES['setting-three'] = {
       tip: 'It is short, and everyone sings all three lines together.',
       rite: [['C', 'Lord, have mercy upon us.\nChrist, have mercy upon us.\nLord, have mercy upon us.']] }),
 
-    from('hymn-of-praise', { name: 'Gloria in Excelsis', say: 'GLOH-ree-ah in ek-SHELL-sees', page: 'Page 187', seasons: undefined, tip: undefined, ref2: undefined, verse2: undefined,
+    from('hymn-of-praise', { name: 'Gloria in Excelsis', say: 'GLOH-ree-ah in ek-SHELL-sees', page: 'Page 187', tip: undefined,
+      seasons: {
+        advent: { page: 'Resting until Christmas', rite: null, now: 'We go from the Kyrie straight on to the greeting and the prayer of the day. At Christmas we will sing the Gloria in Excelsis again. It begins with the angels’ song at Bethlehem.' },
+        lent: { page: 'Resting until Easter', rite: null, now: 'We go from the Kyrie straight on to the greeting and the prayer of the day. At Easter we will sing the Gloria in Excelsis again. It begins with the angels’ song at Bethlehem.' } },
+      ref2: undefined, verse2: undefined,
       now: 'We praise God for sending His Son. We sing the Gloria in Excelsis, which begins with the angels’ song at Bethlehem.',
       why: `The angels sang when Christ was born, and we take up their song because He comes to us here in His Word and His Supper. The Gloria was a morning hymn in the East by the 300s and was part of the service in the West by the 500s. ${THOU}`,
       notes: { advent: 'The Gloria rests in Advent, so that the angels’ song is fresh again at Christmas.', christmas: 'After resting in Advent, the angels’ song is back.', lent: 'The Gloria rests in Lent and returns at Easter.', easter: 'After resting in Lent, the Gloria is back.' },
@@ -140,7 +144,7 @@ const SERVICE = SERVICES['setting-three'] = {
 
     from('canticle', { name: 'Nunc Dimittis', plain: 'The song of Simeon', say: 'NUNK dih-MIH-tuss', page: 'Page 199', seasons: undefined, notes: undefined, ref2: undefined, verse2: undefined,
       now: 'We have received the Lord’s gift, and we sing the song of Simeon. Its Latin name, Nunc Dimittis, comes from its first words, “Now You let depart.”',
-      why: `Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It has been in every English hymnal of our church body since 1889. ${THOU}`,
+      why: `Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It was already in the English hymn book of 1889, and it has been in every English hymnal of our church body. ${THOU}`,
       rite: [['C', 'Lord, now lettest Thou· Thy servant· depart in peace\n  according to Thy word,\nfor mine eyes· have seen Thy salvation,\n  which Thou hast prepared· before the face· of all people,\na light to lighten the Gentiles\n  and the glory· of Thy people Israel.'], ['c', 'Glory be to the Father· and to the Son\n  and to the Holy Ghost;\nas it was in the beginning,\n  is now,· and ever shall be,· world without end. Amen.']] }),
 
     from('post-communion', { name: 'Thanksgiving', plain: 'We give thanks before we go', page: 'Page 200', seasons: undefined, ref2: undefined, verse2: undefined,
@@ -170,7 +174,7 @@ const L = ONE.look, base = id => { const { advent, christmas, epiphany, lent, ea
 SERVICE.look = Object.fromEntries(SERVICE.parts.filter(p => L[p.id]).map(p => [p.id, base(p.id)]));
 Object.assign(SERVICE.look, {
   confession: { ...base('confession'),
-    text: 'Before we confess, we hear two verses from the Psalms. The first says where our help comes from (Psalm 124:8). In the second David says that he confessed, and that God forgave him (Psalm 32:5). God’s forgiveness is promised before we open our mouths, and that gives us the courage to tell the truth.\nWe name no single sin aloud here. Each of us says “I,” and each of us confesses “all my sins.” We do not point to our good days. We point to God’s boundless mercy and to the sufferings and death of His Son.\nJesus once told a paralyzed man that his sins were forgiven, and then He healed him to show that He has authority on earth to forgive. The people “glorified God, who had given such power to men” (Matthew 9:8). The hymnal also has a short order for confessing privately to the pastor and hearing the forgiveness of sins spoken to you alone (page 292).' },
+    text: 'Before we confess, the pastor and the people say two verses from the Psalms. The first says where our help comes from (Psalm 124:8). In the second David says that he confessed, and that God forgave him (Psalm 32:5). God’s forgiveness is promised before we open our mouths, and that gives us the courage to tell the truth.\nWe name no single sin aloud here. Each of us says “I,” and each of us confesses “all my sins.” We do not point to our good days. We point to God’s boundless mercy and to the sufferings and death of His Son.\nJesus once told a paralyzed man that his sins were forgiven, and then He healed him to show that He has authority on earth to forgive. The people “glorified God, who had given such power to men” (Matthew 9:8). The hymnal also has a short order for confessing privately to the pastor and hearing the forgiveness of sins spoken to you alone (page 292).' },
   'hymn-of-praise': { ...L['hymn-of-praise'].christmas },
   alleluia: { ...base('alleluia'), lent: { sources: null, quote: null, also: 'Psalm 137:1–6; Psalm 130; Joel 2:12–17',
     text: 'When God’s people were captives in Babylon, they hung up their harps and asked, “How shall we sing the LORD’s song in a strange land?” (Psalm 137:4). In Lent we fast from one word of praise. It helps us feel that we are not home yet, and it makes us long for Easter.\nLent is still a time for coming back to God, and He gives us every reason to come. The prophet Joel says that He is “slow to anger, and of great kindness” (Joel 2:13).' } },
@@ -180,7 +184,7 @@ Object.assign(SERVICE.look, {
     text: 'David prayed these words after the worst days of his life. He had taken another man’s wife and had the man killed. Then the prophet Nathan told him a story about a rich man who stole a poor man’s lamb, and said, “You are the man” (2 Samuel 12:7). Psalm 51 is the prayer that followed.\nDavid does not ask God to help him do better. He asks God to create. In the Hebrew of the Old Testament that word is used only of what God does, as when He made the heavens and the earth. A clean heart is something only God can make.\nCenturies later God promised just that: “A new heart also will I give you, and a new spirit will I put within you” (Ezekiel 36:26).',
     quote: ['I believe that I cannot by my own reason or strength believe in Jesus Christ, my Lord, or come to Him; but the Holy Ghost has called me by the Gospel, enlightened me with His gifts, sanctified and kept me in the true faith.', 'Martin Luther, Small Catechism, on the Third Article of the Creed'] },
   pax: { ...base('pax'),
-    text: L.pax.text.replace('We pray for it in the Kyrie, the pastor gives it to us here, we ask the Lamb of God for it, and it is the last word of the Benediction.', 'The angels sing of it in the Gloria, the pastor gives it to us here, we ask the Lamb of God for it, Simeon departs in it, and it is the last word of the Benediction.') },
+    text: L.pax.text.replace('We pray for it in the Kyrie, the pastor gives it to us here, we ask the Lamb of God for it, and it is the last word of the Benediction.', 'The pastor blesses us with it after the sermon, he gives it to us here, we ask the Lamb of God for it, Simeon departs in it, and it is the last word of the Benediction.') },
   'post-communion': { ...base('post-communion'),
     text: 'Jesus once healed ten lepers, and one of them came back, fell down at His feet, and gave Him thanks (Luke 17:15–16). In this prayer we do the same before we go home.\nThe verse we begin with opens Psalm 107. That psalm tells of people who were lost in the desert, locked in prison, sick, and caught in a storm at sea. Each time they cried to the LORD, and each time He saved them. After every rescue the psalm says the same thing: let them thank the LORD for His goodness.\nEach of the two prayers has its own way of giving thanks. The first is Luther’s. It asks that God’s gift would strengthen us in faith toward Him and in love toward one another. The second thanks the Father for sending His Son, and it asks Him to rule our hearts and minds by His Holy Spirit.',
     also: 'Psalm 107; Luke 17:11–19; Colossians 3:12–17' },
@@ -201,7 +205,7 @@ SERVICE.deep = Object.fromEntries(SERVICE.parts.filter(p => D[p.id]).map(p => [p
 Object.assign(SERVICE.deep, {
   confession: [
     ['“A poor, miserable sinner”', 'Today “miserable” usually means gloomy. Here it has its older meaning. It comes from the Latin word for pity, and a miserable sinner is one who needs mercy. The word is about where we stand before God. It does not tell us how to feel.\nThe same is true of “poor.” We come with nothing in our hands to pay with. Jesus called such people blessed: “Blessed are the poor in spirit: for theirs is the kingdom of heaven” (Matthew 5:3).'],
-    ['“Temporal and eternal”', 'Temporal means in time, in this life. Eternal means forever. The confession says that our sins have earned punishment both now and forever. Those are hard words, and we say them without softening them.\nWe can say them because of what comes next. We ask God to be merciful for the sake of “the holy, innocent, bitter sufferings and death” of His Son. Christ bore what we had earned, and the pastor’s next words announce that our sins are forgiven.'],
+    ['“Temporal and eternal”', 'Temporal means in time, in this life. Eternal means forever. The confession says that our sins have earned punishment both now and forever. Those are hard words, and we say them without softening them.\nWe can say them because of what comes next. We ask God to be merciful for the sake of “the holy, innocent, bitter sufferings and death” of His Son. Christ bore what we had earned, and in the pastor’s next words God forgives us.'],
     D.confession[2]],
   kyrie: [usual('kyrie')[0],
     ['How the prayer grew and shrank', 'In the churches of the East the people answered a long list of prayers with “Lord, have mercy.” Near the end of the 400s a list like that was used in Rome. About a hundred years later Pope Gregory had only the answer sung on most days, nine times in all. Luther cut the nine down to three in his German service.\nSetting Three keeps Luther’s three. Setting One, which Trinity also uses, has gone back to a list of prayers with this answer.'],
@@ -217,6 +221,8 @@ Object.assign(SERVICE.deep, {
   offering: [usual('offering')[0], usual('offering')[1]],
   'lords-prayer': [usual('lords-prayer')[0], usual('lords-prayer')[1],
     ['Before the Words or after?', 'Lutherans have prayed it in both places. In Setting Three it comes before the Words of Our Lord. The Lutherans who put this service into English in the 1880s looked at the Lutheran services of the 1500s and found that the weightier ones had it here.\nThen the prayer is like grace before a meal. We ask our Father for daily bread and for forgiveness, and then we hear His Son say what He gives us to eat and to drink.']],
+  words: usual('words').slice(0, 3),   // the fourth is about “Amen. Come, Lord Jesus,” which only Setting One has here
+  pax: usual('pax').map(([h, t, ...from]) => [h, t.replace('“And also with you.”', '“And with thy spirit.”'), ...from]),
   canticle: D.canticle.usual,
   benedicamus: [
     ['How services once ended', 'In the old service at Rome a deacon ended things by telling the people that they were dismissed. On some days, as in Advent and Lent, the call to bless the Lord was used in its place.\nIn 1523 Luther wrote that these words should take the place of the dismissal. That made them the ending for the whole year. So the last thing we are asked to do in church is to bless the Lord, and we answer with thanks.', 'Martin Luther, <i>An Order of Mass and Communion</i> (1523), <i>Luther’s Works</i> 53:30'],
@@ -242,7 +248,7 @@ if (W) { const ids = new Set(SERVICE.parts.map(p => p.id)), keep = o => Object.f
       confession: [0, 'Words from the Psalms', 'The opening verses are from Psalms 124 and 32. The confession itself comes from the Lutheran churches of Saxony.'],
       kyrie: [1, 'Words from the Gospels', 'People cried these words to Jesus. Luther had them sung three times in his German service of 1526.'],
       'hymn-of-praise': W.ages['hymn-of-praise'].usual,
-      alleluia: W.ages.alleluia.usual,
+      alleluia: { usual: W.ages.alleluia.usual, lent: [0, 'Words from the Bible', 'The verse is chosen for the day. The Alleluia waits for Easter.'] },
       offertory: [0, 'Words from Psalm 51', 'David prayed these words about a thousand years before Christ. Lutherans have often sung them near this place in the service since the 1600s.'],
       offering: [1, 'Since the apostles', 'The first Christians brought gifts for the needy.'],
       canticle: W.ages.canticle.usual,

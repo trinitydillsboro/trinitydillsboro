@@ -15,7 +15,7 @@ const GLORIA = {   // the Hymn of Praise when we sing only the Gloria
 const NUNC = {   // the canticle after Communion when we sing only Simeon's song
   page: 'Page 165', ref2: null,
   now: 'We have received the Lord’s gift, and we sing Simeon’s song, the Nunc Dimittis (NUNK dih-MIH-tuss).',
-  why: 'Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It has been in every English hymnal of our church body since 1889.'
+  why: 'Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It was already in the English hymn book of 1889, and it has been in every English hymnal of our church body.'
 };
 /* The three prayers after Communion. The seasons follow the LSB Companion to the Services, but Trinity uses the third for Advent, the second for Christmas, and the first for Lent.
    fits: why the prayer suits the season. ref2, verse2: a passage for the season. more: something added to its history. */
@@ -28,7 +28,7 @@ const COLLECT_2 = (fits, ref2, verse2) => ({ ref2, verse2,
   why: `The hymnal gives three prayers here, and in this season we usually pray the second. ${fits}\nThe prayer comes from England in the 1200s, where the priest prayed it as he held the body of Christ. It has been in our church body’s hymnals since 1941.`
 });
 const COLLECT_3 = (fits, ref2, verse2) => ({ ref2, verse2,
-  now: 'In this Supper God gives us a foretaste of the feast to come. We ask Him to keep us firm in the faith until Christ returns and we keep that feast with all the saints.',
+  now: 'In this Supper God already gives us a taste of the feast in heaven. We ask Him to hold us in the faith until Christ returns and we sit down at that feast with all the saints.',
   why: `The hymnal gives three prayers here, and in this season we usually pray the third. ${fits}\nThis is the newest of the three prayers, written for a hymnal supplement our church body published in 1998.`
 });
 const SERVICE = SERVICES['setting-one'] = {
@@ -55,7 +55,7 @@ const SERVICE = SERVICES['setting-one'] = {
   parts: [
     { id: 'opening-hymn', plain: 'We gather and sing', section: 0, name: 'Opening Hymn', page: 'Number in the bulletin', posture: 'Stand', who: 'answer',
       now: 'We come from our homes and our work, and we sing with one voice. The hymn often fits the season or asks God to be with us.',
-      ref: 'Psalm 95:1', verse: 'Oh, come, let us sing· to the LORD;\n  let us make a joyful noise· to the rock· of our salvation.',
+      ref: 'Psalm 95:1', verse: 'O come, let us sing· to the LORD;\n  let us make a joyful noise· to the rock· of our salvation.',
       why: 'God’s people have sung to Him since He brought Israel through the sea (Exodus 15). At Trinity we stand for this hymn, and we stay standing as God’s name is spoken.',
       tip: 'Hymns have numbers and the services have page numbers. The services are near the front of the hymnal, and the hymns come after them.' },
 
@@ -108,7 +108,7 @@ const SERVICE = SERVICES['setting-one'] = {
     { id: 'collect', plain: 'The greeting and the prayer of the day', section: 1, name: 'Salutation and Collect', say: 'KAH-lekt', page: 'Page 156', posture: 'Stand', who: 'both',
       now: 'The pastor gives us the Lord’s blessing, “The Lord be with you,” and we return it. Then he gathers everyone’s prayers into one short prayer for the day.',
       ref: 'Ruth 2:4', verse: 'And, behold, Boaz came from Bethlehem, and said to the reapers, “The LORD be with you.” And they answered him, “The LORD bless you.”',
-      why: 'This greeting is as old as Boaz and his workers, and it was in the service by the early 200s. When we return the blessing, we ask the Lord to be with our pastor in the work that pastors are given to do. The prayer is called a collect because it collects the prayers of all. Many collects are more than a thousand years old. Most follow one pattern: call on God, remember what He has done, ask for one thing, say what it is for, and end in Jesus’ name.' },
+      why: 'This greeting is as old as Boaz and his workers, and it was in the service by the early 200s. When we return the blessing, we ask the Lord to be with our pastor in the work that pastors are given to do. The prayer is called a collect because it collects the prayers of all. Many collects are more than a thousand years old. Many follow one pattern: call on God, remember what He has done, ask for one thing, say what it is for, and end in Jesus’ name.' },
 
     { id: 'readings', plain: 'God’s Word is read', section: 1, name: 'Old Testament and Epistle', page: 'Page 156', posture: 'Sit', who: 'give',
       now: 'God speaks to us. We hear first from the Old Testament. Then the pastor reads the Gradual, a few short verses from the Bible, and after it we hear from the letters of the apostles.',
@@ -168,7 +168,7 @@ const SERVICE = SERVICES['setting-one'] = {
     { id: 'preface', plain: 'Lift up your hearts', section: 2, name: 'Preface', page: 'Page 160', posture: 'Stand', who: 'answer',
       now: 'The pastor calls us to lift up our hearts and give thanks, and we answer. Then he gives thanks to God for what Christ has done.',
       ref: 'Lamentations 3:41', verse: 'Let us lift up our heart with our hands to God in the heavens.',
-      why: 'Outside of Scripture, these are the oldest words we have from the Communion service. They were well established by the 200s, when Cyprian taught his people that “Lift up your hearts” means to think of nothing but the Lord. When we say them, we join Christians of every century since.',
+      why: 'Outside of Scripture, these are the oldest words of the Communion service that we still use. They were well established by the 200s, when Cyprian taught his people that “Lift up your hearts” means to think of nothing but the Lord. When we say them, we join Christians of every century since.',
       notes: { advent: 'Part of the pastor’s thanksgiving changes with the season. Now it tells of John the Baptist, who prepared the way for Christ, and it looks ahead to the day when Christ comes again.', epiphany: 'Part of the pastor’s thanksgiving changes with the season. Now it gives thanks that God has made His Son known to the nations.', christmas: 'Part of the pastor’s thanksgiving changes with the season. Now it gives thanks that the Son of God became man.', lent: 'Part of the pastor’s thanksgiving changes with the season. Now it tells how Christ overcame the devil and gave His life to save us.', easter: 'Part of the pastor’s thanksgiving changes with the season. Now it gives thanks that Christ is risen.' } },
 
     { id: 'sanctus', plain: 'Holy, holy, holy', section: 2, name: 'Sanctus', say: 'SAHNK-toose', page: 'Page 161', posture: 'Stand', who: 'answer',
@@ -222,7 +222,7 @@ const SERVICE = SERVICES['setting-one'] = {
       now: 'We have received the Lord’s gift, and we sing. We use either Simeon’s song, the Nunc Dimittis (NUNK dih-MIH-tuss), or “Thank the Lord.”',
       ref: 'Luke 2:29–30', verse: 'Lord, now You let Your servant depart in peace, according to Your word; for my eyes have seen Your salvation.',
       ref2: 'Psalm 105:1', verse2: 'O give thanks to the LORD;· call upon His name;\n  make known His deeds· among the peoples.',
-      why: 'Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It has been in every English hymnal of our church body since 1889. “Thank the Lord” was written by John Arthur about 1970.',
+      why: 'Simeon held the infant Jesus in his arms and was ready to go in peace. We have received the same Lord, and we can go in peace too. Among Lutherans, singing his song after Communion was rare until the 1840s, when the pastor Wilhelm Löhe put it in his order of service. It was already in the English hymn book of 1889, and it has been in every English hymnal of our church body. “Thank the Lord” was written by John Arthur about 1970.',
       notes: { easter: 'In the Easter season we sing “Thank the Lord” in place of Simeon’s song.', pentecost: 'We sing Simeon’s song for most of this season, and “Thank the Lord” on the last Sundays of the church year.' },
       seasons: { advent: NUNC, christmas: NUNC, epiphany: NUNC, lent: NUNC, easter: {
         page: 'Page 164', ref: 'Psalm 105:1', verse: 'O give thanks to the LORD;· call upon His name;\n  make known His deeds· among the peoples.', ref2: null, picture: null,
@@ -233,7 +233,7 @@ const SERVICE = SERVICES['setting-one'] = {
     { id: 'post-communion', plain: 'We pray before we go', section: 2, name: 'Post-Communion Collect', page: 'Page 166', posture: 'Stand', who: 'answer',
       now: 'We thank God for His gift and ask Him to strengthen us through it as we go home. The hymnal gives three prayers, and the pastor prays one of them.',
       ref: 'Psalm 116:17', verse: 'I will offer to You· the sacrifice of thanksgiving,\n  and will call· upon the name of the LORD.',
-      why: 'The first prayer is Luther’s own, from the German service he prepared in 1526. It looks both ways, up to God in faith and out to our neighbor in love.\nThe second comes from England in the 1200s, where the priest prayed it as he held the body of Christ. It thanks the Father for sending His Son and for giving us pardon and peace in the Sacrament. Then it asks Him to rule our hearts and minds by His Holy Spirit.\nThe third is new, written for a hymnal supplement our church body published in 1998. It calls the Supper a foretaste of the feast to come, and asks God to keep us firm in the faith until we keep that feast with all the saints (Revelation 19:9).',
+      why: 'The first prayer is Luther’s own, from the German service he prepared in 1526. It looks both ways, up to God in faith and out to our neighbor in love.\nThe second comes from England in the 1200s, where the priest prayed it as he held the body of Christ. It thanks the Father for sending His Son and for giving us pardon and peace in the Sacrament. Then it asks Him to rule our hearts and minds by His Holy Spirit.\nThe third is new, written for a hymnal supplement our church body published in 1998. It says that the Supper is already a taste of the feast in heaven, and it asks God to hold us in the faith until we sit down at that feast with all the saints (Revelation 19:9).',
       seasons: {
         advent: COLLECT_3('It looks ahead to the day when Christ comes again, and in Advent we wait for that day. Isaiah promised that the LORD would make a feast for all peoples and swallow up death in victory (Isaiah 25:6–8). In the Supper we already have a taste of that feast.',
           'Isaiah 25:9', 'And it shall be said in that day, “Behold, this is our God; we have waited for Him, and He will save us. This is the LORD; we have waited for Him; we will be glad and rejoice in His salvation.”'),
@@ -308,7 +308,7 @@ SERVICE.look = {
     quote: ['To me He said: “Stay close to Me,\nI am your rock and castle.\nYour ransom I Myself will be;\nFor you I strive and wrestle.”', 'Martin Luther, “Dear Christians, One and All, Rejoice” (hymn 556, stanza 7)'],
     also: 'Psalm 98; Ephesians 5:18–20' },
   'sermon': {
-    text: 'On the first Easter evening Jesus walked with two disciples to Emmaus. He showed them what all the Scriptures said about Him, and afterward they said that their hearts had burned within them (Luke 24:27, 32). A sermon does the same work. It opens the Scriptures and shows us Christ.\nThe pastor is not there to offer personal opinions. Luther knew that few preachers in his day could preach well, so he had sermons printed for them to read aloud. Without them, he feared, the people would hear sermons about “blue ducks” in place of the Gospel.\nAs you listen, listen for what God has done for you in Jesus.',
+    text: 'On the first Easter Day Jesus walked with two disciples to Emmaus. He showed them what all the Scriptures said about Him, and afterward they said that their hearts had burned within them (Luke 24:27, 32). A sermon does the same work. It opens the Scriptures and shows us Christ.\nThe pastor is not there to offer personal opinions. Luther knew that few preachers in his day could preach well, so he had sermons printed for them to read aloud. Without them, he feared, the people would hear sermons about “blue ducks” in place of the Gospel.\nAs you listen, listen for what God has done for you in Jesus.',
     quote: ['For neither you nor I could ever know anything of Christ, or believe on Him, and obtain Him for our Lord, unless it were offered to us and granted to our hearts by the Holy Ghost through the preaching of the Gospel.', 'Martin Luther, Large Catechism, on the Creed'],
     also: 'Isaiah 55:10–11; 1 Corinthians 1:18–25; 2 Timothy 4:1–5' },
   'creed': {

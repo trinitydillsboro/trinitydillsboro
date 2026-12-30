@@ -3,7 +3,7 @@
    `quiz` lists the parts of the game "Who said it first?" The sentences say "these words" and never print the words of the service. */
 window.WHOSE = (() => {
   const PRAYER = ['[Jesus] taught this prayer in the Sermon on the Mount. He gave it again when one of His disciples asked, “Lord, teach us to pray.”', 'Matthew 6:9–13; Luke 11:1–4'];
-  const ANGELS = ['[Angels] sang the first line of this song in the night sky near Bethlehem, to shepherds who were watching their sheep.', 'Luke 2:8–14'];
+  const ANGELS = ['[Angels] sang the first line of this song at night near Bethlehem, to shepherds who were watching their sheep.', 'Luke 2:8–14'];
   const SIMEON = ['[Simeon, a man in Jerusalem,] said these words in the temple with the infant Jesus in his arms. God had promised him that he would not die before he had seen the Christ.', 'Luke 2:25–32'];
   const ZECHARIAH = ['[Zechariah, the father of John the Baptist,] sang the song on page 226 when his son was named. No one knows who wrote the Te Deum.', 'Luke 1:67–79'];
   /* How old is it? For each part: the time its words come from (a place in ERAS), a few words for the row of facts, and a line for the list by age. */
@@ -27,15 +27,15 @@ window.WHOSE = (() => {
         creed: [2, 'From 325 and 381', 'It comes from the councils of Nicaea and Constantinople. Rome began to say it in the service in 1014.'],
         prayer: [1, 'Since the apostles', 'About the year 150 Justin Martyr wrote that Christians prayed together for all people.'],
         offering: [0, 'Words from Psalm 116', 'The song is from Psalm 116. The first Christians brought gifts for the needy.'],
-        preface: [2, 'From before the 200s', 'Outside of Scripture, these are the oldest words we have from the Communion service.'],
+        preface: [2, 'From before the 200s', 'Outside of Scripture, these are the oldest words of the Communion service that we still use.'],
         sanctus: [0, 'Words from Isaiah', 'Isaiah heard the angels sing about seven hundred years before Christ. The second half is from Palm Sunday.'],
-        thanksgiving: [4, 'Set in order at the Reformation', 'Luther took out the prayers that spoke of the Supper as our sacrifice to God.'],
+        thanksgiving: [5, 'From our own time', 'Luther took out the old prayers that spoke of the Supper as our sacrifice to God. The prayer we use now comes from our hymnals of 1982 and 2006.'],
         words: [1, 'Words from Jesus', 'He spoke them on the night when He was betrayed.'],
         'lords-prayer': [1, 'Words from Jesus', 'It was prayed at Communion by the 300s.'],
         pax: [1, 'Words from Jesus', 'He said them on Easter evening.'],
         'agnus-dei': [1, 'Words from John the Baptist', 'The song became part of the service at Rome just before the year 700.'],
         distribution: [1, 'Since the Last Supper', 'Jesus said, “Take, eat,” and His Church has done so ever since.'],
-        canticle: { usual: [1, 'Words from Simeon', 'Simeon’s song is in Luke 2. Lutherans began to sing it after Communion in the 1840s.'], easter: [5, 'From about 1970', '“Thank the Lord” was written about 1970 from Psalm 105.'] },
+        canticle: { usual: [1, 'Words from Simeon', 'Simeon’s song is in Luke 2. Among Lutherans it was rare after Communion until the 1840s.'], easter: [5, 'From about 1970', '“Thank the Lord” was written about 1970 from Psalm 105.'] },
         'post-communion': [4, 'From 1526', 'The first of the three prayers is Luther’s own, from his German service of 1526.'],
         benediction: [0, 'Words from the days of Moses', 'God gave these words to Aaron. Luther chose them for the end of the service.'],
       },
@@ -50,7 +50,7 @@ window.WHOSE = (() => {
         readings: ['[The apostle Paul] wrote our answer after each reading, “Thanks be to God.” He said it when he thought of the victory God gives us through Christ.', '1 Corinthians 15:57'],
         alleluia: { usual: ['[Simon Peter] said the words that the hymnal sets with the Alleluia. Many followers had just left Jesus, and Jesus asked the twelve whether they would go away too.', 'John 6:66–69'],
           lent: ['[The prophet Joel] called the people back to God with these words, after locusts had eaten everything in the land.', 'Joel 2:12–13'] },
-        creed: ['[The bishops of the Church] wrote these words at two great meetings, in the years 325 and 381. They are not taken from one place in the Bible. They say plainly what the whole Bible teaches.', ''],
+        creed: ['[The bishops of the Church] confessed the faith in these words at two great meetings, in the years 325 and 381. The words are not taken from one place in the Bible. They say plainly what the whole Bible teaches.', ''],
         offering: ['[Someone whom God had saved from death] first sang these words. The writer of Psalm 116 had been close to the grave, and afterward asked what could be given back to the LORD.', 'Psalm 116:3–14'],
         preface: ['[Boaz] gave the greeting, in his barley field at Bethlehem. The call to lift up our hearts is much like a line in Lamentations, which was written in the ruins of Jerusalem.', 'Ruth 2:4; Lamentations 3:41'],
         sanctus: ['[Angels with six wings] cried the first words to one another in the temple, where Isaiah saw them. [The crowd at Jerusalem] shouted the rest as Jesus rode into the city.', 'Isaiah 6:1–3; Matthew 21:9'],

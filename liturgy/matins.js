@@ -41,10 +41,10 @@ const SERVICE = SERVICES.matins = {
         advent: { now: 'We give glory to the Father, the Son, and the Holy Spirit. Then we praise Christ our King.' },
         lent: { now: 'We give glory to the Father, the Son, and the Holy Spirit. Then we praise Christ, the Lamb who saves us.' } } },
 
-    { id: 'venite', plain: 'Oh, come, let us sing', section: 0, name: 'Venite', say: 'veh-NEE-tay', page: 'Page 220', posture: 'Stand', who: 'answer',
+    { id: 'venite', plain: 'O come, let us sing', section: 0, name: 'Venite', say: 'veh-NEE-tay', page: 'Page 220', posture: 'Stand', who: 'answer',
       now: 'We sing the great morning psalm of the Church. We call one another to come to God with joy and to bow down before Him.',
-      ref: 'Psalm 95:1–2', verse: 'Oh, come, let us sing· to the LORD;\n  let us make a joyful noise· to the rock· of our salvation.\nLet us come· before His presence· with thanksgiving,\n  and make a joyful noise· to Him with psalms.',
-      ref2: 'Psalm 95:6–7', verse2: 'Oh, come, let us worship· and bow down;\n  let us kneel· before the LORD· our Maker.\nFor He is our God,\n  and we are the people· of His pasture,· and the sheep of His hand.',
+      ref: 'Psalm 95:1–2', verse: 'O come, let us sing· to the LORD;\n  let us make a joyful noise· to the rock· of our salvation.\nLet us come· before His presence· with thanksgiving,\n  and make a joyful noise· to Him with psalms.',
+      ref2: 'Psalm 95:6–7', verse2: 'O come, let us worship· and bow down;\n  let us kneel· before the LORD· our Maker.\nFor He is our God,\n  and we are the people· of His pasture,· and the sheep of His hand.',
       why: 'Venite is Latin for “O come.” By the early 500s Psalm 95 was the fixed psalm for the start of the day in Rome, and it still opens the singing at Matins today.\nThe psalm gives us two reasons to come. God made the hills and the sea, and He made us. And He is our Shepherd, and we are His sheep.',
       tip: 'The tune is a chant, so several words may be sung on one note. If that is new to you, listen to the first verse and join in when you are ready.' },
 
@@ -142,7 +142,7 @@ const SERVICE = SERVICES.matins = {
       ref2: 'Lamentations 3:22–23', verse2: 'It is of the LORD’s mercies that we are not consumed, because His compassions fail not. They are new every morning; great is Your faithfulness.',
       why: 'A collect gathers the prayers of everyone into a few words. The Collect for Grace is found in prayer books from the 600s and 700s, and it may be older than that. Our English words for it come from the Book of Common Prayer.\nIt asks for two kinds of help, because a new day brings two kinds of trouble. We ask God to guard us from what could hurt us and from the wrong we might do.' },
 
-    { id: 'benedicamus', plain: 'Let us bless the Lord', section: 2, name: 'Benedicamus', say: 'ben-eh-dih-KAH-moos', page: 'Page 228', posture: 'Stand', who: 'answer',
+    { id: 'benedicamus', plain: 'Let us bless the Lord', section: 2, name: 'Benedicamus', say: 'beh-neh-dih-KAH-moose', page: 'Page 228', posture: 'Stand', who: 'answer',
       now: 'The service is nearly over. We are called one more time to bless the Lord, and we answer with thanks.',
       ref: 'Psalm 103:1', verse: 'Bless the LORD, O my soul,\n  and all that is within me,· bless His holy name.',
       ref2: 'Psalm 41:13', verse2: 'Blessed be the LORD· God of Israel\n  from everlasting,· and to everlasting.· Amen, and Amen.',
@@ -173,7 +173,7 @@ SERVICE.look = {
     quote: ['And in this Trinity none is before or after other; none is greater or less than another; but the whole three Persons are coeternal together, and coequal.', 'The Athanasian Creed'],
     also: 'Matthew 28:16–20; John 17:1–5; Romans 11:33–36' },
   'venite': {
-    text: 'The psalm goes on after the hymnal stops. The next words are a warning: “Today, if you will hear His voice, harden not your heart” (Psalm 95:7–8). Israel had seen God’s works in the wilderness and still did not trust Him. The letter to the Hebrews quotes these verses and says that “today” is still today (Hebrews 3:7–15).\nA short verse comes before and after this psalm. The one in the hymnal blesses the Father, the Son, and the Holy Spirit. There are others for the seasons of the year.\nThe psalm calls us to kneel, and it does not ask us to bring anything. A sheep does not earn its place in the flock. We come to God to be fed.',
+    text: 'The psalm goes on after the hymnal stops. The next words are a warning: “Today, if you will hear His voice, harden not your heart” (Psalm 95:7–8). Israel had seen God’s works in the wilderness and still did not trust Him. The letter to the Hebrews quotes these verses and says that “today” is still today (Hebrews 3:7–15).\nA short verse comes before and after this psalm. The one in the hymnal blesses the Father, the Son, and the Holy Spirit. There are others for the seasons of the year.\nThe psalm calls us to kneel, and all it asks us to bring is our thanks. A sheep does not earn its place in the flock. We come to God to be fed.',
     quote: ['… the chief worship of the Gospel is to wish to receive remission of sins, grace, and righteousness.', 'Philip Melanchthon, Apology of the Augsburg Confession, Article IV'],
     also: 'Psalm 95; Psalm 100; John 10:11–16; Hebrews 3:7–4:11' },
   'psalm': {
