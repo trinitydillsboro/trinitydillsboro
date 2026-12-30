@@ -31,8 +31,8 @@ window.YEAR = {
       hill: 'Snow falls, and the angel speaks to the shepherds on the far mountain. The stable stands on the hill before it, under the star.' },
     { id: 'epiphany', name: 'Epiphany', color: 'epiphany', hue: 'Green', time: 0, wear: ['epiphany', 0],
       lead: 'Epiphany means “appearing.” The Child of Bethlehem is shown to be the Son of God and the Savior of all nations.',
-      about: 'The season begins on January 6, when the wise men came from the East to worship Him. It ends on the mountain where His face shone like the sun. When Easter is early this season is short, and when Easter is late it is long.',
-      hear: 'The wise men come. Jesus is baptized in the Jordan, and the Father says, “This is My beloved Son.” On the Sundays that follow He calls disciples, teaches, and heals. On the last Sunday He is transfigured.',
+      about: 'The season begins on January 6, when we remember how the wise men came from the East to worship Him. It ends on the mountain where His face shone like the sun. When Easter is early this season is short, and when Easter is late it is long.',
+      hear: 'The wise men come. Jesus is baptized in the Jordan, and the Father calls Him His beloved Son. On the Sundays that follow He calls disciples, teaches, and heals. On the last Sunday He is transfigured.',
       service: 'The color is white for the Epiphany, the Baptism of Our Lord, and the Transfiguration. The other Sundays are green.',
       verse: 'Arise, shine; for your light has come, and the glory of the LORD has risen upon you.', ref: 'Isaiah 60:1',
       said: 'Isaiah said this to Jerusalem. It is read on the day of the Epiphany.',
@@ -40,7 +40,7 @@ window.YEAR = {
     { id: 'lent', name: 'Lent', color: 'lent', hue: 'Violet', time: 1, wear: ['lent', 2],
       lead: 'For forty days we go with Jesus toward the cross. We repent of our sins and hold on to His promise to forgive.',
       about: 'Lent begins on Ash Wednesday. There are forty days from then until Easter if the Sundays are not counted, as Jesus fasted forty days in the wilderness (Matthew 4:2). In the early Church these were the weeks when people were made ready to be baptized at Easter.',
-      hear: 'On the first Sunday the devil tempts Jesus, and Jesus answers him with the Word of God. The Sundays that follow bring us nearer to Jerusalem.',
+      hear: 'On the first Sunday we hear how the devil tempted Jesus in the wilderness. Matthew and Luke tell how Jesus answered him with the Word of God. The Sundays that follow bring us nearer to the cross.',
       service: 'The color is violet. We do not sing the Hymn of Praise, and the word “Alleluia” is put away until Easter.',
       verse: 'Create in me· a clean heart, O God;\n  and renew a right spirit· within me.', ref: 'Psalm 51:10',
       said: 'David prayed this after he had sinned. We pray his psalm on Ash Wednesday.',
@@ -49,15 +49,15 @@ window.YEAR = {
       lead: 'In one week we follow Jesus from the gate of Jerusalem to the cross and the tomb.',
       about: 'On Palm Sunday He rides into the city as King. On Holy Thursday He gives His disciples His body and blood. On Good Friday He dies for the sins of the world. On Saturday He rests in the tomb.',
       hear: 'On Palm Sunday the Gospel is very long. We hear the whole story of His suffering and death from the Gospel of the year. On Good Friday we hear it again as John tells it.',
-      service: 'For this week the hymnal names scarlet, a dark red, or violet. For Good Friday it names black.',
+      service: 'For this week the hymnal names scarlet, a dark red, or violet. On Holy Thursday it may also be white. For Good Friday and Holy Saturday it names black.',
       verse: 'But He was wounded for our transgressions, He was bruised for our iniquities: the chastisement of our peace was upon Him; and with His stripes we are healed.', ref: 'Isaiah 53:5',
       said: 'Isaiah wrote this about the Servant of the Lord. It is read on Good Friday.',
       hill: 'The rain of Lent still falls, and a cross stands on a far hill.' },
     { id: 'easter', name: 'Easter', color: 'easter', hue: 'White and gold', time: 1, wear: ['easter', 3],
       lead: 'Christ is risen! Death could not hold Him, and it will not hold those who belong to Him.',
       about: 'Easter is the oldest feast of the Church and the greatest. It lasts fifty days. On the fortieth day Jesus ascended into heaven (Acts 1:3). On the fiftieth day, the Day of Pentecost, He poured out the Holy Spirit (Acts 2). Pentecost means “fiftieth.”',
-      hear: 'The risen Lord comes to His disciples: to Thomas, to the two on the road to Emmaus, and to the disciples beside the sea. On most of these Sundays the Gospel is from John. The first reading comes from Acts.',
-      service: 'The color is white and gold, and red on the Day of Pentecost. “Alleluia” comes back. In the Divine Service we sing “This Is the Feast” as the Hymn of Praise and “Thank the Lord” after Communion.',
+      hear: 'The risen Lord comes to His disciples, and a week later to Thomas. On the third Sunday He meets them again: on the road to Emmaus, in the room in Jerusalem, or beside the sea, one for each of the three years. On most of these Sundays the Gospel is from John. The first reading comes from Acts.',
+      service: 'The color is white and gold, and red on the Day of Pentecost. “Alleluia” comes back. In Setting One of the Divine Service we sing “This Is the Feast” as the Hymn of Praise and “Thank the Lord” after Communion.',
       verse: 'But now Christ is risen from the dead, and has become the firstfruits of those who slept.', ref: '1 Corinthians 15:20',
       said: 'Paul wrote this to the Christians in Corinth. Firstfruits are the first of the harvest, and more will follow.',
       hill: 'Blossoms drift down, and the risen Jesus sends out His disciples on the far mountain. On the hill before it the tomb stands open.' },
@@ -65,7 +65,7 @@ window.YEAR = {
       lead: 'For about half the year there is no great feast. Sunday after Sunday the Church hears her Lord and grows.',
       about: 'This is the time of the Church. It begins with the feast of the Holy Trinity. Late in October and at the start of November come Reformation Day and All Saints’ Day. The last Sundays look for Christ to come again, and so the year ends where Advent begins.',
       hear: 'We go through the Gospel of the year in order: Matthew, Mark, or Luke. We hear the parables, the healings, and what it means to follow Jesus.',
-      service: 'The color is green, which is the color of growing things. The Holy Trinity and All Saints’ Day are white, and Reformation Day is red. On All Saints’ Day and the last Sundays of the year we sing “This Is the Feast” again.',
+      service: 'The color is green, which is the color of growing things. The Holy Trinity and All Saints’ Day are white, and Reformation Day is red. On All Saints’ Day and the last Sundays of the year we sing “This Is the Feast” again in Setting One.',
       verse: 'And they continued steadfastly in the apostles’ doctrine and fellowship, and in breaking of bread, and in prayers.', ref: 'Acts 2:42',
       said: 'Luke tells what the first Christians did after the Day of Pentecost.',
       hill: 'In summer seeds float by, and in the fall the leaves come down. Jesus preaches the Sermon on the Mount on the far mountain, and the mustard tree on the hill before it is full of birds.' }
@@ -116,7 +116,7 @@ window.YEAR = {
         '<path d="M8.500-19.500C7.500-23 8-28.500 12-29.500C15-30.200 17.500-28.500 18.500-26.500L20-24.500C20.500-23 19.500-21.800 18-22L15.500-22.300C14.500-20 11.500-18.500 8.500-19.500Z" fill="#FDFBF4"/>' +
         '<path d="M9.800-27.300C7.300-28.500 5.600-27 6.100-25.300C7.600-24.800 9.200-25.300 10.200-26.300Z" fill="#E8DCC6"/><circle cx="14.600" cy="-26" r=".9" fill="#1D1511" class="ns"/><circle cx="19.500" cy="-23.900" r=".6" fill="#33241A" class="ns"/>' },
       /* After Pentecost: a sheaf of wheat (Mark 4:28). */
-      { wide: 19, tall: 51, says: ['“First the blade, then the ear, after that the full grain in the ear.”<small>Mark 4:28</small>', 'Wheat grows slowly, all summer long. In the green season we hear Jesus teach, week after week.'], draw:
+      { wide: 19, tall: 51, says: ['“First the blade, then the ear, after that the full grain in the ear.”<small>Mark 4:28</small>', 'Grain grows slowly, a little every day. In the green season we hear Jesus teach, week after week.'], draw:
         '<path d="M-9 0L-3-14h6L9 0Z" fill="#E2C25A"/><path d="M-4.500 0L-1.200-13M0 0V-13M4.500 0L1.200-13" fill="none" stroke-width=".8" opacity=".5"/>' +
         '<path d="M-3-16L-13-34M-1.200-16L-6-38M0-16V-41M1.200-16L6-38M3-16L13-34" fill="none" stroke="#C99A2B" stroke-width="1.500" class="own"/>' +
         [[-13.500, -35, -28], [-6.300, -39, -12], [0, -42, 0], [6.300, -39, 12], [13.500, -35, 28]].map(([x, y, a]) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0 8C-3.200 5-3.200-1 0-5 3.200-1 3.200 5 0 8Z" fill="#E0B23C"/><path transform="translate(${x} ${y}) rotate(${a})" d="M-2 4.500L0 2.500 2 4.500M-2 1L0-1 2 1M0-5V-9" fill="none" stroke-width=".8" opacity=".6"/>`).join('') +
@@ -152,7 +152,7 @@ window.YEAR = {
         '<circle cx="-1" cy="-7.300" r="7.300" fill="#C8BEAD"/><path d="M-5-10.500Q-1-13.500 3.500-10" fill="none" stroke-width=".8" opacity=".5"/></g>' +
         [-1, 1].map(k => `<g transform="translate(${k * 27.500} 0) scale(${-k} 1)"><path d="M6.500 0V-29" fill="none" stroke="#8A6239" stroke-width="1.300" class="own"/><path d="M6.500-32.500L5-28.500H8Z" fill="#B9B4AA"/><path d="M-3.200 0V-7H-.6V0ZM.6 0V-7H3.200V0Z" fill="#D9A777"/><path d="M-3.800 0H-.2M.2 0H3.800" fill="none" stroke="#33241A" stroke-width="1.400" class="own"/><path d="M-4.800-6.500L-4-12H4L4.800-6.500Z" fill="#A3122A"/><path d="M-2-11.500V-7M0-11.500V-6.800M2-11.500V-7" fill="none" stroke-width=".7" opacity=".5"/><path d="M-4-17C-4-19.300 4-19.300 4-17V-11.500H-4Z" fill="#B9B4AA"/><path d="M-4-14.300H4" fill="none" stroke-width=".7" opacity=".5"/><path d="M4-16.500Q6.800-15.500 6.500-12.500" fill="none" stroke="#33241A" stroke-width="2.600" class="own"/><path d="M4-16.500Q6.800-15.500 6.500-12.500" fill="none" stroke="#D9A777" stroke-width="1.400" class="own"/><circle cx="0" cy="-21.300" r="3" fill="#D9A777"/><path d="M-3.600-21.300C-3.600-26.300 3.600-26.300 3.600-21.300L3.600-22H-3.600Z" fill="#B9B4AA"/><path d="M-2.600-25.200Q0-29.200 2.600-25.200Z" fill="#C4243A"/><circle cx="-1.100" cy="-20.600" r=".5" fill="#1D1511" class="ns"/><circle cx="1.100" cy="-20.600" r=".5" fill="#1D1511" class="ns"/><path d="M-9-16.500H-3.500V-6.500Q-6.200-3.800-9-6.500Z" fill="#A3122A"/><circle cx="-6.200" cy="-11" r="1.200" fill="#F2C14E"/></g>`).join('') },
       /* Easter: a butterfly, an old picture of the resurrection. (The tongues of fire are in the Pentecost scene on the path.) */
-      { wide: 13, tall: 27, says: ['A butterfly. It is an old picture of the resurrection.', 'It went into its case and looked dead. Then it came out with wings.'], draw:
+      { wide: 13, tall: 27, says: ['A butterfly. It is an old picture of the resurrection.', 'It only looked dead in its case. Jesus was truly dead, and now He lives.'], draw:
         '<path d="M-.8-17C-4-26-13-26-13-19-13-14.500-6-13.500-.8-14.500ZM.8-17C4-26 13-26 13-19 13-14.500 6-13.500 .8-14.500Z" fill="#E8913A"/>' +
         '<path d="M-.8-14C-7-13.500-10.500-10-8.500-6.500-6-3.500-1.500-7.500-.8-11ZM.8-14C7-13.500 10.500-10 8.500-6.500 6-3.500 1.500-7.500 .8-11Z" fill="#F2C14E"/>' +
         '<g class="ns" fill="#fff"><circle cx="-8.500" cy="-20" r="1.500"/><circle cx="8.500" cy="-20" r="1.500"/><circle cx="-5.500" cy="-9" r="1.100"/><circle cx="5.500" cy="-9" r="1.100"/></g>' +
@@ -166,29 +166,29 @@ window.YEAR = {
     ['Green', '#2E6B3A', 'The Sundays after the Epiphany and after Pentecost', 'These are the weeks when we hear and learn and grow. Maria von Trapp, in <i>Around the Year with the Trapp Family</i> (1955), called the long season after Pentecost “the Green Meadow.”'],
     ['Violet', '#5B3B8C', 'Lent', 'Violet is the color of repentance. Black may be used on Ash Wednesday. On the fourth Sunday some churches have used rose.'],
     ['Scarlet and black', 'linear-gradient(90deg, #7A1423 50%, #2B2622 50%)', 'Holy Week and Good Friday', 'Scarlet is a deep, dark red. It stands for the precious blood of Christ. Black is for Good Friday and Holy Saturday, or the altar may be left bare.'],
-    ['Red', '#C4243A', 'The Day of Pentecost, Reformation Day, and the days of apostles and martyrs', 'On Pentecost red stands for the gift of the Holy Spirit, who came with tongues of fire. Red is also the usual color when a pastor is ordained.']
+    ['Red', '#C4243A', 'The Day of Pentecost, Reformation Day, and most days of apostles and martyrs', 'On Pentecost red stands for the gift of the Holy Spirit, who came with tongues of fire. Red is also the usual color when a pastor is ordained.']
   ],
   history: [
     ['From the beginning', 'Sunday', 'The first Christians met on the first day of the week, the day on which Jesus rose (Acts 20:7). John calls it “the Lord’s day” (Revelation 1:10). Every Sunday is a little Easter.'],
     ['By the 100s', 'Easter', 'Once a year the Church kept a feast of Christ’s death and resurrection together. It was called Pascha, which is the word for Passover.'],
     ['In 325', 'One day for Easter', 'Some Christians kept the feast on the date of the Passover, and others kept it on the Sunday after. The Council of Nicaea settled the matter, and Easter has been on a Sunday ever since.'],
-    ['In the 300s', 'Lent and Christmas', 'Forty days of fasting were joined to the weeks before Easter. Christmas on December 25 began in Rome early in this century and spread slowly. In other places a feast of Christ was already kept on January 6.'],
+    ['In the 300s', 'Lent and Christmas', 'Forty days of fasting were joined to the weeks before Easter. Christmas on December 25 began in Rome early in that century and spread slowly. In other places a feast of Christ was already kept on January 6.'],
     ['About 600', 'Advent', 'The weeks before Christmas were kept in many ways, from two weeks to seven. In the time of Gregory the Great, Advent was settled at four Sundays.'],
     ['Since the 1100s', 'The colors', 'Colors for the seasons have been in use since the 1100s. For a long time they were not the same from place to place.']
   ],
   /* For the game on The Readings: a story that only one Gospel tells, the book, and how its reading begins in the list. */
   /* Clues for the game "Which season?" Each is true of one season only. The page adds the days of the year to them. */
-  when: [['Its color is blue.', 0], ['John the Baptist calls the people to repent, and the Child is not yet born.', 0], ['It lasts twelve days.', 1], ['The angels sing to the shepherds.', 1], ['The wise men follow the star.', 2], ['It begins with a star and ends with Jesus shining on a mountain.', 2],
+  when: [['Its color is blue.', 0], ['We hear John the Baptist call the people to repent, and we wait for Christmas.', 0], ['It lasts twelve days.', 1], ['The angels sing to the shepherds.', 1], ['The wise men follow the star.', 2], ['It begins with a star and ends with Jesus shining on a mountain.', 2],
     ['It begins with ashes.', 3], ['The people wave palm branches.', 4], ['It is one week long.', 4], ['It lasts fifty days.', 5], ['On its fortieth day Jesus ascends into heaven.', 5], ['It is the longest season of all.', 6], ['It begins with the Sunday of the Holy Trinity.', 6]],
   tells: [
-    ['the flight into Egypt', 'Matthew', 'Matthew 2:13'], ['the treasure hidden in a field', 'Matthew', 'Matthew 13:44'], ['the weeds sown among the wheat', 'Matthew', 'Matthew 13:24'], ['Jesus sending the eleven to baptize all nations', 'Matthew', 'Matthew 28:16'],
+    ['the flight into Egypt', 'Matthew', 'Matthew 2:13'], ['the treasure hidden in a field', 'Matthew', 'Matthew 13:44'], ['the weeds sown among the wheat', 'Matthew', 'Matthew 13:24'], ['Jesus on a mountain in Galilee, promising the eleven, “I am with you always”', 'Matthew', 'Matthew 28:16'],
     ['the rich fool who built bigger barns', 'Luke', 'Luke 12:13'], ['the widow who kept coming to the judge', 'Luke', 'Luke 18:1'], ['the boy Jesus in the temple', 'Luke', 'Luke 2:40'], ['the shepherds who heard the angels sing', 'Luke', 'Luke 2:1'],
     ['the widow’s son raised at Nain', 'Luke', 'Luke 7:11'], ['the thief on the cross who asked to be remembered', 'Luke', 'Luke 23:27'],
     ['breakfast on the shore after the great catch of fish', 'John', 'John 21:1'], ['Mary Magdalene, who took the risen Jesus for the gardener', 'John', 'John 20:1'], ['Jesus, the bread of life', 'John', 'John 6:22'],
     ['the wise men who followed the star', 'Matthew', 'Matthew 2:1'], ['Peter walking on the water toward Jesus', 'Matthew', 'Matthew 14:22'], ['the workers in the vineyard who were all paid the same', 'Matthew', 'Matthew 20:1'],
     ['the servant who was forgiven and would not forgive', 'Matthew', 'Matthew 18:21'], ['the sheep and the goats', 'Matthew', 'Matthew 25:31'], ['the ten virgins and their lamps', 'Matthew', 'Matthew 25:1'], ['the angel who spoke to Joseph in a dream', 'Matthew', 'Matthew 1:18'],
     ['the seed that grows while the farmer sleeps', 'Mark', 'Mark 4:26'], ['the deaf man to whom Jesus said, “Ephphatha”', 'Mark', 'Mark 7:(24–30) 31'], ['the blind beggar named Bartimaeus', 'Mark', 'Mark 10:46'],
-    ['the Good Samaritan', 'Luke', 'Luke 10:25'], ['the prodigal son', 'Luke', 'Luke 15:1–3, 11'], ['Zacchaeus in the sycamore tree', 'Luke', 'Luke 19:1'], ['Mary and Martha', 'Luke', 'Luke 10:38'], ['the ten lepers', 'Luke', 'Luke 17:11'],
+    ['the Good Samaritan', 'Luke', 'Luke 10:25'], ['the prodigal son', 'Luke', 'Luke 15:1–3, 11'], ['Zacchaeus in the sycamore tree', 'Luke', 'Luke 19:1'], ['Mary, who sat and listened to Jesus while Martha was busy serving', 'Luke', 'Luke 10:38'], ['the ten lepers', 'Luke', 'Luke 17:11'],
     ['old Simeon, who took the Child in his arms', 'Luke', 'Luke 2:22'], ['the two disciples on the road to Emmaus', 'Luke', 'Luke 24:13'], ['the rich man and poor Lazarus', 'Luke', 'Luke 16:19'], ['the Pharisee and the tax collector at prayer', 'Luke', 'Luke 18:9'], ['the angel Gabriel coming to Mary', 'Luke', 'Luke 1:26'],
     ['the wedding at Cana', 'John', 'John 2:1'], ['Nicodemus, who came to Jesus by night', 'John', 'John 3:1'], ['the woman at the well', 'John', 'John 4:5'], ['the man who was born blind', 'John', 'John 9:1'], ['Lazarus called out of the tomb', 'John', 'John 11:1'],
     ['Thomas, who would not believe until he saw', 'John', 'John 20:19'], ['the Good Shepherd, who lays down His life for the sheep', 'John', 'John 10:11'], ['the vine and the branches', 'John', 'John 15:1'], ['the Word who became flesh', 'John', 'John 1:1']

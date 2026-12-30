@@ -5,6 +5,7 @@ window.WHOSE = (() => {
   const PRAYER = ['[Jesus] taught this prayer in the Sermon on the Mount. He gave it again when one of His disciples asked, “Lord, teach us to pray.”', 'Matthew 6:9–13; Luke 11:1–4'];
   const ANGELS = ['[Angels] sang the first line of this song in the night sky near Bethlehem, to shepherds who were watching their sheep.', 'Luke 2:8–14'];
   const SIMEON = ['[Simeon, a man in Jerusalem,] said these words in the temple with the infant Jesus in his arms. God had promised him that he would not die before he had seen the Christ.', 'Luke 2:25–32'];
+  const ZECHARIAH = ['[Zechariah, the father of John the Baptist,] sang the song on page 226 when his son was named. No one knows who wrote the Te Deum.', 'Luke 1:67–79'];
   /* How old is it? For each part: the time its words come from (a place in ERAS), a few words for the row of facts, and a line for the list by age. */
   const SING = [0, 'Singing since Moses', 'Israel sang beside the sea (Exodus 15), and God’s people have sung ever since.'];
   return {
@@ -69,11 +70,11 @@ window.WHOSE = (() => {
         venite: [0, 'Psalm 95', 'It was the fixed psalm for the start of the day in Rome by the early 500s.'],
         psalm: [0, 'Words from the Psalms', 'The Psalms were the prayer book of Israel, and Jesus prayed them.'],
         readings: [1, 'Since the apostles', 'Paul asked that his letters be read aloud when Christians met.'],
-        responsory: [0, 'Words from the Psalms', 'Most of the verses are from the Psalms, and one is a word of Jesus. There were once nearly 850 responsories.'],
+        responsory: [0, 'Words from the Bible', 'The verses come from the Psalms and the New Testament. There were once nearly 850 responsories.'],
         'childrens-sermon': [5, 'A custom of our own time', 'The hymnal allows teaching after the readings, and here it is for the children.'],
         'office-hymn': [2, 'Hymns since the 300s', 'Ambrose wrote hymns in simple verse for his people in Milan.'],
         sermon: [4, 'Brought back at the Reformation', 'For centuries Matins usually had no sermon. Luther asked for preaching in it.'],
-        canticle: [2, 'From the early 400s', 'The Te Deum was written in Latin in the early 400s.'],
+        canticle: [2, 'From about the year 400', 'The Te Deum was written in Latin, probably around the year 400.'],
         offering: [1, 'Since the apostles', 'The first Christians brought gifts for the needy.'],
         prayer: [2, 'Since the 300s', 'Christians in many cities met every morning and evening to pray for one another and for the world.'],
         kyrie: [1, 'Words from the Gospels', 'Between the 500s and the 800s the list of prayers was dropped, and only this answer was left.'],
@@ -87,8 +88,8 @@ window.WHOSE = (() => {
       parts: {
         'opening-versicles': ['[King David] prayed both of these lines. The first is from the psalm he wrote after his great sin. The second is from a psalm that asks God to hurry.', 'Psalm 51:15; Psalm 70:1'],
         responsory: { usual: ['[Jesus] spoke the words about those who hear God’s Word and keep it. He said them to a woman in the crowd who had called His mother blessed.', 'Luke 11:27–28'], lent: null, easter: null },
-        canticle: ['[No one knows] who wrote the Te Deum. An old story says that Ambrose and Augustine made it up together on the day Ambrose baptized Augustine. Luther doubted the story, and scholars today do not believe it.', ''],
-        kyrie: ['[Two blind men] called out these words as they followed Jesus along the road. He touched their eyes, and they could see.', 'Matthew 9:27–30'],
+        canticle: { usual: ['[No one knows] who wrote the Te Deum. An old story says that Ambrose and Augustine made it up together when Ambrose baptized Augustine. Luther doubted the story, and scholars today do not believe it.', ''], advent: ZECHARIAH, lent: ZECHARIAH },
+        kyrie: ['[Two blind men] called out almost the same words as they followed Jesus along the road. He touched their eyes, and they could see.', 'Matthew 9:27–30'],
         'lords-prayer': PRAYER,
         benedicamus: ['[The apostle Paul] wrote our answer, “Thanks be to God.” The call to bless the LORD runs all through the Psalms.', '1 Corinthians 15:57; Psalm 103:1'],
         benediction: ['[The apostle Paul] ended his second letter to the church in Corinth with these words.', '2 Corinthians 13:14'],

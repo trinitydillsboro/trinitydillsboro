@@ -355,7 +355,7 @@ SERVICE.look = {
     also: 'Matthew 11:28–30; 1 Corinthians 10:16–17; 1 Corinthians 11:23–29' },
   'canticle': {
     text: 'The Holy Spirit had told Simeon that he would not see death before he had seen the Lord’s Christ (Luke 2:26). When Mary and Joseph came in, all he could see was a small child. He believed what God had told him, and he knew that he was holding his Savior. We see bread and wine. We believe what Christ has told us, and we know what we have received.\nThe Church has long sung Simeon’s song at the end of the day, before going to sleep. A Christian can say it at bedtime, and at the end of life. We can go in peace, because we have seen our Savior.',
-    quote: ['Christ is the hope and saving light\nOf those in blindness;\nHe guides and comforts those in night\nBy His kindness.', 'Martin Luther, “In Peace and Joy I Now Depart” (hymn 938)'],
+    quote: ['He is the health and blessed light\nOf lands benighted;\nBy Him are they who dwelt in night\nFed and lighted.', 'Martin Luther, “In Peace and Joy I Now Depart,” in an older English version (a newer one is hymn 938)'],
     also: 'Luke 2:22–38; Isaiah 52:7–10',
     easter: { sources: null, text: 'Psalm 105 tells the story of Abraham, Joseph, and Moses, and in all of it God is the one at work. “He has remembered His covenant forever” (Psalm 105:8). At the end He brings His people out “with joy” (Psalm 105:43).\nThe psalm begins by telling us to make His deeds known. We are about to go home, and we have something to tell. The women who came to the tomb were sent the same way: “Go quickly, and tell His disciples that He is risen from the dead” (Matthew 28:7).', quote: null, also: 'Psalm 105; Matthew 28:1–10' } },
   'post-communion': {

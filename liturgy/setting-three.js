@@ -99,7 +99,7 @@ const SERVICE = SERVICES['setting-three'] = {
     { id: 'offertory', plain: 'Create in me a clean heart', section: 1, name: 'Offertory', page: 'Page 192', posture: 'Stand', who: 'answer',
       now: 'We have heard God’s Word, and we answer with a prayer of King David. We ask God for a clean heart, for His Holy Spirit, and for the joy of being saved.',
       ref: 'Psalm 51:17', verse: 'The sacrifices of God· are a broken spirit:\n  a broken· and a contrite heart,· O God,· You will not despise.',
-      why: `In the early Church a psalm was sung while the gifts were gathered and the altar was made ready for the Supper. Its verses changed from week to week. For a long time most Lutheran churches did without it. Lutherans in America brought it back in the 1800s, with a few fixed verses in place of the changing ones. These verses from Psalm 51 became the best known. They fit this place. The sermon has shown us our need, and the Lord’s Supper is still ahead. ${THOU}`,
+      why: `In the early Church a psalm was sung while the gifts were gathered and the altar was made ready for the Supper. Its verses changed from week to week. Luther set this part aside. In time Lutherans began to sing a few fixed verses in place of the changing ones, and from the 1600s on they often chose these from Psalm 51. In the 1800s they became a regular part of the service. They fit this place. The sermon has shown us our need, and the Lord’s Supper is still ahead. ${THOU}`,
       rite: [['C', 'Create in me· a clean heart, O God,\n  and renew a right spirit· within me.\nCast me not away· from Thy presence,\n  and take not· Thy Holy Spirit from me.\nRestore unto me the joy· of Thy salvation,\n  and uphold me· with Thy free spirit.· Amen.']] },
 
     from('offering', { name: 'Offering', page: 'Page 193', posture: 'Sit',
@@ -185,7 +185,7 @@ Object.assign(SERVICE.look, {
     text: 'Jesus once healed ten lepers, and one of them came back, fell down at His feet, and gave Him thanks (Luke 17:15–16). In this prayer we do the same before we go home.\nThe verse we begin with opens Psalm 107. That psalm tells of people who were lost in the desert, locked in prison, sick, and caught in a storm at sea. Each time they cried to the LORD, and each time He saved them. After every rescue the psalm says the same thing: let them thank the LORD for His goodness.\nEach of the two prayers has its own way of giving thanks. The first is Luther’s. It asks that God’s gift would strengthen us in faith toward Him and in love toward one another. The second thanks the Father for sending His Son, and it asks Him to rule our hearts and minds by His Holy Spirit.',
     also: 'Psalm 107; Luke 17:11–19; Colossians 3:12–17' },
   benedicamus: { also: 'Psalm 103; Psalm 134; Ephesians 1:3–14',
-    text: 'In the Bible blessing goes both ways. God blesses us, and that means He gives. We bless God, and that means we thank and praise Him for what He has given. Paul puts the two together in one sentence: “Blessed be the God and Father of our Lord Jesus Christ, who has blessed us with all spiritual blessings” (Ephesians 1:3).\nPsalm 103 shows how to do it. David tells his own soul to bless the LORD and not to forget His benefits. Then he lists them: God forgives, heals, redeems, and crowns us with mercy (Psalm 103:2–4).\nOur answer is the shortest prayer in the service, “Thanks be to God.” It is a good one to take home.' },
+    text: 'In the Bible blessing goes both ways. God blesses us, and that means He gives. We bless God, and that means we thank and praise Him for what He has given. Paul puts the two together in one sentence: “Blessed be the God and Father of our Lord Jesus Christ, who has blessed us with all spiritual blessings” (Ephesians 1:3).\nPsalm 103 shows how to do it. David tells his own soul to bless the LORD and not to forget His benefits. Then he lists them: God forgives, heals, redeems, and crowns us with mercy (Psalm 103:2–4).\nOur answer is one of the shortest prayers in the service, “Thanks be to God.” It is a good one to take home.' },
 });
 SERVICE.look.pax.text.includes('Simeon departs') && SERVICE.look.sanctus.text.includes('Sabaoth is') || console.warn('setting-three.js: a sentence of Setting One that this file rewrites has changed');
 
@@ -219,7 +219,7 @@ Object.assign(SERVICE.deep, {
     ['Before the Words or after?', 'Lutherans have prayed it in both places. In Setting Three it comes before the Words of Our Lord. The Lutherans who put this service into English in the 1880s looked at the Lutheran services of the 1500s and found that the weightier ones had it here.\nThen the prayer is like grace before a meal. We ask our Father for daily bread and for forgiveness, and then we hear His Son say what He gives us to eat and to drink.']],
   canticle: D.canticle.usual,
   benedicamus: [
-    ['How services once ended', 'In the old service at Rome a deacon ended things by telling the people that they were dismissed. On some days, as in Advent and Lent, the call to bless the Lord was used in its place.\nIn 1523 Luther wrote that these words should take the place of the dismissal. That made them the ending for the whole year. So the last thing we are asked to do in church is to bless the Lord, and our last words are thanks.', 'Martin Luther, <i>An Order of Mass and Communion</i> (1523), <i>Luther’s Works</i> 53:30'],
+    ['How services once ended', 'In the old service at Rome a deacon ended things by telling the people that they were dismissed. On some days, as in Advent and Lent, the call to bless the Lord was used in its place.\nIn 1523 Luther wrote that these words should take the place of the dismissal. That made them the ending for the whole year. So the last thing we are asked to do in church is to bless the Lord, and we answer with thanks.', 'Martin Luther, <i>An Order of Mass and Communion</i> (1523), <i>Luther’s Works</i> 53:30'],
     ['The same call in the morning and the evening', 'Matins and Vespers in the hymnal end with the same call, in slightly newer words: “Let us bless the Lord.” The answer is the same too.\nA Christian can end any prayer this way, and any day.']],
 });
 delete SERVICE.deep.thanksgiving;
@@ -243,7 +243,7 @@ if (W) { const ids = new Set(SERVICE.parts.map(p => p.id)), keep = o => Object.f
       kyrie: [1, 'Words from the Gospels', 'People cried these words to Jesus. Luther had them sung three times in his German service of 1526.'],
       'hymn-of-praise': W.ages['hymn-of-praise'].usual,
       alleluia: W.ages.alleluia.usual,
-      offertory: [0, 'Words from Psalm 51', 'David prayed these words about a thousand years before Christ. Lutherans in America gave them this place in the 1800s.'],
+      offertory: [0, 'Words from Psalm 51', 'David prayed these words about a thousand years before Christ. Lutherans have often sung them near this place in the service since the 1600s.'],
       offering: [1, 'Since the apostles', 'The first Christians brought gifts for the needy.'],
       canticle: W.ages.canticle.usual,
       'post-communion': [4, 'From 1526', 'The first of the two prayers is Luther’s own, from his German service of 1526.'],
