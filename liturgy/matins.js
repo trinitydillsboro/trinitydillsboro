@@ -197,7 +197,7 @@ SERVICE.look = {
     quote: ['Come, very Sun of truth and love;\nPour down Thy radiance from above\nAnd shed the Holy Spirit’s ray\nOn all we think or do or say.', 'Ambrose of Milan, “O Splendor of God’s Glory Bright” (hymn 874)'],
     also: 'Psalm 96; Colossians 3:16; Hebrews 1:1–4' },
   'sermon': {
-    text: 'In Athens Paul found an altar with the words “To the Unknown God.” He told the people who that God is: He made the world, He is not far from any of us, and He raised Jesus from the dead (Acts 17:22–31). Some laughed, some wanted to hear more, and some believed.\nThat is what preaching is for. We may guess that there is a God, but we cannot guess that He gave His Son for us. Someone has to tell us.\nGod’s Word does more than give us facts. Isaiah says that it is like rain, which does not go back to heaven until it has watered the earth and made things grow (Isaiah 55:10–11).',
+    text: 'In Athens Paul found an altar with the words “To the Unknown God.” He told the people who that God is: He made the world, He is not far from any of us, and He raised Jesus from the dead (Acts 17:22–31). Some laughed, some wanted to hear more, and some believed.\nThat is what preaching is for. The world around us shows that there is a God, but it cannot show us that He gave His Son for us. Someone has to tell us.\nGod’s Word does more than give us facts. Isaiah says that it is like rain, which does not go back to heaven until it has watered the earth and made things grow (Isaiah 55:10–11).',
     quote: ['For these words are not inoperative or dead, but creative, living words.', 'Martin Luther, Large Catechism, on the Third Commandment'],
     also: 'Isaiah 55:6–13; Acts 17:16–34; Romans 10:8–17' },
   'canticle': {
